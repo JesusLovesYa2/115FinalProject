@@ -8,7 +8,8 @@ Symbols and meanings for the map
 ^=mountain, .=desert, "=forest, =plain(space), ~=water
 */
 class Map {
-	Matrix* grid;//I've been doing all this in the web editor, I'll test the code in a bit
+
+	Matrix<char>* grid;//I've been doing all this in the web editor, I'll test the code in a bit
 	
 public:
 	Map(ifstream inputFile) {//Make a map from a input file
