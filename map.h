@@ -8,7 +8,7 @@ Symbols and meanings for the map
 ^=mountain, .=desert, "=forest, =plain(space), ~=water
 */
 class Map {
-	Matrix<char> grid;//
+	Matrix<char>* grid;//
 	
 public:
 	Map(ifstream inputFile) {//Make a map from a input file
@@ -26,7 +26,7 @@ public:
 		
 		while (getline(inputFile,s)){//Read from file into s one line at a time until it can't
 			for(char c : s){//Range based for loop that goes until s is done
-				//grid.set(xIndex,yIndex,c);
+				grid.set(xIndex,yIndex,c);
 				xIndex++;//Move to the right
 			}
 			xIndex=0;//Back to the first column
