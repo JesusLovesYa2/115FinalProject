@@ -6,9 +6,6 @@ Display::Display(Map* mp) {
 	m = mp;
 	r = m->get_height();
 	c = m->get_width();
-	int tr = system("tput lines");
-	int tc = system("tput cols");
-	cout << tr << " " << tc << endl;
 }
 
 Display::~Display() {
@@ -22,6 +19,7 @@ std::ostream& operator<<(std::ostream& os, Color& c) {
 }
 
 void Display::print() {
+	system("clear");
 	for (int i = 0; i < r; i++) {
 		for (int j = 0; j < c; j++) {
 			char ch = m->get(j,i);

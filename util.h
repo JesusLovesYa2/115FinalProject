@@ -120,16 +120,17 @@ class Matrix {
 	}
 
 	bool set(int x, int y, T v) {
-		//cout << "set(" << x << "," << y << ")" << endl;
+		//cout << "set(" << x << "," << y << ")" << endl; 
+		bool r = true;
 		if (vc->find(x) == -1 || vr->find(y) == -1) {
 			//cout << "set failed (invalid)" << endl;
-			return false;
+			r = false;
 		}
 		if (a->get(y*w+x) == v) {
 			//cout << "set failed (equal)" << endl;
-			return false;
+			r = false;
 		}
-		return a->place(v,y*w+x);
+		return r && a->place(v,y*w+x);
 	}
 
 	void set_ms(int nm) {
@@ -170,6 +171,7 @@ class Matrix {
 
 	int add_c() {
 		//add column and return its number (lowest available) 
+		int r = -1;
 		for (int i = 0; i < mc; i++) {
 			if (vc->find(i) == -1) {
 				vc->push_in(i);
@@ -177,28 +179,32 @@ class Matrix {
 				for (int j = 0; j < vr->get_size(); j++) {
 					set(i,vr->get(j),dv);
 				}
-				return i;
+				r = i;
 			}
 		}
 		//if no deleted columns 
-		vc->push_in(mc);
-		Array<T>* na = a;
-		mc++;
-		//instead of inserting at new positions (tried and failed), just reallocate the Array 
-		a = new Array<T>(mc*mr,dv,ms);
-		for (int i = 0; i < h; i++) {
-			for (int j = 0; j < w; j++) {
-				a->place(na->get(i*w+j),i*mc+j);
+		if (r == -1) {
+			vc->push_in(mc);
+			Array<T>* na = a;
+			mc++;
+			//instead of inserting at new positions (tried and failed), just reallocate the Array 
+			a = new Array<T>(mc*mr,dv,ms);
+			for (int i = 0; i < h; i++) {
+				for (int j = 0; j < w; j++) {
+					a->place(na->get(i*w+j),i*mc+j);
+				}
 			}
+			delete na;
+			w = mc;
+			r = mc - 1;
 		}
-		delete na;
-		w = mc;
 		//cout << "size=" << a->get_size() << endl;
-		return mc -1 ;
+		return r;
 	}
 	int add_r() {
 		//like add_c() but for row 
 		//vr->print();
+		int r = -1;
 		for (int i = 0; i < mr; i++) {
 			if (vr->find(i) == -1) {
 				//vr->print();
@@ -208,20 +214,23 @@ class Matrix {
 					set(vc->get(j),i,dv);
 				}
 				//vr->print();
-				return i;
+				r = i;
 			}
 		}
-		for (int i = 0; i < w; i++) {
-			a->push_back(dv);
+		if (r == -1) {
+			for (int i = 0; i < w; i++) {
+				a->push_back(dv);
+			}
+			vr->push_in(mr);
+			mr++;
+			h = mr;
+			//cout << "size=" << a->get_size() << endl;
+			r = mr-1;
 		}
-		vr->push_in(mr);
-		mr++;
-		h = mr;
-		//cout << "size=" << a->get_size() << endl;
-		return mr-1;
+		return r;
 	}
 
-	bool add_c(int c) {
+	/*bool add_c(int c) {
 		//don't use this -- just here because I wrote it 
 		if (vc->find(c) != -1) return false;
 		else if (c < w) {
@@ -268,7 +277,7 @@ class Matrix {
 			return true;
 		}
 		return false;
-	}
+	}*/
 };
 
 Matrix<int> cross(Matrix<int>& M, Matrix<int>& N);//defined in util.cc 

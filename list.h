@@ -184,9 +184,10 @@ class List {
 		return push_at(v,size + 1);//head is 0, 1 to size are items, size + 1 is tail 
 	}
 	bool push_at(T v, int p) {
+		bool r = 1;
 		if (p < 1 || p > size + 1) {
 			throw out_of_range("Invalid size for List push");
-			return 0;
+			r = 0;
 		}
 		LNode<T>* pr = get_node(p-1);
 		LNode<T>* ne = get_node(p);
@@ -200,17 +201,20 @@ class List {
 		pr = nullptr;
 		ne = nullptr;
 		at = nullptr;
-		return 1;
+		return r;
 	}
 	bool push_in(T v) {
+		bool r = 0,b = 0;
 		for (int i = 1; i <= size; i++) {
 			if (get(i) > v) {
-				return push_at(v,i);
+				r = push_at(v,i);
+				b = 1;
 			}
 		}
-		return push_back(v);
+		if (!b) r = push_back(v);
+		return r;
 	}
-	bool place(T v, int p) {
+	bool place(T v, int p) {//TODO - mark 
 		if (p < 1 || p > size) {
 			throw out_of_range("Invalid size for List place");
 			return 0;

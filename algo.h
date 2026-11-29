@@ -43,10 +43,6 @@ class GraphAlgo {
 	}
 
 	//		Algos 
-	void bellman_ford() {
-		//todo 
-	}
-
 	Graph<T>* dijkstraSS(int n) {
 		//n is the name of the source GNode, not its value 
 		//initSingleSrc(g,s);//probably don't need this (doing below) 

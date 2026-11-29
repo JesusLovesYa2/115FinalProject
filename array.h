@@ -27,17 +27,18 @@ class Array {
         return head + p*sizeof(T);
     }
     bool check_size() {
+		bool r = 1;
 		if (size > slimit) {
 			die("Array size out of bounds");
-			return 0;//shouldn't be reachable (die calls exit(1)) 
+			r = 0;//shouldn't be reachable (die calls exit(1)) 
 		}
 		if (head + (size-1)*sizeof(T) != tail && size - 1 >= 0) {
 			//die("Tail not at end.");
 			cout << ((tail - head) / sizeof(T)) << " " << size-1 << endl;
 			delete head;
-			return 0;
+			r = 0;
 		}
-		return 1;
+		return r;
     }
     
     public:
@@ -90,13 +91,15 @@ class Array {
     }
     bool push_front(T v) {
         //insert before head 
+		bool r;
         if (size == 0) {
 			*head = v;
 			size++;
 			tail = head;
-			return check_size();
+			r = check_size();
 		}
-		else return rshift(0, size - 1, 1, v);
+		else r = rshift(0, size - 1, 1, v);
+		return r;
     }
     bool push_back(T v) {
         //insert after tail 
@@ -156,58 +159,72 @@ class Array {
     }
     bool pop_all(T v) {
         //pop every instance of v 
+		bool r = true;
         int p = find(v);
-		if (p == -1) return false;
+		if (p == -1) r = false;
         while (p >= 0) {
-            if (!pop_at(p)) return false;
+            if (!pop_at(p)) r = false;
             p = find(v);
         }
-		return true;
+		return r;
     }
     bool pop_at(int p) {
         //delete element at p 
-		if (p < 0 || p > size - 1) return 0;
-        lshift(p + 1, size - 1, 1, *head);
-        return pop_back();
+		bool r;
+		if (p < 0 || p > size - 1) r = 0;
+		else {
+			lshift(p + 1, size - 1, 1, *head);
+        	r = pop_back();
+		}
+		return r;
     }
     void clear() {
         int s = size;
+		bool r = true;
         for (int i = 0; i < s; i++) {
-            pop_back();
+            if (!pop_back()) r = 0;
         }
-		check_size();
+		return r && check_size();
     }
-    //}
+	//}
     
     //Linear searches {
     int find(T v, int p = 0) const {
         //find first v at or after p 
-		if (p >= size || p < 0) return -1;
-        T* cur = head + (p * sizeof(T));
-        bool isFound = (*cur == v);
-        int i = 0;
-        while (cur != tail && !isFound) {
-            cur += sizeof(T);
-            isFound = (*cur == v);
-            i++;
-        }
-        if (!isFound) i = -1;
-        return i;
+		int r;
+		if (p >= size || p < 0) r = -1;
+		else {
+			T* cur = head + (p * sizeof(T));
+        	bool isFound = (*cur == v);
+        	int i = 0;
+        	while (cur != tail && !isFound) {
+        	    cur += sizeof(T);
+        	    isFound = (*cur == v);
+        	    i++;
+        	}
+        	if (!isFound) i = -1;
+			r = i;
+		}
+        return r;
     }
     int rfind(T v, int p = 0) const {
-        // find last v at or before p (counted backward from tail)
+        // find last v at or before p (counted backward from tail) 
+		int r;
         T* cur = tail - (p * sizeof(T));
         bool isFound = (*cur == v);
 		//cout << *cur << endl;
-		if (isFound) return size - 1;
-        int i = size - 1 - p;
-        while (cur != head && !isFound) {
-            cur -= sizeof(T);
-            isFound = (*cur == v);
-            i--;
-        }
-        if (!isFound) i = -1;
-        return i;
+		if (isFound) r = size - 1;
+		else {
+        	int i = size - 1 - p;
+        	while (cur != head && !isFound) {
+        	    cur -= sizeof(T);
+        	    isFound = (*cur == v);
+        	    i--;
+        	}
+        	if (!isFound) i = -1;
+			r = i;
+		}
+        return r;
     }
     Array<int> find_all(T v, int p = 0) const {
         //like find, but lists them all 
@@ -340,15 +357,17 @@ class Array {
     }
     bool place(T v, int p) {
         //set index p to value v 
+		bool r = 1;
 		if (p < 0 || p >= size) {
 			cout << "Attempt to place at index " << p << " in Array of size " << size << endl;
-			return false;
+			r = 0;
 		}
-		T* cur = head + (p * sizeof(T));
-        *cur = v;
-		cur = nullptr;
-		return true;
-		check_size();
+		else {
+			T* cur = head + (p * sizeof(T));
+        	*cur = v;
+			cur = nullptr;
+		}
+		return r && check_size();
     }
     int get_size() const {
         return size;
