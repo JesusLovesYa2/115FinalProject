@@ -12,8 +12,8 @@ class Map {
 	Matrix<char>* grid;//I've been doing all this in the web editor, I'll test the code in a bit
 	
 public:
-	Map(ifstream inputFile) {//Make a map from a input file
-		//We have a decision to make, 1.Make the Map grow dynamicly while reading or 2. Make a bigger map than we need and fill it in as we go.
+	Map(ifstream& inputFile) {//Make a map from a input file 
+		  //We have a decision to make, 1.Make the Map grow dynamicly while reading or 2. Make a bigger map than we need and fill it in as we go.
 		inputFile.open("map1.txt", ifstream::in);
 		if (!inputFile.is_open()) {
 			std::cout<<"File did not open, using a default matrix"<<std::endl;
