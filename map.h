@@ -12,10 +12,10 @@ class Map {
 	Matrix<char>* grid;//I've been doing all this in the web editor, I'll test the code in a bit
 	
 public:
-	Map(ifstream inputFile) {//Make a map from a input file
-		//We have a decision to make, 1.Make the Map grow dynamicly while reading or 2. Make a bigger map than we need and fill it in as we go.
+	Map(ifstream& inputFile) {//Make a map from a input file 
+		  //We have a decision to make, 1.Make the Map grow dynamicly while reading or 2. Make a bigger map than we need and fill it in as we go.
 		inputFile.open("map1.txt", ifstream::in);
-		if (!inFile.is_open()) {
+		if (!inputFile.is_open()) {
 			std::cout<<"File did not open, using a default matrix"<<std::endl;
 			//TODO default matrix here with default value that will signal to read a newline if reached by the mapToGraph function, 
 			//I'm thinking '!' is good.
@@ -60,16 +60,16 @@ public:
 	}
 
 	void print(bool n= false) {//Print all the values, the bool n changes the layout for printing and the results
-		grid.print(n);			//(It looks to me that n true relies on individual arrays and n false just uses the matrix)
+		grid->print(n);			//(It looks to me that n true relies on individual arrays and n false just uses the matrix)
 	}
 
 	bool pop_c(int c) {
 		//remove a column without moving others 
-		return grid->pop_c();
+		return grid->pop_c(c);
 	}
 	bool pop_r(int r) {
 		//remove a row without moving others 
-		return grid->pop_r();
+		return grid->pop_r(r);
 	}
 
 	//Both find an empty row/column and fill in default values or make a new row/column if there is no empty space

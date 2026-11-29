@@ -197,8 +197,9 @@ void mapToGraph(Map m, char character, Graph* g){//The map is our blueprint, the
         OToD=1000;
           
       }else {
-          std::cout<< "You entered an invalid character."<<std::endl;
+          //std::cout<< "You entered an invalid character."<<std::endl;
           //return;//Not sure how to exit here
+		  die("You entered an invalid character.");
       }
 
     //TODO make the graph from the map here

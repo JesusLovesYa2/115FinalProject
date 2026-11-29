@@ -75,10 +75,10 @@ class Matrix {
 		h = nh;
 		mr = h;
 		dv = v;
-		ms = nm;
+		ms = nm*nm;
 		a = new Array<T>(w*h, dv, ms);
-		vc = new Array<int>(w,-1);
-		vr = new Array<int>(h,-1);
+		vc = new Array<int>(w,-1,nm);
+		vr = new Array<int>(h,-1,nm);
 		for (int i = 0; i < w; i++) {
 			vc->place(i,i);
 		}
@@ -93,6 +93,8 @@ class Matrix {
 	}
 
 	void test() {
+		//this is a test from when I wrote the class 
+		//can be safely ignored 
 		for (int i = 0; i < h; i++) {
 			for (int j = 0; j < w; j++) {
 				set(j,i,i*w+j);
@@ -108,6 +110,7 @@ class Matrix {
 	}
 
 	T get(int x, int y) const {
+		//todo - make this return instead of die 
 		if (vc->find(x) == -1 || vr->find(y) == -1) {
 			cerr << x << " " << y << endl;
 			die("Invalid index for Matrix::get()");
@@ -127,6 +130,10 @@ class Matrix {
 			return false;
 		}
 		return a->place(v,y*w+x);
+	}
+
+	void set_ms(int nm) {
+		ms = nm;
 	}
 
 	void iota(int max = 9, int min = 0) {
@@ -177,6 +184,7 @@ class Matrix {
 		vc->push_in(mc);
 		Array<T>* na = a;
 		mc++;
+		//instead of inserting at new positions (tried and failed), just reallocate the Array 
 		a = new Array<T>(mc*mr,dv,ms);
 		for (int i = 0; i < h; i++) {
 			for (int j = 0; j < w; j++) {

@@ -2,48 +2,48 @@
 
 using namespace std;
 
-Display::Display(/*Map* mp*/) {
-	//m = mp;
-	//r = m->get_rows();
-	//c = m->get_cols();
+Display::Display(Map* mp) {
+	m = mp;
+	r = m->get_height();
+	c = m->get_width();
 	int tr = system("tput lines");
 	int tc = system("tput cols");
 	cout << tr << " " << tc << endl;
 }
 
 Display::~Display() {
-	//delete m;
+	delete m;
 }
 
+//Didn't end up using Color, will probably delete later 
 std::ostream& operator<<(std::ostream& os, Color& c) {
 	os << c.r << ";" << c.g << ";" << c.b;
 	return os;
 }
 
-void Display::print(int r, int c, bool path) {
-	//TODO - get output character from m 
-	char ch = 'G';
-	string s;
-	s += ch;
-	s += " ";
-
-	//move cursor 
-	//TODO - convert r and c into strings 
-	//TODO - BUG - const char* can't be built like this 
-	//				no idea how to get ints into system(), then 
-	const char* cmd = "tput cup " + r + ' ' + c + '\000';
-	cout << cmd << endl;
-	system(cmd);
-	//cout << "test" << endl;
-	
-	//decide colors 
-	int fg = get_fg_color(ch);
-	int bg = (path ? 52 : 0);
-
-	//write output character 
-	print_string(s,fg,bg);
-	
-	//TODO - return cursor to user 
+void Display::print() {
+	for (int i = 0; i < r; i++) {
+		for (int j = 0; j < c; j++) {
+			char ch = m->get(j,i);
+			string s;
+			s += ch;
+			s += " ";
+			
+			//TODO - how to store which tiles are path tiles? 
+			bool path = false;
+			
+			//decide colors 
+			int fg = get_fg_color(ch);
+			int bg = (path ? 52 : 0);
+			
+			//write output character 
+			print_string(s,fg,bg);
+		}
+		cout << endl;
+	}
+	cout << endl;
+	//TODO - move this line to whatever function handles the UI 
+	cout << "Enter character name or coordinates to select, or enter \' \' or \'c\' to continue: ";
 }
 
 void print_string(string s, int fg, int bg) {

@@ -25,9 +25,6 @@ int main() {
 		}
 		cout << endl;
 	}
-
-	Display d;
-	d.print(0,0,1);
 	
 	for (int i = 0; i < 256; i++) {
 		if (i % 4 == 0 && i) cout << endl;
@@ -40,6 +37,11 @@ int main() {
 		cout << "\t";
 	}
 	cout << endl;
+
+	ifstream ifs;
+	Map m(ifs);
+	Display d(&m);
+	d.print();
 }
 
 

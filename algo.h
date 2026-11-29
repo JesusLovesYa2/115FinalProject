@@ -110,25 +110,6 @@ class GraphAlgo {
 		}
 		return rg;
 	}
-	void dijkstraAP() {
-		//TODO 
-		//like SS, but for every vertex 
-	}
-
-	void floyd_warshall() {
-		//TODO 
-		// 
-	}
-
-	Graph<T> kruskal() {
-		//TODO 
-		//returned Graph is an mst 
-	}
-
-	Graph<T> prim() {
-		//todo 
-		//returns an MST 
-	}
 #undef GNode 
 };
 
