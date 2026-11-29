@@ -133,69 +133,69 @@ void mapToGraph(Map m, char character, Graph* g){//The map is our blueprint, the
 
       }else if(character == 'F'){//The fish that must stay in the water
                 //For the cannot parts we'll just jack up the edge weights to an extreme amount like 1000
-      //From mountains to x
-      MToM=1000;
-      MToP =1000;
-      MToF=1000;
-      MToD=1000;
-      MToO=1000;
-    
-      //From plains to x
-      PToM =1000;
-      PToP =1000;
-      PToF=1000;
-      PToD=1000;
-      PToO=1000;
-    
-      //From forests to x
-      FToM =1000;
-      FToP=1000;
-      FToF=1000;
-      FToD=1000;
-      FToO=1000;
-    
-      //From deserts to x
-      DToM =1000;
-      DToP=1000;
-      DToF=1000;
-      DToD=1000;
-      DToO=1000;
-    
-      //From oceans to x
-      OToM =1000;
-      OToP=1000;
-      OToF=1000;
-      OToD=1000;
-      //Ocean to ocean is the only thing you shouldn't change
+        //From mountains to x
+        MToM=1000;
+        MToP =1000;
+        MToF=1000;
+        MToD=1000;
+        MToO=1000;
+      
+        //From plains to x
+        PToM =1000;
+        PToP =1000;
+        PToF=1000;
+        PToD=1000;
+        PToO=1000;
+      
+        //From forests to x
+        FToM =1000;
+        FToP=1000;
+        FToF=1000;
+        FToD=1000;
+        FToO=1000;
+      
+        //From deserts to x
+        DToM =1000;
+        DToP=1000;
+        DToF=1000;
+        DToD=1000;
+        DToO=1000;
+      
+        //From oceans to x
+        OToM =1000;
+        OToP=1000;
+        OToF=1000;
+        OToD=1000;
+        //Ocean to ocean is the only thing you shouldn't change
             
       }else if(character == 'G'){//The frog that can go everywhere except in the mountains and the desert.
                 //For the cannot parts we'll just jack up the edge weights to an extreme amount like 1000
-      //From mountains to x
-      MToM=1000;
-      MToP =1000;
-      MToF=1000;
-      MToD=1000;
-      MToO=1000;
-    
-      //From plains to x
-      PToM =1000;
-      PToD=1000;
-    
-      //From forests to x
-      FToM =1000;
-      FToD=1000;
-    
-      //From deserts to x
-      DToM =1000;
-      DToP=1000;
-      DToF=1000;
-      DToD=1000;
-      DToO=1000;
-    
-      //From oceans to x
-      OToM =1000;
-      OToD=1000;
-        
+        //From mountains to x
+        MToM=1000;
+        MToP =1000;
+        MToF=1000;
+        MToD=1000;
+        MToO=1000;
+      
+        //From plains to x
+        PToM =1000;
+        PToD=1000;
+      
+        //From forests to x
+        FToM =1000;
+        FToD=1000;
+      
+        //From deserts to x
+        DToM =1000;
+        DToP=1000;
+        DToF=1000;
+        DToD=1000;
+        DToO=1000;
+      
+        //From oceans to x
+        OToM =1000;
+        OToD=1000;
+          
       }else {
           std::cout<< "You entered an invalid character."<<std::endl;
           //return;//Not sure how to exit here
@@ -204,11 +204,6 @@ void mapToGraph(Map m, char character, Graph* g){//The map is our blueprint, the
     //TODO make the graph from the map here
     char holdForTranslate;//Current tile
 
-    //char holdForTranslateN;//Tile north
-    //char holdForTranslateW;//Tile west
-    //char holdForTranslateE;//Tile east
-    //char holdForTranslateS;//Tile south
-
     //To hold the ints from insert so we can connect, -1 will be my "invalid" value
     Matrix<int> holdInserts(10, 10, -1);// 10 by 10 matrix filled with -1 by default. Default size is 100 but we can make it bigger
 
@@ -216,38 +211,11 @@ void mapToGraph(Map m, char character, Graph* g){//The map is our blueprint, the
         for(int j =0; j<m.get_width(); j++){Iterate over the width
           //Get nodes and surroundings
           holdForTranslate = m.get(j, i);
-          /*                                  
-          if(j<=0){//Left is out of the map
-            holdForTranslateW='!';
-          }else{
-            holdForTranslateW=m.get(j-1, i);
-          }
-
-          if(j>=m.get_width()){//Right is out of the map
-            holdForTranslateE='!';
-          }else{
-            holdForTranslateE=m.get(j+1, i);
-          }
-                                            
-          if(i<=0){//Up is out of the map
-            holdForTranslateN='!';
-          }else{
-            holdForTranslateN=m.get(j, i-1);
-          }
-                                            
-          if(j>=m.get_width()){//Down is out of the map
-            holdForTranslateS='!';
-          }else{
-            holdForTranslateS=m.get(j, i+1);
-          }
-          */
-
-      //TODO make graph using insert and connect
-      //Since connect requires us to know the values that we want to connect, we need store ints so lets use a matrix
+          //Since connect requires us to know the values that we want to connect, we need store ints so lets use a matrix
       
-      if(holdForTranslate!='!'){//If the center is invalid then nothing should connect to it
-        holdInserts.set(j,i,g->insert(holdForTranslate));//Do all the inserts before the connects, does not increase O time complexity
-        //because it isn't nested
+          if(holdForTranslate!='!'){//If the center is invalid then nothing should connect to it
+          holdInserts.set(j,i,g->insert(holdForTranslate));//Do all the inserts before the connects, does not increase O time complexity
+          //because it isn't nested
       }
        //"else" Do nothing, I would normally use a else break here since we reached the end of valid
        //Characters for the line but we are NOT allowed to use breaks
