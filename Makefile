@@ -15,3 +15,7 @@ util.o: util.h util.cc graph.h array.h list.h queues.h
 
 display.o: display.cc display.h 
 	g++ display.cc -c $(FLAGS) -o display.o 
+
+#TODO - map.h and mapToGraph.h aren't listed as dependencies for Make 
+
+

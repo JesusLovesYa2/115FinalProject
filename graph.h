@@ -54,10 +54,11 @@ class Graph {
 	}
 
 	GNode* get_node(int n) const {
+		GNode* r = nullptr;
 		for (int i = 0; i < a->get_size(); i++) {
-			if (a->get(i)->x == n) return a->get(i);
+			if (a->get(i)->x == n) r = a->get(i);
 		}
-		return nullptr;
+		return r;
 	}
 	int get_edge(int s, int e) const {
 		return M->get(s,e);
@@ -66,15 +67,16 @@ class Graph {
 	//		Checkers 
 	bool is_weighted() const {
 		//check for any edges with weight 0<w<100 
+		bool r = false;
 		for (int i = 0; i < a->get_size(); i++) {
 			int s = a->get(i)->x;
 			for (int j = 0; j < a->get_size(); j++) {
 				int e = a->get(j)->x;
 				int v = get_edge(s,e);
-				if (v > 0 && v < 100) return true;
+				if (v > 0 && v < 100) r = true;
 			}
 		}
-		return false;
+		return r;
 	}
 	bool is_directed() const {
 		return isDirected;
@@ -125,6 +127,7 @@ class Graph {
 		//and insert it into the graph 
 		//return its name 
 		//else return -1 
+		int re;
 		int c = M->add_c();
 		int r = M->add_r();
 		if (get_edge(c,r) != 0) {
@@ -133,15 +136,16 @@ class Graph {
 		}
 		//cout << endl << "insert->cut(" << c << "," << r << ") " << cut(c,r) << endl;
 		//M->print(1);
+		re = r;
 		if (c != r) {
 			//cout << c << " " << r << endl;
-			return -1;
+			re = -1;
 		}
 		GNode* n = new GNode(c,v);
 		a->push_back(n);
 		n = nullptr;
 		delete n;
-		return r;
+		return re;
 	}
 	
 	//		Pop 
@@ -155,12 +159,13 @@ class Graph {
 		//else return false 
 		bool c = M->pop_c(n);
 		bool r = M->pop_r(n);
+		bool b = false;
 		for (int i = 0; i < a->get_size(); i++) {
-			if (a->get(i)->x == n) {
+			if (a->get(i)->x == n && !b) {
 				GNode* g = a->get(i);
 				a->pop_at(i);
 				delete g;
-				break;
+				b = true;
 			}
 		}
 		return c && r;
@@ -168,19 +173,20 @@ class Graph {
 
 	//		Search 
 	void BFS() {
-		if (!a->get_size()) return;
-		Queue<GNode> f;
-		Array<GNode> v;
-		f.push(*(a->get(0)));
-		while (f.get_size()) {
-			GNode c = f.pop();
-			v.push_back(c);
-			Array<GNode>* n = get_adjacent(c.x);
-			for (int i = 0; i < n->get_size(); i++) {
-				if (v.find(n->get(i)) == -1) f.push(n->get(i));
+		if (a->get_size()) {
+			Queue<GNode> f;
+			Array<GNode> v;
+			f.push(*(a->get(0)));
+			while (f.get_size()) {
+				GNode c = f.pop();
+				v.push_back(c);
+				Array<GNode>* n = get_adjacent(c.x);
+				for (int i = 0; i < n->get_size(); i++) {
+					if (v.find(n->get(i)) == -1) f.push(n->get(i));
+				}
+				delete n;
+				c.print();
 			}
-			delete n;
-			c.print();
 		}
 	}
 	

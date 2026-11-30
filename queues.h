@@ -216,20 +216,24 @@ struct PQNode {
 	}
 	
 	bool operator<(PQNode& q) {
-		if (isMax) return prio > q.prio;
-		return prio < q.prio;
+		bool r = prio < q.prio;
+		if (isMax) r = prio > q.prio;
+		return r;
 	}
 	bool operator>=(PQNode& q) {
-		if (isMax) return prio <= q.prio;
-		return prio >= q.prio;
+		bool r = prio >= q.prio;
+		if (isMax) r = prio <= q.prio;
+		return r;
 	}
 	bool operator>(PQNode& q) {
-		if (isMax) return prio < q.prio;
-		return prio > q.prio;
+		bool r = prio > q.prio;
+		if (isMax) r = prio < q.prio;
+		return r;
 	}
 	bool operator<=(PQNode& q) {
-		if (isMax) return prio >= q.prio;
-		return prio <= q.prio;
+		bool r = prio <= q.prio;
+		if (isMax) r = prio >= q.prio;
+		return r;
 	}
 };
 
@@ -258,10 +262,11 @@ class PQ {
 	}
 
 	bool set_prio(T d, int p) {
+		bool r = 1;
 		int pos = find(d);
-		if (find == -1) return 0;
-		if (!(a->pop_at(pos))) return 0;
-		return push(d,p);
+		if (find == -1) r = 0;
+		if (!(a->pop_at(pos))) r = 0;
+		return r && push(d,p);
 	}
 
 	void set_x_n(bool b) {
@@ -292,10 +297,11 @@ class PQ {
 	}
 
 	int find(T v) {
+		int r = -1;
 		for (int i = 0; i < a->get_size(); i++) {
-			if (a->get(i).data == v) return i;
+			if (a->get(i).data == v) r = i;
 		}
-		return -1;
+		return r;
 	}
 };
 
@@ -324,10 +330,11 @@ class LPQ {
 	}
 	
 	bool set_prio(T d, int p) {
+		bool r = 1;
 		int pos = find(d);
-		if (pos == -1) return 0;
+		if (pos == -1) r = 0;
 		l->pop_at(pos);
-		return push(d,p);
+		return r && push(d,p);
 	}
 	void set_x_n(bool b) {
 		isMax = b;//1 is max, 0 is min 
@@ -357,10 +364,11 @@ class LPQ {
 	}
 
 	int find(T v) {
+		int r = -1;
 		for (int i = 1; i <= l->get_size(); i++) {
-			if (l->get(i).data == v) return i;
+			if (l->get(i).data == v) r = i;
 		}
-		return -1;
+		return r;
 	}
 };
 
