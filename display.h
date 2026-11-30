@@ -38,6 +38,9 @@ class Display {
 	void put_char(char n, int nr, int nc);
 
 	Character* get_char(char n);
+	Character* get_char_at(int row, int col);
+
+	void step(char n);
 };
 
 

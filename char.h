@@ -29,9 +29,20 @@ class Character {
 	Pair<int,int> get_pos() const {
 		return pos;
 	}
+	void set_pos(int r, int c) {
+		pos.x = r;
+		pos.y = c;
+	}
+
+	Graph<char>* get_graph() {
+		return g;
+	}
 
 	Graph<char>* get_path() {
 		return p;
+	}
+	void set_path(Graph<char>* np) {
+		p = np;
 	}
 
 	void go_to(int row, int col) {

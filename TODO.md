@@ -4,11 +4,8 @@ Constructor segfault
 Method to return a character's start position 
 #### Display 
 #### Main 
-Finish the UI 
 #### Character 
-Write go_to() 
 #### Other 
-Update Makefile dependencies 
 
 ## Documentation 
 Add comments 

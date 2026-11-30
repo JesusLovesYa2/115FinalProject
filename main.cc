@@ -5,6 +5,7 @@
 #include "char.h"
 
 #include <iostream>
+#include <cctype>
 
 using namespace std;
 
@@ -89,15 +90,38 @@ int main() {
 			loop = 0;
 		}
 		else if (cmd == 's') {
-			//TODO - select character 
-			//TODO - draw a path 
+			cout << "Enter name or coordinates: ";
+			cmd = cin.get();
+			string cs = "MBFG";
+			Character* ch = nullptr;
+			if (cs.find(cmd) != string::npos) {
+				ch = d.get_char(cmd);
+			}
+			else if (isdigit(cmd)) {
+				char cmd2 = cin.get();//eat the separator 
+				cmd2 = cin.get();
+				ch = d.get_char_at(cmd - 48, cmd2 - 48);
+			}
+			else cout << "Name or coordinates not acceptable." << endl;
+			if (ch) {
+				cout << "Enter target coordinates: ";
+				cmd = cin.get();
+				cmd2 = cin.get();//eat the separator again 
+				cmd2 = cin.get();
+				ch->go_to(cmd - 48, cmd2 - 48);
+			}
+			else cout << "Character not found." << endl;
+			Character* ch = nullptr;
+
 		}
 		else if (cmd == 'c' || cmd == ' ') {
-			//TODO - move characters along paths 
+			d.step('M');
+			d.step('B');
+			d.step('F');
+			d.step('G');
 		}
 	}
-	//TODO - end program 
-	//
+	cout << "Program finished." << endl;
 #endif 
 }
 

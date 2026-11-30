@@ -93,6 +93,7 @@ void print_string(string s, int fg, int bg) {
 }
 
 int get_fg_color(char c) {
+	//given a display character, return its color code 
 	int r = 39;//default color 
 	if (c == '^') r = 7;//white 
 	else if (c == '.') r = 3;//yellow 
@@ -111,6 +112,7 @@ int get_fg_color(char c) {
 }
 
 Character* Display::get_char(char n) {
+	//return a Character* corresponding to the given name n 
 	Character* r = nullptr;
 	if (n == 'M') r = M;
 	else if (n == 'B') r = B;
@@ -118,4 +120,19 @@ Character* Display::get_char(char n) {
 	else if (n == 'G') r = G;
 	return r;
 }
+
+void Display::step(char n) {
+	//move n one step along its path 
+	Character* ch = get_char(n);
+	if (!n) die("Unexpected bad input for step()");//should never run 
+	Pair<int,int> pos = ch->get_pos();
+	Graph<char>* p = ch->get_path();
+	if (pos.x >= 0 && pos.y >= 0 && p) {
+		int opos = pos.x * m->get_width() + pos.y;//pos is in r,c, not x,y 
+		int npos = p->get_adjacent(opos)->get(0).x;
+		p->remove(opos);
+		ch->set_pos(npos / m->get_width(), npos % m->get_width());
+	}
+}
+
 
