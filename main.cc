@@ -2,6 +2,8 @@
 #include "display.h"
 #include "util.h"
 #include "algo.h"
+#include "map.h"
+#include "mapToGraph.h"
 
 #include <iostream>
 
@@ -39,9 +41,16 @@ int main() {
 	cout << endl;
 
 	ifstream ifs;
+	ifs.open("map1.txt", ifstream::in);//In the future maybe open all three maps right away, display them and then let user choose?
 	Map m(ifs);
 	Display d(&m);
 	d.print();
+	//mapToGraph(Map m, char character, Graph * g)
+	//Make a graph for each character
+	Graph<int> monkeyG;
+	Graph<int> BirdG;
+	Graph<int> FishG;
+	Graph<int> FrogG;
 }
 
 
