@@ -70,11 +70,7 @@ int main() {
 	if (bb) die("Start position out of bounds.");*/
 	//see NOTE above 
 	
-	Character M('M', &m);
-	Character B('B', &m);
-	Character F('F', &m);
-	Character G('G', &m);
-
+	
 	Display d(&m);
 	//todo - finish setting up? 
 

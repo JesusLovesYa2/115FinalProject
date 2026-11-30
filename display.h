@@ -21,14 +21,12 @@ class Display {
 	Character* B;
 	Character* F;
 	Character* G;
-	int sr;//screen rows 
-	int sc;//screen columns 
+	//int sr;//screen rows 
+	//int sc;//screen columns 
 	int r;//needed rows (from Map) 
 	int c;//needed columns (from Map) 
-	//Pair<int,int> mp, bp, fp, gp;//moved to Character 
 
 	public:
-	//Display();
 	Display(Map* mp);
 	~Display();
 
@@ -38,6 +36,8 @@ class Display {
 	string fg_color(int c);
 
 	void put_char(char n, int nr, int nc);
+
+	Character* get_char(char n);
 };
 
 

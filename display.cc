@@ -6,6 +6,10 @@ Display::Display(Map* mp) {
 	m = mp;
 	r = m->get_height();
 	c = m->get_width();
+	M = new Character('M',m);
+	B = new Character('B',m);
+	F = new Character('F',m);
+	G = new Character('G',m);
 }
 
 Display::~Display() {
@@ -13,13 +17,27 @@ Display::~Display() {
 }
 
 void Display::print() {
-	system("clear");
+	//print this Display's Map and Characters 
+	system("clear");//runs clear in the terminal 
+	//				to keep the map's screen position consistent 
 	for (int i = 0; i < r; i++) {
 		for (int j = 0; j < c; j++) {
 			char ch = m->get(j,i);
 			string s;
 			s += ch;
 			s += " ";
+
+			//check that this tile isn't under a Character 
+			//if it is, amend the output string 
+			Pair<int,int> ttp(j,i);//this tile's position 
+			Pair<int,int> cmp = M->get_pos();
+			if (ttp == cmp) s.at(0) = 'M';
+			cmp = B->get_pos();
+			if (ttp == cmp) s.at(0) = 'B';
+			cmp = F->get_pos();
+			if (ttp == cmp) s.at(0) = 'F';
+			cmp = G->get_pos();
+			if (ttp == cmp) s.at(0) = 'G';
 			
 			//testing whether current tile is on a path 
 			bool path = false;
@@ -67,26 +85,37 @@ void Display::put_char(char n, int nr, int nc) {
 }
 
 void print_string(string s, int fg, int bg) {
+	//terminal magic 
+	//I think the m in there is the termination for the color codes 
+	//38/48 signal expanded color palettes for fg/bg, respectively
+	//the 5s signal an 8-bit color palette (0-255) 
 	cout << ESC << "38;5;" << fg << ";48;5;" << bg << "m" << s << RESET;
 }
 
 int get_fg_color(char c) {
-	int r = 39;
-	if (c == '^') r = 7;
-	else if (c == '.') r = 3;
-	else if (c == '\"') r = 2;
-	else if (c == '_') r = 10;
-	else if (c == '~') r = 4;
+	int r = 39;//default color 
+	if (c == '^') r = 7;//white 
+	else if (c == '.') r = 3;//yellow 
+	else if (c == '\"') r = 2;//green 
+	else if (c == '_') r = 10;//lightgreen 
+	else if (c == '~') r = 4;//blue 
 	else {
-		Array<char> a(4,0);
-		a.push_back('M');
-		a.push_back('B');
-		a.push_back('F');
-		a.push_back('G');
-		if (a.find(c) != -1) r = 1;
+		Array<char> a(4,0);//I got tired of writing conditionals 
+		a.push_back('M');//so this is better, or at least different 
+		a.push_back('B');//this actually isn't being used 
+		a.push_back('F');//because c is always the terrain anyway 
+		a.push_back('G');//which maybe isn't good? We'll see, ig 
+		if (a.find(c) != -1) r = 1;//red 
 	}
 	return r;
 }
 
-
+Character* Display::get_char(char n) {
+	Character* r = nullptr;
+	if (n == 'M') r = M;
+	else if (n == 'B') r = B;
+	else if (n == 'F') r = F;
+	else if (n == 'G') r = G;
+	return r;
+}
 
