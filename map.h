@@ -15,7 +15,7 @@ class Map {
 public:
 	Map(ifstream& inputFile) {//Make a map from a input file 
 		//We have a decision to make, 1.Make the Map grow dynamicly while reading or 2. Make a bigger map than we need and fill it in as we go.
-		inputFile.open("map1.txt", ifstream::in);
+		//inputFile.open("map1.txt", ifstream::in);//TODO MAKE SURE THAT WE SIMPLY TAKE A INPUTFILE HERE INSTEAD OF FORCING IT TO BE MAP 1
 		if (!inputFile.is_open()) {
 			std::cout << "File did not open, using a default matrix" << std::endl;
 			//TODO default matrix here with default value that will signal to read a newline if reached by the mapToGraph function, 
