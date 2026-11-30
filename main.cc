@@ -78,8 +78,8 @@ int main() {
 	bool loop = true;
 	while (loop) {
 		cout << "Waiting for input ('h' for hint): ";
-		char cmd;
-		cmd = cin.get();//operator>> doesn't capture whitespace 
+		char cmd;//command (all commands are single-character except coordinates (we make a second cmd later for those) 
+		cmd = cin.get();//operator>> doesn't capture whitespace (but we need that) 
 		if (cmd == 'h') {
 			cout << "\'h\' - display this guide." << endl;
 			cout << "\' \' or \'c\' - move all characters one step forward." << endl;
@@ -87,26 +87,26 @@ int main() {
 			cout << "\'q\' - quit." << endl;
 		}
 		else if (cmd == 'q') {
-			loop = 0;
+			loop = 0;//exit the loop when it next goes around 
 		}
 		else if (cmd == 's') {
 			cout << "Enter name or coordinates: ";
 			cmd = cin.get();
-			string cs = "MBFG";
+			string cs = "MBFG";//container str for checking against 
 			Character* ch = nullptr;
 			if (cs.find(cmd) != string::npos) {
-				ch = d.get_char(cmd);
+				ch = d.get_char(cmd);//get character named cmd 
 			}
-			else if (isdigit(cmd)) {
+			else if (isdigit(cmd)) {//from cctype, returns true if '0'<cmd<'9' 
 				char cmd2 = cin.get();//eat the separator 
 				cmd2 = cin.get();
-				ch = d.get_char_at(cmd - 48, cmd2 - 48);
+				ch = d.get_char_at(cmd - 48, cmd2 - 48);//get character at cmd1, cmd2 (- 48 is to convert from char to int) 
 			}
 			else cout << "Name or coordinates not acceptable." << endl;
 			if (ch) {
 				cout << "Enter target coordinates: ";
 				cmd = cin.get();
-				cmd2 = cin.get();//eat the separator again 
+				cmd2 = cin.get();//nom 
 				cmd2 = cin.get();
 				ch->go_to(cmd - 48, cmd2 - 48);
 			}
@@ -115,13 +115,13 @@ int main() {
 
 		}
 		else if (cmd == 'c' || cmd == ' ') {
-			d.step('M');
-			d.step('B');
+			d.step('M');//cleaner to repeat this one function 
+			d.step('B');//compared to making Display handle them all 
 			d.step('F');
 			d.step('G');
 		}
 	}
-	cout << "Program finished." << endl;
+	cout << "Program finished." << endl;//Goodbye 
 #endif 
 }
 

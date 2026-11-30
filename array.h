@@ -7,31 +7,43 @@
 
 using namespace std;
 
-const int ASMAX = 100;
+const int ASMAX = 100;//default array capacity 
 
 inline void die(string m) {
+	//outputs the given error message
+	//then terminates the entire program 
+	//when "return false" and "throw(std::range_error)" aren't enough 
+	//(or when you can't remember "throw(std::range_error)") 
 	cerr << m << endl;
-	exit(1);
+	exit(1);//if 0 is good (I think), 1 is probably not good (I hope) 
 }
 
 template <typename T>
 class Array {
-    //26.09.05 - added tests for get_unique and subarr, debugged both 
+	//indexed block of preallocated memory 
+	//pretends to be dynamically sized by restricting index access to existing items 
     int size;
     T* head;
     T* tail;
-	int slimit = ASMAX;
+	int slimit = ASMAX;//Size limit (how much memory to allocate) 
     
     T* getbd(int p) {
-        //get with backdoor returns ptr to element in array
+        //get with backdoor returns ptr to element in array 
+		//private for a reason 
         return head + p*sizeof(T);
     }
     bool check_size() {
+		//the strongest bonds are forged after hours of debugging 
 		bool r = 1;
+		//if size somehow exceeds available memory, just bail out now 
 		if (size > slimit) {
 			die("Array size out of bounds");
 			r = 0;//shouldn't be reachable (die calls exit(1)) 
 		}
+
+		//checking if tail is where it should be 
+		//or that size is correct 
+		//either way you look at it, failing this is bad 
 		if (head + (size-1)*sizeof(T) != tail && size - 1 >= 0) {
 			//die("Tail not at end.");
 			cout << ((tail - head) / sizeof(T)) << " " << size-1 << endl;
@@ -86,7 +98,7 @@ class Array {
     
     //Push {
     bool push_at(T v, int p) {
-        //like push_front, but at p 
+        //like push_front, but before p 
         return rshift(p, size - 1, 1, v);
     }
     bool push_front(T v) {
@@ -117,7 +129,9 @@ class Array {
         return check_size();
     }
     bool push_in(T v) {
-        //Array must be sorted! 
+        //assumes Array is sorted 
+		//inserts v in the first place found
+	   	//		that would preserve assumed non-decreasing ordering 
 		check_size();
 		bool r = true;
         bool b = false;
@@ -125,7 +139,6 @@ class Array {
             if (get(i) > v && !b) {
                 r = push_at(v, i);
                 b = true;
-				break;
             }
 			check_size();
         }
@@ -142,7 +155,8 @@ class Array {
         return pop_back();
     }
     bool pop_back() {
-        //delete last element 
+        //pop tail 
+		//(just moves tail forward one element) 
         tail -= sizeof(T);
         size--;
 		return true;
@@ -179,6 +193,7 @@ class Array {
 		return r;
     }
     void clear() {
+		//delete every element 
         int s = size;
 		bool r = true;
         for (int i = 0; i < s; i++) {
@@ -234,11 +249,14 @@ class Array {
         }
         return r;
     }
+	//no rfind_all, because it should return the same as find_all 
+	//(in reversed order, ig, but that's what Array::reverse() is for) 
     //}
     
     //Binary Searches {
     int rbfind(T v, int max = -1, int min = 0) const {
         //recursive binary search 
+		//assumes sorted Array 
         if (max == -1) max = size - 1;
         int mid = (max + min) / 2;
         int r;
@@ -250,6 +268,7 @@ class Array {
     }
     int ibfind(T v) const {
         //iterative binary search 
+		//assumes sorted Array 
         int min = 0;
         int max = size - 1;
         int mid = 0;
@@ -305,6 +324,8 @@ class Array {
 		return b1 && b2;
     }
     void sort() {
+		//sorts the Array 
+		//deprecated - use class Sorter 
         bool dt = true;
         while (dt) {
             dt = false;
@@ -321,6 +342,7 @@ class Array {
     //Misc {
     int count(T v) const {
         //count all instances of v 
+		//like find_all but simpler 
         int c = 0;
         for (int i = 0; i < size; i++) {
             if (get(i) == v) c++;
@@ -329,6 +351,7 @@ class Array {
     }
     T get(int p) const {
         //get value at index p 
+		//warning - will throw oor errors on bad input 
 		if (p > size || p < 0) {
 			cerr << "Attempt to get() index " << p << " in Array of size " << size << ".";
 			throw(std::out_of_range("Array bounds error"));
@@ -337,6 +360,10 @@ class Array {
         return *(head + (p * sizeof(T)));
     }
     void subarr(int s, int e, Array<T>* ret) const {
+		//fills ret with a subarray from [s,e] 
+		//overwrites ret (must exist first) 
+		//todo - make subarr safer 
+		//	(add nullptr/uninit protection for ret) 
         ret->clear();
 		printf("subarr(%d,%d)",s,e);
         if (s >= 0 && e >= s && e < size) {
@@ -347,6 +374,7 @@ class Array {
         }
     }
     void get_unique(Array<T>* ret) const {
+		//like subarr, but returns an Array of unique values from this 
         ret->clear();
         if (size != 0) {
             ret->push_front(get(0));
@@ -357,6 +385,7 @@ class Array {
     }
     bool place(T v, int p) {
         //set index p to value v 
+		//overwrites value at p 
 		bool r = 1;
 		if (p < 0 || p >= size) {
 			cout << "Attempt to place at index " << p << " in Array of size " << size << endl;
@@ -370,6 +399,8 @@ class Array {
 		return r && check_size();
     }
     int get_size() const {
+		//idk why this is down here 
+		//it's a mistake I quickly learned from 
         return size;
     }
     void iota(int s, int max = 9, int min = 0) {
@@ -385,13 +416,8 @@ class Array {
         }
     }
     void print() const {
-        /*T* cur = head;
-        while (cur != tail) {
-            cout << *cur << " ";
-            cur += sizeof(T);
-        }
-        cout << *cur << " - " << size << endl;*/
-        for (int i = 0; i < size; i++) {
+		//prints the array (and its size) 
+		for (int i = 0; i < size; i++) {
 			cout << get(i) << " ";
         }
 		cout << "- " << size << endl;

@@ -3,6 +3,7 @@
 using namespace std;
 
 Display::Display(Map* mp) {
+	//initialize a Display for the given Map 
 	m = mp;
 	r = m->get_height();
 	c = m->get_width();
@@ -13,7 +14,7 @@ Display::Display(Map* mp) {
 }
 
 Display::~Display() {
-	delete m;
+	delete m;//this probably won't cause problems, right? Right? 
 }
 
 void Display::print() {
@@ -30,7 +31,7 @@ void Display::print() {
 			//check that this tile isn't under a Character 
 			//if it is, amend the output string 
 			Pair<int,int> ttp(j,i);//this tile's position 
-			Pair<int,int> cmp = M->get_pos();
+			Pair<int,int> cmp = M->get_pos();//a character's position 
 			if (ttp == cmp) s.at(0) = 'M';
 			cmp = B->get_pos();
 			if (ttp == cmp) s.at(0) = 'B';
@@ -48,18 +49,18 @@ void Display::print() {
 
 			//to test, just find this tile in path graphs 
 			//if it has neighbors, it is part of the path 
-			Array<Pair<int,char>>* r = mp->get_adjacent(i*c+j);
-			if (r->get_size()) path = 1;
-			delete r;
-			r = bp->get_adjacent(i*c+j);
-			if (r->get_size()) path = 1;
-			delete r;
-			r = fp->get_adjacent(i*c+j);
-			if (r->get_size()) path = 1;
-			delete r;
-			r = gp->get_adjacent(i*c+j);
-			if (r->get_size()) path = 1;
-			delete r;
+			Array<Pair<int,char>>* re = mp->get_adjacent(i*c+j);
+			if (re->get_size()) path = 1;
+			delete re;
+			re = bp->get_adjacent(i*c+j);
+			if (re->get_size()) path = 1;
+			delete re;
+			re = fp->get_adjacent(i*c+j);
+			if (re->get_size()) path = 1;
+			delete re;
+			re = gp->get_adjacent(i*c+j);
+			if (re->get_size()) path = 1;
+			delete re;
 
 			mp = nullptr;//these are deleted when going out of scope 
 			bp = nullptr;//but they came from Character 
@@ -133,6 +134,8 @@ void Display::step(char n) {
 		p->remove(opos);
 		ch->set_pos(npos / m->get_width(), npos % m->get_width());
 	}
+	ch = nullptr;//don't delete it yet 
+	p = nullptr;//same as above 
 }
 
 
