@@ -14,20 +14,6 @@
 void print_string(string s, int fg, int bg);
 int get_fg_color(char c);
 
-struct Color {
-	int r;
-	int g;
-	int b;
-
-	Color(int x, int y, int z) {
-		r = x;
-		g = y;
-		b = z;
-	}
-};
-
-std::ostream& operator<<(std::ostream& os, Color& c);
-
 class Display {
 	Map* m;
 	int sr;//screen rows 

@@ -12,12 +12,6 @@ Display::~Display() {
 	delete m;
 }
 
-//Didn't end up using Color, will probably delete later 
-std::ostream& operator<<(std::ostream& os, Color& c) {
-	os << c.r << ";" << c.g << ";" << c.b;
-	return os;
-}
-
 void Display::print() {
 	system("clear");
 	for (int i = 0; i < r; i++) {

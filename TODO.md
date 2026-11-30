@@ -4,7 +4,6 @@ Constructor segfault
 Method to return a character's start position 
 #### Display 
 Find whether tiles are on a path 
-Remove the Color struct 
 #### Main 
 Finish the UI 
 #### Character 
