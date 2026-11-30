@@ -2,39 +2,50 @@
 #include <fstream>//To read in files
 #include <iostream>//Let's us do outputs for tests
 #include <string>//Makes it easier to read the file
+#include <sstream>
 
 /*
 Symbols and meanings for the map
-^=mountain, .=desert, "=forest, =plain(space), ~=water
+^=mountain, .=desert, "=forest,_=plain, ~=water CHANGING PLAIN FROM SPACE TO UNDERSCORE ( vs_)
 */
 class Map {
 
 	Matrix<char>* grid;//I've been doing all this in the web editor, I'll test the code in a bit
-	
+
 public:
 	Map(ifstream& inputFile) {//Make a map from a input file 
-		  //We have a decision to make, 1.Make the Map grow dynamicly while reading or 2. Make a bigger map than we need and fill it in as we go.
+		//We have a decision to make, 1.Make the Map grow dynamicly while reading or 2. Make a bigger map than we need and fill it in as we go.
 		inputFile.open("map1.txt", ifstream::in);
 		if (!inputFile.is_open()) {
-			std::cout<<"File did not open, using a default matrix"<<std::endl;
+			std::cout << "File did not open, using a default matrix" << std::endl;
 			//TODO default matrix here with default value that will signal to read a newline if reached by the mapToGraph function, 
 			//I'm thinking '!' is good.
 			//Matrix(int nw, int nh, T v, int nm = 100), constructor for reference
-			grid = new Matrix<char> (10, 10, '!');// 10 by 10 matrix filled with '!' by default. Default size is 100 but we can make it bigger
+			grid = new Matrix<char>(10, 10, '!');// 10 by 10 matrix filled with '!' by default. Default size is 100 but we can make it bigger
 			//by adding a fourth value
 		}
 		std::string s;
 
+		//Read first line to get width and height
+		getline(inputFile, s);
+		std::istringstream iss(s);
+
+		int holdWidth;
+		int holdHeight;
+		iss >> holdWidth >> holdHeight;
+
+		grid = new Matrix<char>(holdWidth, holdHeight, '!');
+
 		//Use these to to put each char in the right spot
 		int xIndex = 0;
 		int yIndex = 0;
-		
-		while (getline(inputFile,s)){//Read from file into s one line at a time until it can't
-			for(char c : s){//Range based for loop that goes until s is done
-				grid->set(xIndex,yIndex,c);
+
+		while (getline(inputFile, s)) {//Read from file into s one line at a time until it can't
+			for (char c : s) {//Range based for loop that goes until s is done
+				grid->set(xIndex, yIndex, c);
 				xIndex++;//Move to the right
 			}
-			xIndex=0;//Back to the first column
+			xIndex = 0;//Back to the first column
 			yIndex++;//Move down one row
 		}
 	}
@@ -59,7 +70,7 @@ public:
 		return grid->set(x, y, c);
 	}
 
-	void print(bool n= false) {//Print all the values, the bool n changes the layout for printing and the results
+	void print(bool n = false) {//Print all the values, the bool n changes the layout for printing and the results
 		grid->print(n);			//(It looks to me that n true relies on individual arrays and n false just uses the matrix)
 	}
 
@@ -80,3 +91,4 @@ public:
 		return grid->add_r();
 	}
 };
+
