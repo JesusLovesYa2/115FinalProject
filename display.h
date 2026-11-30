@@ -34,6 +34,7 @@ class Display {
 	int sc;//screen columns 
 	int r;//needed rows (from Map) 
 	int c;//needed columns (from Map) 
+	//Pair<int,int> mp, bp, fp, gp;//moved to Character 
 
 	public:
 	//Display();
@@ -44,6 +45,8 @@ class Display {
 
 	string bg_color(int c);
 	string fg_color(int c);
+
+	void put_char(char n, int nr, int nc);
 };
 
 

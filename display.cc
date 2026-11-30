@@ -40,8 +40,11 @@ void Display::print() {
 		cout << endl;
 	}
 	cout << endl;
-	//TODO - move this line to whatever function handles the UI 
-	cout << "Enter character name or coordinates to select, or enter \' \' or \'c\' to continue: ";
+}
+
+void Display::put_char(char n, int nr, int nc) {
+	//place a character named n on the map at r,c 
+	//probably not needed anymore? 
 }
 
 void print_string(string s, int fg, int bg) {
