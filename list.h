@@ -214,16 +214,17 @@ class List {
 		if (!b) r = push_back(v);
 		return r;
 	}
-	bool place(T v, int p) {//TODO - mark 
+	bool place(T v, int p) {
+		bool r = 1;
 		if (p < 1 || p > size) {
 			throw out_of_range("Invalid size for List place");
-			return 0;
+			r = 0;
 		}
 		LNode<T>* at = get_node(p);
 		if (at) at->set_data(v);
-		else return 0;
+		else r = 0;
 		at = nullptr;
-		return 1;
+		return r;
 	}
 
 	//		Pop 
@@ -234,9 +235,9 @@ class List {
 		return pop_at(size);
 	}
 	T pop_at(int p) {
+		T r = head->get_data();
 		if (p < 1 || p > size) {
 			throw out_of_range("Invalid size for List pop");
-			return head->get_data();//TODO - what to return here? 
 		}
 		else {
 			LNode<T>* at = get_node(p);
@@ -246,34 +247,43 @@ class List {
 			at->set_next(nullptr);
 			pr->set_next(ne);
 			ne->set_prev(pr);
-			T r = at->get_data();
+			r = at->get_data();
 			delete at;
 			size--;
-			return r;
 		}
+		return r;
 	}
 	bool pop_first(T v) {
+		bool r = 0;
 		int p = find(v);
 		if (p > 0) {
 			pop_at(p);//popping first shouldn't throw oob when v isn't found 
-			return 1;
+			r = 1;
 		}
-		return 0;
+		return r;
 	}
 	//todo - add bool returns for these ones 
-	void pop_last(T v) {
+	bool pop_last(T v) {
+		bool r = 0;
 		int p = rfind(v);
-		if (p > 0) pop_at(p);//see pop_first() 
+		if (p > 0) {
+			pop_at(p);
+			r = 1;
+		}
+		return r;
 	}
-	void pop_all(T v) {
+	bool pop_all(T v) {
+		bool r = 0;
 		int c = count(v);
 		while (c > 0) {
-			pop_first(v);
+			if (pop_first(v)) r = 1;//return 1 if any are popped 
 			c--;
 		}
+		return r;
 	}
-	void clear() {
-		if (size == 0) return;
+	bool clear() {
+		bool r = 1;
+		if (size == 0) r = 0;
 		LNode<T>* n = head->get_next();
 		LNode<T>* e = tail->get_prev();
 		head->set_next(tail);
@@ -283,24 +293,27 @@ class List {
 		e = nullptr;
 		delete n;
 		size = 0;
+		return r;
 	}
 
 	//		Search 
 	int find(T v) const {
+		int r = -1;
 		LNode<T>* cur = head->get_next();
 		for (int i = 1; i <= size; i++) {
-			if (cur->get_data() == v) return i;
+			if (cur->get_data() == v) r = i;
 			else cur = cur->get_next();
 		}
-		return -1;
+		return r;
 	}
 	int rfind(T v) const {
+		int r = -1;
 		LNode<T>* cur = tail->get_prev();
 		for (int i = size; i > 0; i--) {
-			if (cur->get_data() == v) return i;
+			if (cur->get_data() == v) r = i;
 			else cur = cur->get_prev();
 		}
-		return -1;
+		return r;
 	}
 	List<int> find_all(T v) const {
 		List<int> r;
