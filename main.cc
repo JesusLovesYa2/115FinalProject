@@ -9,6 +9,7 @@ using namespace std;
 
 
 int main() {
+#ifdef TESTING 
 	Graph<int> g;
 	int one = g.insert(1);
 	int two = g.insert(2);
@@ -42,6 +43,32 @@ int main() {
 	Map m(ifs);
 	Display d(&m);
 	d.print();
+#else 
+	cout << "Enter file to read map from: ";
+	string file;
+	cin >> file;
+	cout << "Enter character name (pick from M, B, F, and G): ";
+	char cn;
+	cin >> cn;
+	cout << "Enter character start coordinates (row col): ";
+	int sr, sc;
+	cin >> sr >> sc;
+	
+	//TODO - check all inputs for validity 
+
+	ifstream ifs(file);
+	Map m(ifs);
+	
+	Graph<char>* mg = nullptr;//TODO - properly initialize these 
+	Graph<char>* bg = nullptr;
+	Graph<char>* fg = nullptr;
+	Graph<char>* gg = nullptr;
+	
+	mapToGraph(m, 'M', mg);
+	mapToGraph(m, 'B', bg);
+	mapToGraph(m, 'F', fg);
+	mapToGraph(m, 'G', gg);
+#endif 
 }
 
 
