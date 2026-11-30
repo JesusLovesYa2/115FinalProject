@@ -21,12 +21,36 @@ void Display::print() {
 			s += ch;
 			s += " ";
 			
-			//TODO - how to store which tiles are path tiles? 
+			//testing whether current tile is on a path 
 			bool path = false;
+			Graph<char>* mp = M->get_path();
+			Graph<char>* bp = B->get_path();
+			Graph<char>* fp = F->get_path();
+			Graph<char>* gp = G->get_path();
+
+			//to test, just find this tile in path graphs 
+			//if it has neighbors, it is part of the path 
+			Array<Pair<int,char>>* r = mp->get_adjacent(i*c+j);
+			if (r->get_size()) path = 1;
+			delete r;
+			r = bp->get_adjacent(i*c+j);
+			if (r->get_size()) path = 1;
+			delete r;
+			r = fp->get_adjacent(i*c+j);
+			if (r->get_size()) path = 1;
+			delete r;
+			r = gp->get_adjacent(i*c+j);
+			if (r->get_size()) path = 1;
+			delete r;
+
+			mp = nullptr;//these are deleted when going out of scope 
+			bp = nullptr;//but they came from Character 
+			fp = nullptr;//we still need them there 
+			gp = nullptr;//so null them before they go 
 			
 			//decide colors 
-			int fg = get_fg_color(ch);
-			int bg = (path ? 52 : 0);
+			int fg = get_fg_color(ch);//terrain coloring 
+			int bg = (path ? 52 : 0);//darkred if path, else black 
 			
 			//write output character 
 			print_string(s,fg,bg);
@@ -38,7 +62,8 @@ void Display::print() {
 
 void Display::put_char(char n, int nr, int nc) {
 	//place a character named n on the map at r,c 
-	//probably not needed anymore? 
+	//TODO - probably not needed anymore? 
+	//I'll leave it for now, though 
 }
 
 void print_string(string s, int fg, int bg) {

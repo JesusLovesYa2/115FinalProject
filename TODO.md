@@ -3,7 +3,6 @@
 Constructor segfault 
 Method to return a character's start position 
 #### Display 
-Find whether tiles are on a path 
 #### Main 
 Finish the UI 
 #### Character 

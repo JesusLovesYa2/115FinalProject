@@ -26,8 +26,12 @@ class Character {
 		delete m;
 	}
 
-	Pair<int,int> get_pos() {
+	Pair<int,int> get_pos() const {
 		return pos;
+	}
+
+	Graph<char>* get_path() {
+		return p;
 	}
 
 	void go_to(int row, int col) {

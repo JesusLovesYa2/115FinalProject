@@ -3,6 +3,7 @@
 
 #include "graph.h"
 #include "map.h"
+#include "char.h"
 
 #include <iostream>
 #include <string>
@@ -16,6 +17,10 @@ int get_fg_color(char c);
 
 class Display {
 	Map* m;
+	Character* M;
+	Character* B;
+	Character* F;
+	Character* G;
 	int sr;//screen rows 
 	int sc;//screen columns 
 	int r;//needed rows (from Map) 
