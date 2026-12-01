@@ -352,7 +352,7 @@ class LPQ {
 			l->pop_at(pos);
 			r2 = push(d,p);
 		}
-		return r1 && r2;
+		return r && r2;
 	}
 	void set_x_n(bool b) {
 		isMax = b;//1 is max, 0 is min 
