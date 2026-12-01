@@ -49,39 +49,42 @@ int main() {
 	Display d(&m);
 	d.print();
 #else 
-	cout << "Enter file to read map from: ";
-	string file;
-	cin >> file;
-	/*cout << "Enter character name (pick from M, B, F, and G): ";
-	char cn;
-	cin >> cn;
-	cout << "Enter character start coordinates (row col): ";
-	int sr, sc;
-	cin >> sr >> sc;*/
-	//NOTE - might do this still, but probably not 
-	//easier to include preset start positions for each character 
-	//so they definitely start on a valid tile 
-	
-	/*string testStr = "MBFG";
-	if (testStr.find(cn) == string::npos) die("Not a valid character name.");*/
-	//see NOTE above 
+	ifstream tif("map1.txt");
+	Map tm1(tif);
+	tif.close();
+	tif.open("map2.txt");
+	Map tm2(tif);
+	tif.close();
+	tif.open("map3.txt");
+	Map tm3(tif);
+	tif.close();
+
+	Display d1(&tm1);
+	Display d2(&tm2);
+	Display d3(&tm3);
+
+	cout << "Map 1:" << endl;
+	d1.print();
+	cout << "Map 2:" << endl;
+	d2.print();
+	cout << "Map 3:" << endl;
+	d3.print();
+	cout << "Enter choice: ";
+	int fc;
+	cin >> fc;
+	string file = "map" + static_cast<char>(fc + 48) + ".txt";
 	ifstream ifs(file);
 	if (!ifs.is_open()) die("File could not be opened.");
 	Map m(ifs);
-	ifs.close();
-	/*bool bb = (sr < 0) || (sc < 0);
-	bb = bb || (sr >= m.get_height()) || (sc >= m.get_width());
-	if (bb) die("Start position out of bounds.");*/
-	//see NOTE above 
-	
+	ifs.close();	
 	
 	Display d(&m);
-	//todo - finish setting up? 
 
 	bool loop = true;
 	while (loop) {
 		cout << "Waiting for input ('h' for hint): ";
-		char cmd;//command (all commands are single-character except coordinates (we make a second cmd later for those) 
+		char cmd;
+		//cmd is command (all commands are single-character except coordinates (we make a second cmd later for those) 
 		cmd = cin.get();//operator>> doesn't capture whitespace (but we need that) 
 		if (cmd == 'h') {
 			cout << "\'h\' - display this guide." << endl;
