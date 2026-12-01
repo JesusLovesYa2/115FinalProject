@@ -30,7 +30,7 @@ inline void mapToGraph(Map m, char character, Graph<char>* g) {//The map is our 
     cout << "Print the map real quick" << endl;
     m.print();
     cout << endl;
-    cout << "before xToY" << endl;
+    //cout << "before xToY" << endl;
     Array<int> weights;//Size 24, 5 options for the 5 terrains, 0-24 = 25
     //pointers that the values can be modified
 
@@ -191,50 +191,51 @@ inline void mapToGraph(Map m, char character, Graph<char>* g) {//The map is our 
         //return;//Not sure how to exit here
         die("You entered an invalid character.");
     }
-    cout << weights.push_back(MToM) << endl;
-    cout << weights.push_back(MToP) << endl;
-    cout << weights.push_back(MToF) << endl;
-    cout << weights.push_back(MToD) << endl;
-    cout << weights.push_back(MToO) << endl;
+    weights.push_back(MToM);
+    weights.push_back(MToP);
+    weights.push_back(MToF);
+    weights.push_back(MToD);
+    weights.push_back(MToO);
 
-    cout << weights.push_back(PToM) << endl;
-    cout << weights.push_back(PToP) << endl;
-    cout << weights.push_back(PToF) << endl;
-    cout << weights.push_back(PToD) << endl;
-    cout << weights.push_back(PToO) << endl;
+    weights.push_back(PToM);
+    weights.push_back(PToP);
+    weights.push_back(PToF);
+    weights.push_back(PToD);
+    weights.push_back(PToO);
 
-    cout << weights.push_back(FToM) << endl;
-    cout << weights.push_back(FToP) << endl;
-    cout << weights.push_back(FToF) << endl;
-    cout << weights.push_back(FToD) << endl;
-    cout << weights.push_back(FToO) << endl;
+    weights.push_back(FToM);
+    weights.push_back(FToP);
+    weights.push_back(FToF);
+    weights.push_back(FToD);
+    weights.push_back(FToO);
 
-    cout << weights.push_back(DToM) << endl;
-    cout << weights.push_back(DToP) << endl;
-    cout << weights.push_back(DToF) << endl;
-    cout << weights.push_back(DToD) << endl;
-    cout << weights.push_back(DToO) << endl;
+    weights.push_back(DToM);
+    weights.push_back(DToP);
+    weights.push_back(DToF);
+    weights.push_back(DToD);
+    weights.push_back(DToO);
 
-    cout << weights.push_back(OToM) << endl;
-    cout << weights.push_back(OToP) << endl;
-    cout << weights.push_back(OToF) << endl;
-    cout << weights.push_back(OToD) << endl;
-    cout << weights.push_back(OToO) << endl;
+    weights.push_back(OToM);
+    weights.push_back(OToP);
+    weights.push_back(OToF);
+    weights.push_back(OToD);
+    weights.push_back(OToO);
 
     weights.print();
-    cout << "after xToY" << endl;
+    //cout << "after xToY" << endl;
     //TODO make the graph from the map here
     char holdForTranslate;//Current tile
 
     //To hold the ints from insert so we can connect, -1 will be my "invalid" value
-    cout << "before inserts" << endl;
+    //cout << "before inserts" << endl;
     Matrix<int> holdInserts(m.get_width(), m.get_height(), -1);// 10 by 10 matrix filled with -1 by default. Default size is 100 but we can make it bigger
 
     for (int i = 0; i < m.get_height(); i++) {//Iterate over the height
         for (int j = 0; j < m.get_width(); j++) {//Iterate over the width
-            cout << "i=" << i << ", j=" << j << endl;
+            //cout << "i=" << i << ", j=" << j << endl;
             //Get nodes and surroundings
             holdForTranslate = m.get(j, i);
+            //cout << "holdForTranslate:" << holdForTranslate << endl;
             //Since connect requires us to know the values that we want to connect, we need store ints so lets use a matrix
 
             if (holdForTranslate != '!') {//If the center is invalid then nothing should connect to it
@@ -244,9 +245,9 @@ inline void mapToGraph(Map m, char character, Graph<char>* g) {//The map is our 
             //Characters for the line but we are NOT allowed to use breaks
         }
     }
-    cout << "after inserts" << endl;
-    g->print();
-    cout << "before connects" << endl;
+    //cout << "after inserts" << endl;
+    //g->print();
+    //cout << "before connects" << endl;
     //inserts done, now we connect
     int source = -1;
     int destination = -1;
@@ -260,8 +261,8 @@ inline void mapToGraph(Map m, char character, Graph<char>* g) {//The map is our 
     char rightC='!';
     char downC='!';
     int holdIndex = 0;//Lets us check if a value is impossible for the character before connecting it
-    cout << "Map height:" << m.get_height() << endl;
-    cout << "Map width:" << m.get_width() << endl;
+    //cout << "Map height:" << m.get_height() << endl;
+    //cout << "Map width:" << m.get_width() << endl;
     //TO FIND THE EDGE WEIGHT I AM GOING TO MAKE AN ARRAY OF ALL THE "XToY" VALUES AND USE THE "findWeight" FUNCTION TO GET THE RIGHT INDEX
     for (int i = 0; i < m.get_height(); i++) {//Iterate over the height
         for (int j = 0; j < m.get_width(); j++) {//Iterate over the width
@@ -269,62 +270,62 @@ inline void mapToGraph(Map m, char character, Graph<char>* g) {//The map is our 
             sourceC = m.get(j, i);
             //Three checks is a little excessive but I'll fix it later
             //Get map chars //TODO Add checks to see if we're at an edge
-            cout << "sourceC:" << sourceC << endl;
+            //cout << "sourceC:" << sourceC << endl;
             if (j > 0) {
                 leftC = m.get(j - 1, i);
             }
-            cout << "leftC:" << leftC << endl;
+            //cout << "leftC:" << leftC << endl;
             if (i > 0) {
                 upC = m.get(j, i - 1);
             }
-            cout << "upC:" << upC << endl;
+            //cout << "upC:" << upC << endl;
             if (j < m.get_width()-1) {//Or is it m.get_width()-1
                 rightC = m.get(j + 1, i);
             }
-            cout << "rightC:" << rightC << endl;
+            //cout << "rightC:" << rightC << endl;
             if (i < m.get_height()-1) {//Or is it m.get_height()-1
                 downC = m.get(j, i + 1);
             }
-            cout << "downC:" << downC << endl;
+            //cout << "downC:" << downC << endl;
             //Get all the weights     //TODO Add checks to see if we're at an edge        
             if (j > 0&&leftC!='!') {//* lets you dereference int* that makes up the weights array 
-                cout << "leftC findWeight" << endl;
+                //cout << "leftC findWeight" << endl;
                 leftDistance = weights.get(findWeight(sourceC, leftC));//Find weight takes a source and a destination and returns the index of the appropiate weight in the array "weights"
             }
             if (i > 0 && upC != '!') {
-                cout << "upC findWeight" << endl;
+                //cout << "upC findWeight" << endl;
                 upDistance = weights.get(findWeight(sourceC, upC));
             }
             if (j < m.get_width()-1 && rightC != '!') {
-                cout << "rightC findWeight" << endl;
+                //cout << "rightC findWeight" << endl;
                 rightDistance = weights.get(findWeight(sourceC, rightC));
             }
             if (i < m.get_height()-1 && downC != '!') {
-                cout << "downC findWeight" << endl;
+                //cout << "downC findWeight" << endl;
                 downDistance = weights.get(findWeight(sourceC, downC));
             }
-            //Connect, source, destination, and edge weight     //TODO Add checks to see if we're at an edge
-            cout << "connecting..." << endl;
-            cout << "i=" << i << ", j=" << j << endl;
+            //Connect(source, destination, and edge weight)     //TODO Add checks to see if we're at an edge
+            //cout << "connecting..." << endl;
+            //cout << "i=" << i << ", j=" << j << endl;
             if (j > 0 && leftDistance!= 1000) {
-                cout << "connecting...l" << endl;
-                g->connect(source, m.get(j - 1, i), leftDistance);
+                //cout << "connecting...l" << endl;
+                g->connect(source, holdInserts.get(j - 1, i), leftDistance);
             }
             if (i > 0 && upDistance != 1000) {
-                cout << "connecting...u" << endl;
-                g->connect(source, m.get(j, i - 1), upDistance);
+                //cout << "connecting...u" << endl;
+                g->connect(source, holdInserts.get(j, i - 1), upDistance);
             }
             if (j < m.get_width()-1 && rightDistance != 1000) {
-                cout << "connecting...r" << endl;
-                g->connect(source, m.get(j+1, i), rightDistance);
+                //cout << "connecting...r" << endl;
+                g->connect(source, holdInserts.get(j+1, i), rightDistance);
             }
             if (i < m.get_height()-1 && downDistance != 1000) {
-                cout << "connecting...d" << endl;
-                cout << "downDistance=" << downDistance << ", source=" << source << endl;
-                cout <<"m.get(j, i+1) =" << m.get(j, i + 1) << endl;
-                g->connect(source, m.get(j, i+1), downDistance);
+                //cout << "connecting...d" << endl;
+                //cout << "downDistance=" << downDistance << ", source=" << source << endl;
+                //cout <<"m.get(j, i+1) =" << m.get(j, i + 1) << endl;
+                g->connect(source, holdInserts.get(j, i+1), downDistance);
             }
-            cout << "connected!" << endl;
+            //cout << "connected!" << endl;
             sourceC = '!';//Reset to "bad" values to ensure we change these each time
             leftC = '!';
             upC = '!';
@@ -336,13 +337,14 @@ inline void mapToGraph(Map m, char character, Graph<char>* g) {//The map is our 
             downDistance = 1000;
         }
     }
-    cout << "after connects" << endl;
+    //cout << "after connects" << endl;
+    //g->print();
     return;
 }
 
 //Use this to find the index for the weight of the edge
 inline int findWeight(char source, char destination) {//1000 is an invalid index
-    cout << "start weight" << endl;
+    //cout << "start weight" << endl;
     int row = 0;
     int col = 0;
     if (source == '^') {//Mountain to x
@@ -383,7 +385,7 @@ inline int findWeight(char source, char destination) {//1000 is an invalid index
         std::cout << "Map to char connect section fail" << std::endl;
         col = 1000;//1000 signifies an invalid path
     }
-    cout << "end weight" << endl;
-    cout << "Index returned = " << ((row * 5) + col) << endl;
+    //cout << "end weight" << endl;
+    //cout << "Index returned = " << ((row * 5) + col) << endl;
     return((row * 5) + col);
 }

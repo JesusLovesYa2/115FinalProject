@@ -24,6 +24,9 @@
     <ClCompile Include="util.cc">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="map.h">
+      <Filter>Header Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="algo.h">
@@ -41,9 +44,6 @@
     <ClInclude Include="list.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="map.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="mapToGraph.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -53,5 +53,10 @@
     <ClInclude Include="util.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="map1.txt" />
+    <Text Include="map2.txt" />
+    <Text Include="map3.txt" />
   </ItemGroup>
 </Project>
