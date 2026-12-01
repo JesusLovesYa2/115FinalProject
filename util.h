@@ -11,8 +11,8 @@
 
 using namespace std;
 
-FIBTYPE fib(int n, Array<FIBTYPE>& cv);//defined in util.cc 
-FIBTYPE fib(int n);//defined in util.cc 
+//FIBTYPE fib(int n, Array<FIBTYPE>& cv);//defined in util.cc 
+//FIBTYPE fib(int n);//defined in util.cc 
 
 template <typename T, typename N>
 struct Pair {

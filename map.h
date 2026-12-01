@@ -1,3 +1,5 @@
+#pragma once
+
 #include "util.h"//For the matrix
 #include <fstream>//To read in files
 #include <iostream>//Let's us do outputs for tests
@@ -30,9 +32,15 @@ public:
 		getline(inputFile, s);
 		std::istringstream iss(s);
 
-		int holdWidth;
-		int holdHeight;
-		iss >> holdWidth >> holdHeight;
+		int holdWidth=0;
+		int holdHeight=0;
+		std::string val;
+		getline(iss, val, ' ');
+		holdWidth = stoi(val);
+		getline(iss, val, ' ');
+		holdHeight = stoi(val);
+		//CHECK MAP THREE FOR THE NEXT PARTS WE SHOULD READ
+		//I propose we have "No space" input, like -1 -1 to signify that a character can't go on the map.
 
 		grid = new Matrix<char>(holdWidth, holdHeight, '!');
 

@@ -184,7 +184,7 @@ class Array {
         for (int i = 0; i < s; i++) {
             if (!pop_back()) r = 0;
         }
-		return r && check_size();
+        return;// r&& check_size();
     }
 	//}
     
@@ -333,7 +333,7 @@ class Array {
 			cerr << "Attempt to get() index " << p << " in Array of size " << size << ".";
 			throw(std::out_of_range("Array bounds error"));
 		}
-		//serr << "getting " << p << " in Array of size " << size << endl;
+		//cerr << "getting " << p << " in Array of size " << size << endl;
         return *(head + (p * sizeof(T)));
     }
     void subarr(int s, int e, Array<T>* ret) const {

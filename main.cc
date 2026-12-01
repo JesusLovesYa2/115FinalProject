@@ -42,15 +42,24 @@ int main() {
 
 	ifstream ifs;
 	ifs.open("map1.txt", ifstream::in);//In the future maybe open all three maps right away, display them and then let user choose?
+	cout << "before map" << endl;
 	Map m(ifs);
+	cout << "after map" << endl;
+	cout << "before display" << endl;
 	Display d(&m);
+	cout << "after display" << endl;
+	cout << "before display print" << endl;
 	d.print();
+	cout << "after display print" << endl;
 	//mapToGraph(Map m, char character, Graph * g)
 	//Make a graph for each character
-	Graph<int> monkeyG;
-	Graph<int> BirdG;
-	Graph<int> FishG;
-	Graph<int> FrogG;
+	Graph<char> monkeyG;//M
+	Graph<char> BirdG;//B
+	Graph<char> FishG;//F
+	Graph<char> FrogG;//G
+	cout << "before mapToGraph" << endl;
+	mapToGraph(m, 'M', &monkeyG);
+	cout << "after mapToGraph" << endl;
 }
 
 

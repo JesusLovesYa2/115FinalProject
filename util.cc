@@ -30,25 +30,25 @@ bool Timer::good() {
 	return on;
 }
 
-FIBTYPE fib(int n, Array<FIBTYPE>& cv) {
-	FIBTYPE r = cv.get(n);
-	if (r == 0) {
-		if (n == 0) r = 0;
-		else if (n == 1) r = 1;
-		else r = fib(n-1,cv) + fib(n-2,cv);
-	}
-	cv.place(r,n);
-	return r;
-}
+//FIBTYPE fib(int n, Array<FIBTYPE>& cv) {
+//	FIBTYPE r = cv.get(n);
+//	if (r == 0) {
+//		if (n == 0) r = 0;
+//		else if (n == 1) r = 1;
+//		else r = fib(n-1,cv) + fib(n-2,cv);
+//	}
+//	cv.place(r,n);
+//	return r;
+//}
 
-FIBTYPE fib(int n) {
-	//cout << n << endl;
-	FIBTYPE r;
-	if (n == 0) r = 0;
-	else if (n == 1) r = 1;
-	else r = fib(n-1) + fib(n-2);
-	return r;
-}
+//FIBTYPE fib(int n) {
+//	//cout << n << endl;
+//	FIBTYPE r;
+//	if (n == 0) r = 0;
+//	else if (n == 1) r = 1;
+//	else r = fib(n-1) + fib(n-2);
+//	return r;
+//}
 
 
 Matrix<int> cross(Matrix<int>& M, Matrix<int>& N) {
