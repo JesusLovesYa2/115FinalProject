@@ -19,6 +19,7 @@ class Character {
 	Character(char nc, Map* nm) {
 		c = nc;
 		m = nm;
+		g = new Graph<char>;
 		mapToGraph(*m,c,g);
 		pos = m->getStart(c);
 		p = nullptr;
