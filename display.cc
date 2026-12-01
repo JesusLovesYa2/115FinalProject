@@ -7,7 +7,11 @@ Display::Display(Map* mp) {
 	m = mp;
 	r = m->get_height();
 	c = m->get_width();
-	M = new Character('M',m);
+	cout << "First map printing(display.cc)" << endl;
+	m->print();//See if there is a noticeable change
+	M = new Character('M',m);//Right now M works but B doesn't
+	cout << "Second map printing(display.cc)" << endl;
+	m->print();//FAILS HERE, WE CAN'T USE SAME MAP TWICE
 	B = new Character('B',m);
 	F = new Character('F',m);
 	G = new Character('G',m);
