@@ -2,6 +2,8 @@
 #include"map.h"
 #include "graph.h"
 
+#define BADW 0 //formerly 1000, but I'm trying something 
+
 int findWeight(char source, char destination);
 
 inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our blueprint, the character will determine the next function to call for edge weights,
@@ -71,119 +73,119 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
     if (character == 'M') {//The monkey who can just walk and not go in the water or cross the high mountains
         //For the cannot parts we'll just jack up the edge weights to an extreme amount like 1000 and then make it so that if a path costs over 1000 it "doesn't exist"
         //From mountains to x
-        MToM = 1000;
-        MToP = 1000;
-        MToF = 1000;
-        MToD = 1000;
-        MToO = 1000;
+        MToM = BADW;
+        MToP = BADW;
+        MToF = BADW;
+        MToD = BADW;
+        MToO = BADW;
 
         //From plains to x
-        PToM = 1000;
-        PToO = 1000;
+        PToM = BADW;
+        PToO = BADW;
 
         //From forests to x
-        FToM = 1000;
-        FToO = 1000;
+        FToM = BADW;
+        FToO = BADW;
 
         //From deserts to x
-        DToM = 1000;
-        DToO = 1000;
+        DToM = BADW;
+        DToO = BADW;
 
         //From oceans to x
-        OToM = 1000;
-        OToP = 1000;
-        OToF = 1000;
-        OToD = 1000;
-        OToO = 1000;
+        OToM = BADW;
+        OToP = BADW;
+        OToF = BADW;
+        OToD = BADW;
+        OToO = BADW;
 
     }
     else if (character == 'B') {//The bird that can fly over mountains but that cannot go in the desert (Should we reduce mountain cost?)
         //For the cannot parts we'll just jack up the edge weights to an extreme amount like 1000
  //From mountains to x
-        MToD = 1000;
+        MToD = BADW;
 
         //From plains to x
-        PToD = 1000;
+        PToD = BADW;
 
         //From forests to x
-        FToD = 1000;
+        FToD = BADW;
 
         //From deserts to x
-        DToM = 1000;
-        DToP = 1000;
-        DToF = 1000;
-        DToD = 1000;
-        DToO = 1000;
+        DToM = BADW;
+        DToP = BADW;
+        DToF = BADW;
+        DToD = BADW;
+        DToO = BADW;
 
         //From oceans to x
-        OToD = 1000;
+        OToD = BADW;
 
     }
     else if (character == 'F') {//The fish that must stay in the water
         //For the cannot parts we'll just jack up the edge weights to an extreme amount like 1000
 //From mountains to x
-        MToM = 1000;
-        MToP = 1000;
-        MToF = 1000;
-        MToD = 1000;
-        MToO = 1000;
+        MToM = BADW;
+        MToP = BADW;
+        MToF = BADW;
+        MToD = BADW;
+        MToO = BADW;
 
         //From plains to x
-        PToM = 1000;
-        PToP = 1000;
-        PToF = 1000;
-        PToD = 1000;
-        PToO = 1000;
+        PToM = BADW;
+        PToP = BADW;
+        PToF = BADW;
+        PToD = BADW;
+        PToO = BADW;
 
         //From forests to x
-        FToM = 1000;
-        FToP = 1000;
-        FToF = 1000;
-        FToD = 1000;
-        FToO = 1000;
+        FToM = BADW;
+        FToP = BADW;
+        FToF = BADW;
+        FToD = BADW;
+        FToO = BADW;
 
         //From deserts to x
-        DToM = 1000;
-        DToP = 1000;
-        DToF = 1000;
-        DToD = 1000;
-        DToO = 1000;
+        DToM = BADW;
+        DToP = BADW;
+        DToF = BADW;
+        DToD = BADW;
+        DToO = BADW;
 
         //From oceans to x
-        OToM = 1000;
-        OToP = 1000;
-        OToF = 1000;
-        OToD = 1000;
+        OToM = BADW;
+        OToP = BADW;
+        OToF = BADW;
+        OToD = BADW;
         //Ocean to ocean is the only thing you shouldn't change
 
     }
     else if (character == 'G') {//The frog that can go everywhere except in the mountains and the desert.
         //For the cannot parts we'll just jack up the edge weights to an extreme amount like 1000
 //From mountains to x
-        MToM = 1000;
-        MToP = 1000;
-        MToF = 1000;
-        MToD = 1000;
-        MToO = 1000;
+        MToM = BADW;
+        MToP = BADW;
+        MToF = BADW;
+        MToD = BADW;
+        MToO = BADW;
 
         //From plains to x
-        PToM = 1000;
-        PToD = 1000;
+        PToM = BADW;
+        PToD = BADW;
 
         //From forests to x
-        FToM = 1000;
-        FToD = 1000;
+        FToM = BADW;
+        FToD = BADW;
 
         //From deserts to x
-        DToM = 1000;
-        DToP = 1000;
-        DToF = 1000;
-        DToD = 1000;
-        DToO = 1000;
+        DToM = BADW;
+        DToP = BADW;
+        DToF = BADW;
+        DToD = BADW;
+        DToO = BADW;
 
         //From oceans to x
-        OToM = 1000;
-        OToD = 1000;
+        OToM = BADW;
+        OToD = BADW;
 
     }
     else {
@@ -245,16 +247,19 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
             //Characters for the line but we are NOT allowed to use breaks
         }
     }
+
+	holdInserts.print();
+
     //cout << "after inserts" << endl;
     //g->print();
     //cout << "before connects" << endl;
     //inserts done, now we connect
     int source = -1;
     int destination = -1;
-    int leftDistance = 1000;
-    int upDistance = 1000;
-    int rightDistance = 1000;
-    int downDistance = 1000;
+    int leftDistance = 2000;
+    int upDistance = 2000;
+    int rightDistance = 2000;
+    int downDistance = 2000;
     char sourceC='!';//So we don't have to spam "m.get"
     char leftC='!';
     char upC='!';
@@ -307,34 +312,45 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
             //Connect(source, destination, and edge weight)     //TODO Add checks to see if we're at an edge
             //cout << "connecting..." << endl;
             //cout << "i=" << i << ", j=" << j << endl;
-            if (j > 0 && leftDistance!= 1000) {
+			bool gb = 0;//goodbool 
+            if (j > 0 && leftDistance!= BADW) {
                 //cout << "connecting...l" << endl;
-                g->connect(source, holdInserts.get(j - 1, i), leftDistance);
+                gb = gb || g->connect(source, holdInserts.get(j - 1, i), leftDistance);
             }
-            if (i > 0 && upDistance != 1000) {
+            if (i > 0 && upDistance != BADW) {
                 //cout << "connecting...u" << endl;
-                g->connect(source, holdInserts.get(j, i - 1), upDistance);
+                gb = gb || g->connect(source, holdInserts.get(j, i - 1), upDistance);
             }
-            if (j < m->get_width()-1 && rightDistance != 1000) {
+            if (j < m->get_width()-1 && rightDistance != BADW) {
                 //cout << "connecting...r" << endl;
-                g->connect(source, holdInserts.get(j+1, i), rightDistance);
+                gb = gb || g->connect(source, holdInserts.get(j+1, i), rightDistance);
             }
-            if (i < m->get_height()-1 && downDistance != 1000) {
+            if (i < m->get_height()-1 && downDistance != BADW) {
                 //cout << "connecting...d" << endl;
                 //cout << "downDistance=" << downDistance << ", source=" << source << endl;
                 //cout <<"m.get(j, i+1) =" << m.get(j, i + 1) << endl;
-                g->connect(source, holdInserts.get(j, i+1), downDistance);
+                gb = gb || g->connect(source, holdInserts.get(j, i+1), downDistance);
             }
+			if (gb) cout << "GOOD CONNECT (" << i * m->get_width() + j << ")" << endl;
+			if (!gb) {
+				cout << "NO GOOD CONNECTS (" << i * m->get_width() + j << ")" << endl;
+				cout << "\tName: " << character << endl;
+				cout << "\tTile: " << sourceC << endl;
+				cout << "\tLeft: " << leftC << " " << leftDistance << endl;
+				cout << "\tRight: " << rightC << " " << rightDistance << endl;
+				cout << "\tUp: " << upC << " " << upDistance << endl;
+				cout << "\tDown: " << downC << " " << downDistance << endl;
+			}
             //cout << "connected!" << endl;
             sourceC = '!';//Reset to "bad" values to ensure we change these each time
             leftC = '!';
             upC = '!';
             rightC = '!';
             downC = '!';
-            leftDistance = 1000;
-            upDistance = 1000;
-            rightDistance = 1000;
-            downDistance = 1000;
+            leftDistance = 2000;
+            upDistance = 2000;
+            rightDistance = 2000;
+            downDistance = 2000;
         }
     }
     //cout << "after connects" << endl;
@@ -353,13 +369,13 @@ inline int findWeight(char source, char destination) {//1000 is an invalid index
         row = 0;
     }
     else if (source == '.') {//Desert to x
-        row = 1;
+        row = 3;
     }
     else if (source == '"') {//Forest to x
         row = 2;
     }
     else if (source == '_') {//Plain to x
-        row = 3;
+        row = 1;
     }
     else if (source == '~') {//Ocean to x
         row = 4;
@@ -372,13 +388,13 @@ inline int findWeight(char source, char destination) {//1000 is an invalid index
         col = 0;
     }
     else if (destination == '.') {//Y to Desert
-        col = 1;
+        col = 3;
     }
     else if (destination == '"') {//Y to Forest
         col = 2;
     }
     else if (destination == '_') {//Y to Plain
-        col = 3;
+        col = 1;
     }
     else if (destination == '~') {//Y to Ocean
         col = 4;

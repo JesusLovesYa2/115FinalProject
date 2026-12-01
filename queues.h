@@ -383,7 +383,7 @@ class LPQ {
 	}
 
 	T peek() const {
-		return l->get(1);
+		return l->get(1).data;
 	}
 
 	void clear() {

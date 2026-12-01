@@ -64,7 +64,7 @@ void Display::print() {
 
 			//check that this tile isn't under a Character 
 			//if it is, amend the output string 
-			Pair<int,int> ttp(j,i);//this tile's position 
+			Pair<int,int> ttp(i,j);//this tile's position 
 			Pair<int,int> cmp = M->get_pos();//a character's position 
 			if (ttp == cmp) s.at(0) = 'M';
 			cmp = B->get_pos();

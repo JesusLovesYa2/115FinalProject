@@ -71,10 +71,11 @@ class Character {
 
 	void go_to(int row, int col) {
 		cout << "char.h" << endl;
-		pos.x = row;
-		pos.y = col;
-		p = ga->dijkstraSS(row * c + col);
+		tar.x = row;
+		tar.y = col;
+		p = ga->dijkstraSS(row * m->get_width() + col);
 		if (!p) die("Unexpected nullptr");
+		if (!p->count_edges()) die("Empty path Graph");
 	}
 };
 
