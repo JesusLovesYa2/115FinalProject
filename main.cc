@@ -264,6 +264,7 @@ int main() {
 			else cout << "Name or coordinates not acceptable." << endl;
 			if (ch) {
 				cout << "Enter target coordinates: ";
+				cmd = cin.get();//nom 
 				cmd = cin.get();
 				char cmd2 = cin.get();//nom 
 				cmd2 = cin.get();
