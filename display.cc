@@ -46,10 +46,10 @@ void Display::print() {
 	//				to keep the map's screen position consistent 
 
 	pa->iota(r*c,0,0);
-	draw('M');
+	/*draw('M');
 	draw('B');
 	draw('F');
-	draw('G');
+	draw('G');*/
 
 	for (int i = 0; i < r; i++) {
 		for (int j = 0; j < c; j++) {
