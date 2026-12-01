@@ -24,7 +24,8 @@ Display::~Display() {
 
 void Display::draw(char n) {
 	Character* ch = get_char(n);
-	Graph<char>* p = ch->get_path();
+	Graph<char>* p = ch->get_path();//p has a nullptr for a right now which causes an error
+	cout << "I think the error is here (display.cc)" << endl;
 	Pair<int,int> pos = ch->get_pos();
 	int pn = pos.x * c + pos.y;
 	Array<Pair<int,char>>* a = p->get_adjacent(pn);

@@ -26,8 +26,12 @@ class Character {
 		cout << "local map print" << endl;
 		m->print();
 		g = new Graph<char>;
-		mapToGraph(*m,c,g);
+		mapToGraph(m,c,g);
+		cout << "pass in map print" << endl;
+		nm->print();
 		pos = m->getStart(c);
+		cout << "pass in map print" << endl;
+		nm->print();
 		p = nullptr;
 		ga = new GraphAlgo<char>(g);
 		cout << "Character constructor end" << endl;
