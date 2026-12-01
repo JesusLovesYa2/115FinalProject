@@ -13,7 +13,7 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
     Frog: G
 
     '^' = high mountain
-    ' ' = plain
+    '_' = plain
     '"' = forest
     '.' = desert
     '~' = ocean

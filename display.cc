@@ -30,7 +30,7 @@ void Display::draw(char n) {
 		if (g == nullptr) {
 			cout << "NUUUUULLLLL" << endl;
 		}*/
-		cout << "I think the error is here (display.cc)" << endl;
+		//cout << "I think the error is here (display.cc)" << endl;
 		Pair<int,int> pos = ch->get_pos();
 		int pn = pos.x * c + pos.y;
 		Array<Pair<int,char>>* a = p->get_adjacent(pn);
@@ -65,7 +65,8 @@ void Display::print() {
 			//check that this tile isn't under a Character 
 			//if it is, amend the output string 
 			Pair<int,int> ttp(j,i);//this tile's position 
-			Pair<int,int> cmp = M->get_pos();//a character's position 
+			Pair<int,int> cmp = M->get_pos();//a character's position
+			//cout << "M->get_pos(), x=" << M->get_pos().x << ", y=" << M->get_pos().y << endl;
 			if (ttp == cmp) s.at(0) = 'M';
 			cmp = B->get_pos();
 			if (ttp == cmp) s.at(0) = 'B';
