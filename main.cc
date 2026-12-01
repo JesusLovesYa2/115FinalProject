@@ -3,6 +3,8 @@
 #include "util.h"
 #include "algo.h"
 #include "char.h"
+#include "map.h"
+#include "mapToGraph.h"
 
 #include <iostream>
 #include <cctype>
@@ -42,6 +44,7 @@ int main() {
 	cout << endl;
 
 	ifstream ifs;
+	ifs.open("map1.txt", ifstream::in);//In the future maybe open all three maps right away, display them and then let user choose?
 	Map m(ifs);
 	Display d(&m);
 	d.print();
