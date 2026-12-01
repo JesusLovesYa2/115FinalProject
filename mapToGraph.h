@@ -2,7 +2,7 @@
 #include"map.h"
 #include "graph.h"
 
-#define BADW 0 //formerly 1000, but I'm trying something 
+#define BADW -1 //formerly 1000, but I'm trying something 
 
 int findWeight(char source, char destination);
 

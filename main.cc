@@ -189,7 +189,7 @@ int main() {
 	cout << endl;
 
 	ifstream ifs;
-	ifs.open("map1.txt", ifstream::in);//In the future maybe open all three maps right away, display them and then let user choose?
+	ifs.open("map4.txt", ifstream::in);//In the future maybe open all three maps right away, display them and then let user choose?
 	cout << "before map" << endl;
 	Map m(ifs);
 	cout << "after map" << endl;
@@ -198,6 +198,7 @@ int main() {
 	cout << "after display" << endl;
 	cout << "before display print" << endl;
 	d.print();
+	d.get_char('G')->get_graph()->print();
 #else 
    	unsigned int i = ~0;
 	i = i >> 1;
@@ -220,11 +221,11 @@ int main() {
 	Display d3(&tm3);
 
 	cout << "Map 1:" << endl;
-	//d1.print();
+	d1.print();
 	cout << "Map 2:" << endl;
-	//d2.print();
+	d2.print();
 	cout << "Map 3:" << endl;
-	//d3.print();
+	d3.print();
 	cout << "Enter choice: ";
 	int fc;
 	cin >> fc;
