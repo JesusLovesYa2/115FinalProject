@@ -137,15 +137,29 @@ void Display::step(char n) {
 	Character* ch = get_char(n);
 	if (!n) die("Unexpected bad input for step()");//should never run 
 	Pair<int,int> pos = ch->get_pos();
+	Pair<int,int> tar = ch->get_tar();
 	Graph<char>* p = ch->get_path();
-	if (pos.x >= 0 && pos.y >= 0 && p) {
-		int opos = pos.x * m->get_width() + pos.y;//pos is in r,c, not x,y 
-		int npos = p->get_adjacent(opos)->get(0).x;
-		p->remove(opos);
-		ch->set_pos(npos / m->get_width(), npos % m->get_width());
+	if (pos == tar) {
+		delete p;
+	}
+	else {
+		if (pos.x >= 0 && pos.y >= 0 && p) {
+			int opos = pos.x * m->get_width() + pos.y;//pos is in r,c, not x,y 
+			int npos = p->get_adjacent(opos)->get(0).x;
+			p->remove(opos);
+			ch->set_pos(npos / m->get_width(), npos % m->get_width());
+		}
+		p = nullptr;
 	}
 	ch = nullptr;//don't delete it yet 
-	p = nullptr;//same as above 
+}
+
+void Display::find_chars() {
+	//print the positions of every Character in the Display 
+	M->get_pos().print();
+	B->get_pos().print();
+	F->get_pos().print();
+	G->get_pos().print();
 }
 
 
