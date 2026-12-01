@@ -52,12 +52,14 @@ class GraphAlgo {
 
 	//		Algos 
 	Graph<T>* dijkstraSS(int n) {
+		//cout << "dSS algo.h" << endl;
 		//n is the name of the source GNode, not its value 
 		//setting up 
 		Array<GNode*>* V = g->get_nodes();
 		Array<Tuple<int,int,int>*> S(V->get_size(),nullptr);
 					//name,distance,predecessor 
 		for (int i = 0; i < S.get_size(); i++) {
+			//cout << "dSS algo.h loop" << endl;
 			Tuple<int,int,int>* temp = new Tuple<int,int,int>(-1,99999,-2);//-2 is NIL 
 			S.place(temp,i);
 			temp = nullptr;
