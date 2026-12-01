@@ -119,6 +119,15 @@ Character* Display::get_char(char n) {
 	return r;
 }
 
+Character* Display::get_char_at(int row, int col) {
+	Character* r = nullptr;
+	if (M->get_pos().x == row && M->get_pos().y == col) r = M;
+	else if (B->get_pos().x == row && B->get_pos().y == col) r = B;
+	else if (F->get_pos().x == row && F->get_pos().y == col) r = F;
+	else if (G->get_pos().x == row && G->get_pos().y == col) r = G;
+	return r;
+}
+
 void Display::step(char n) {
 	//move n one step along its path 
 	Character* ch = get_char(n);
