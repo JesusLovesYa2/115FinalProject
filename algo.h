@@ -18,9 +18,16 @@ using namespace std;
 template <typename T>
 class GraphAlgo {
 #define GNode Pair<int,T> 
+	//GNode is defined so I don't have to type as much 
+	//cause I'm bad at typing 
+	//also, this class does usually have other algorithms
+   	//not just dijkstraSS 
+	//but I removed them because I hadn't written them yet 
+	//and they were taking up valuable real estate 
 	Graph<T>* g;
 
 	void relax(int u, int v, Array<Tuple<int,int,int>*>& S, LPQ<int>& Q) {
+		//if the new path is shorter than the existing one, pick it 
 		int a = -1;
 		int b = -1;
 		//cout << u << " " << v << endl;
@@ -45,21 +52,18 @@ class GraphAlgo {
 	//		Algos 
 	Graph<T>* dijkstraSS(int n) {
 		//n is the name of the source GNode, not its value 
-		//initSingleSrc(g,s);//probably don't need this (doing below) 
+		//setting up 
 		Array<GNode*>* V = g->get_nodes();
-		/*for (int i = 0; i < V->get_size(); i++) {
-			V->get(i)->print();
-		   	cout << " ";
-		}
-		cout << "- " << V->get_size() << endl;*/
 		Array<Tuple<int,int,int>*> S(V->get_size(),nullptr);
-				//name,distance,predecessor 
+					//name,distance,predecessor 
 		for (int i = 0; i < S.get_size(); i++) {
 			Tuple<int,int,int>* temp = new Tuple<int,int,int>(-1,99999,-2);//-2 is NIL 
 			S.place(temp,i);
 			temp = nullptr;
 			delete temp;
 		}
+		//still setting up 
+		//LPQ is a List-based Priority Queue (see queues.h) 
 		LPQ<int> Q;//int is name, prio is distance 
 		Q.set_x_n(0);//min PQ 
 		for (int i = 0; i < V->get_size(); i++) {
@@ -72,6 +76,7 @@ class GraphAlgo {
 				Q.set_prio(V->get(i)->x, 0);
 			}
 		}
+		//the algorithm, at long last 
 		while (Q.get_size()) {
 			int u = Q.pop();
 			//cout << u << endl;
@@ -82,7 +87,8 @@ class GraphAlgo {
 			delete a;
 		}
 
-		Graph<T>* rg = new Graph<T>;
+		//building the output 
+		Graph<T>* rg = new Graph<T>;//the returned Graph 
 		Array<int> names(V->get(V->get_size() - 1)->x + 1,-1);
 		for (int i = 0; i < V->get_size(); i++) {
 			rg->insert(V->get(i)->y);
