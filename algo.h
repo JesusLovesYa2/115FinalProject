@@ -58,7 +58,7 @@ class GraphAlgo {
 
 	//		Algos 
 	Graph<T>* dijkstraSS(int n) {
-		cout << "dSS algo.h" << endl;
+		//cout << "dSS algo.h" << endl;
 		//n is the name of the source GNode, not its value 
 		//setting up 
 		Array<GNode*>* V = g->get_nodes();
@@ -91,7 +91,7 @@ class GraphAlgo {
 		if (Q.peek() != n) die("set_prio?");
 		//the algorithm, at long last 
 		while (Q.get_size()) {
-			cout << "dSS algo.h loop 3" << endl;
+			//cout << "dSS algo.h loop 3" << endl;
 			int u = Q.pop();
 			//cout << u << endl;
 			Array<GNode>* a = g->get_adjacent(u);

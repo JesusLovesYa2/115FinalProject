@@ -255,10 +255,10 @@ int main() {
 			loop = 0;//exit the loop when it next goes around 
 		}
 		else if (cmd == 's') {
-			cout << "cmd=" << cmd << endl;
+			//cout << "cmd=" << cmd << endl;
 			cout << "Enter name or coordinates: ";
 			cmd = cin.get();
-			cout << "cmd=" << cmd << endl;
+			//cout << "cmd=" << cmd << endl;
 			string cs = "MBFG";//container str for checking against 
 			Character* ch = nullptr;
 			if (cs.find(cmd) != string::npos) {
@@ -276,7 +276,8 @@ int main() {
 				cmd = cin.get();
 				char cmd2 = cin.get();//nom 
 				cmd2 = cin.get();
-				cout << "cmd=" << cmd << ", cmd2=" << cmd2 << endl;
+				//cout << "cmd=" << cmd << ", cmd2=" << cmd2 << endl;
+				cout << "cmd=" << cmd-48 << ", cmd2=" << cmd2-48 << endl;
 				ch->go_to(cmd - 48, cmd2 - 48);
 			}
 			else cout << "Character not found." << endl;
@@ -301,3 +302,7 @@ int main() {
 	cout << "Program finished." << endl;//Goodbye 
 #endif 
 }
+//
+//s0
+//Enter name or coordinates: 0
+//Enter target coordinates : 055

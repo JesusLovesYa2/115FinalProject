@@ -30,7 +30,7 @@ void Display::draw(char n) {
 		if (g == nullptr) {
 			cout << "NUUUUULLLLL" << endl;
 		}*/
-		cout << "I think the error is here (display.cc)" << endl;
+		//cout << "I think the error is here (display.cc)" << endl;
 		Pair<int,int> pos = ch->get_pos();
 		int pn = pos.x * c + pos.y;
 		Array<Pair<int,char>>* a = p->get_adjacent(pn);
