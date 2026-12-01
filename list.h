@@ -227,7 +227,7 @@ class List {
 		//assuming sorted List, insert to preserve nondecreasing order 
 		bool r = 0,b = 0;
 		for (int i = 1; i <= size; i++) {
-			if (get(i) > v) {
+			if (get(i) > v && !b) {
 				r = push_at(v,i);
 				b = 1;
 			}
