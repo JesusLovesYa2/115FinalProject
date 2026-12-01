@@ -1,2 +1,2 @@
-﻿main.obj : error LNK2019: unresolved external symbol "public: class Character * __cdecl Display::get_char_at(int,int)" (?get_char_at@Display@@QEAAPEAVCharacter@@HH@Z) referenced in function main
-C:\Users\liaml\source\repos\115FinalProject\x64\Debug\115WSolution.exe : fatal error LNK1120: 1 unresolved externals
+﻿  main.cc
+  115WSolution.vcxproj -> C:\Users\liaml\source\repos\115FinalProject\x64\Debug\115WSolution.exe
