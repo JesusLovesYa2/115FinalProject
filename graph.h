@@ -1,5 +1,6 @@
 #ifndef H_GRAPH 
 #define H_GRAPH 
+#pragma once
 
 #include "util.h"//Matrix 
 #include "array.h"//Array 

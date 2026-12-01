@@ -1,3 +1,4 @@
+#pragma once
 #include "graph.h"
 #include "display.h"
 #include "util.h"
@@ -14,7 +15,6 @@ using namespace std;
 
 int main() {
 	//TEMPORARY
-#define TESTING
 #ifdef TESTING 
 	Graph<int> g;
 	int one = g.insert(1);

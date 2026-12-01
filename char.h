@@ -18,27 +18,27 @@ class Character {
 
 	public:
 	Character(char nc, Map* nm) {
-		cout << "Character constructor start" << endl;
-		cout << "pass in map print" << endl;
-		nm->print();
+		//cout << "Character constructor start" << endl;
+		//cout << "pass in map print" << endl;
+		//nm->print();
 		c = nc;
 		m = nm;
-		cout << "local map print" << endl;
-		m->print();
+		//cout << "local map print" << endl;
+		//m->print();
 		g = new Graph<char>;
 		mapToGraph(m,c,g);
-		cout << "pass in map print" << endl;
-		nm->print();
+		//cout << "pass in map print" << endl;
+		//nm->print();
 		pos = m->getStart(c);
-		cout << "pass in map print" << endl;
-		nm->print();
+		//cout << "pass in map print" << endl;
+		//nm->print();
 		p = nullptr;
 		ga = new GraphAlgo<char>(g);
-		cout << "Character constructor end" << endl;
-		cout << "pass in map print" << endl;
-		nm->print();
-		cout << "local map print" << endl;
-		m->print();
+		//cout << "Character constructor end" << endl;
+		//cout << "pass in map print" << endl;
+		//nm->print();
+		//cout << "local map print" << endl;
+		//m->print();
 	}
 	~Character() {
 		delete ga;

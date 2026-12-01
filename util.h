@@ -1,5 +1,6 @@
 #ifndef H_UTIL 
 #define H_UTIL 
+#pragma once
 
 #include "array.h"
 #include "list.h"

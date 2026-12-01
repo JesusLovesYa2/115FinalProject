@@ -1,5 +1,6 @@
 #ifndef H_ALGO 
 #define H_ALGO 
+#pragma once
 
 #include "queues.h"
 //#include "ktree.h"//used by Huffman 
