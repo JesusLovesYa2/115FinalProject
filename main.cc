@@ -157,7 +157,7 @@ using namespace std;
 
 int main() {
 	//TEMPORARY
-#define TESTING
+//#define TESTING
 #ifdef TESTING 
 	Graph<int> g;
 	int one = g.insert(1);
@@ -214,11 +214,11 @@ int main() {
 	Display d3(&tm3);
 
 	cout << "Map 1:" << endl;
-	d1.print();
+	//d1.print();
 	cout << "Map 2:" << endl;
-	d2.print();
+	//d2.print();
 	cout << "Map 3:" << endl;
-	d3.print();
+	//d3.print();
 	cout << "Enter choice: ";
 	int fc;
 	cin >> fc;

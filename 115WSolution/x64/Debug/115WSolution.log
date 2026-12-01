@@ -1,2 +1,6 @@
-﻿  main.cc
+﻿  display.cc
+  main.cc
+  util.cc
+  map.h
+  Generating Code...
   115WSolution.vcxproj -> C:\Users\liaml\source\repos\115FinalProject\x64\Debug\115WSolution.exe
