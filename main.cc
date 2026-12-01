@@ -13,6 +13,8 @@ using namespace std;
 
 
 int main() {
+	//TEMPORARY
+#define TESTING
 #ifdef TESTING 
 	Graph<int> g;
 	int one = g.insert(1);

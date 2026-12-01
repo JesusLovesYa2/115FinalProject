@@ -1,6 +1,8 @@
 #ifndef H_DISPLAY 
 #define H_DISPLAY 
 
+#pragma once
+
 #include "graph.h"
 #include "map.h"
 #include "char.h"

@@ -1,11 +1,11 @@
 {
     "Version": "1.2",
     "Data": {
-        "Source": "c:\\users\\liaml\\source\\repos\\115finalprojectediting\\map.h",
+        "Source": "c:\\users\\liaml\\source\\repos\\115finalproject\\map.h",
         "ProvidedModule": "",
         "Includes": [
-            "c:\\users\\liaml\\source\\repos\\115finalprojectediting\\util.h",
-            "c:\\users\\liaml\\source\\repos\\115finalprojectediting\\array.h",
+            "c:\\users\\liaml\\source\\repos\\115finalproject\\util.h",
+            "c:\\users\\liaml\\source\\repos\\115finalproject\\array.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\iostream",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\yvals_core.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\vcruntime.h",
@@ -126,7 +126,7 @@
             "c:\\program files (x86)\\windows kits\\10\\include\\10.0.26100.0\\ucrt\\locale.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\ostream",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\string",
-            "c:\\users\\liaml\\source\\repos\\115finalprojectediting\\list.h",
+            "c:\\users\\liaml\\source\\repos\\115finalproject\\list.h",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\chrono",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\__msvc_chrono.hpp",
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\ratio",

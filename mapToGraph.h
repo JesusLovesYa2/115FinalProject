@@ -4,7 +4,7 @@
 
 int findWeight(char source, char destination);
 
-void mapToGraph(Map m, char character, Graph<char>* g) {//The map is our blueprint, the character will determine the next function to call for edge weights,
+inline void mapToGraph(Map m, char character, Graph<char>* g) {//The map is our blueprint, the character will determine the next function to call for edge weights,
     //and the graph is the final output.
 /*
     Monkey: M
@@ -27,6 +27,9 @@ void mapToGraph(Map m, char character, Graph<char>* g) {//The map is our bluepri
  
 //Fill in default values and replace later if needed
 //From mountains to x
+    cout << "Print the map real quick" << endl;
+    m.print();
+    cout << endl;
     cout << "before xToY" << endl;
     Array<int> weights;//Size 24, 5 options for the 5 terrains, 0-24 = 25
     //pointers that the values can be modified
@@ -225,10 +228,11 @@ void mapToGraph(Map m, char character, Graph<char>* g) {//The map is our bluepri
 
     //To hold the ints from insert so we can connect, -1 will be my "invalid" value
     cout << "before inserts" << endl;
-    Matrix<int> holdInserts(10, 10, -1);// 10 by 10 matrix filled with -1 by default. Default size is 100 but we can make it bigger
+    Matrix<int> holdInserts(m.get_width(), m.get_height(), -1);// 10 by 10 matrix filled with -1 by default. Default size is 100 but we can make it bigger
 
     for (int i = 0; i < m.get_height(); i++) {//Iterate over the height
         for (int j = 0; j < m.get_width(); j++) {//Iterate over the width
+            cout << "i=" << i << ", j=" << j << endl;
             //Get nodes and surroundings
             holdForTranslate = m.get(j, i);
             //Since connect requires us to know the values that we want to connect, we need store ints so lets use a matrix
@@ -337,7 +341,7 @@ void mapToGraph(Map m, char character, Graph<char>* g) {//The map is our bluepri
 }
 
 //Use this to find the index for the weight of the edge
-int findWeight(char source, char destination) {//1000 is an invalid index
+inline int findWeight(char source, char destination) {//1000 is an invalid index
     cout << "start weight" << endl;
     int row = 0;
     int col = 0;
