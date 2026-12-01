@@ -278,6 +278,10 @@ int main() {
 			d.step('B');//compared to making Display handle them all 
 			d.step('F');
 			d.step('G');
+			d.draw('M');
+			d.draw('B');
+			d.draw('F');
+			d.draw('G');
 			d.print();
 		}
 	}
