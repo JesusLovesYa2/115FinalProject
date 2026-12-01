@@ -289,6 +289,9 @@ int main() {
 			d.draw('G');
 			d.print();
 		}
+		else if (cmd == 'f') {
+			d.find_chars();
+		}
 	}
 	cout << "Program finished." << endl;//Goodbye 
 #endif 

@@ -49,6 +49,9 @@ class Display {
 
 	void step(char n);
 	//move n one step forward 
+
+	void find_chars();
+	//reveal positions of the chars 
 };
 
 
