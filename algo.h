@@ -26,6 +26,7 @@ class GraphAlgo {
 	//but I removed them because I hadn't written them yet 
 	//and they were taking up valuable real estate 
 	Graph<T>* g;
+	int rc = 0;
 
 	void relax(int u, int v, Array<Tuple<int,int,int>*>& S, LPQ<int>& Q) {
 		//if the new path is shorter than the existing one, pick it 
@@ -38,9 +39,11 @@ class GraphAlgo {
 			if (S.get(i)->x == v) b = i;
 		}
 		if (a == -1 || b == -1) die("No vertex found to relax.");
+		cout << S.get(b)->y << " > " << S.get(a)->y << " + " << g->get_edge(u,v) << endl;
 		if (S.get(b)->y > S.get(a)->y + g->get_edge(u,v)) {
 			S.get(b)->y = S.get(a)->y + g->get_edge(u,v);
 			S.get(b)->z = u;
+			rc++;
 		}
 		//cout << "Before prio" << endl;
 		Q.set_prio(S.get(b)->x, S.get(b)->y);
@@ -78,17 +81,24 @@ class GraphAlgo {
 			S.get(i)->x = V->get(i)->x;
 			if (V->get(i)->x == -1) die("Vertex has invalid name.");
 			if (V->get(i)->x == n) {
+				//die("We did it?");
 				S.get(i)->y = 0;
 				S.get(i)->z = -1;
 				Q.set_prio(V->get(i)->x, 0);
+				if (Q.peek() != n) die("set_prio?");
 			}
 		}
+		if (Q.peek() != n) die("set_prio?");
 		//the algorithm, at long last 
 		while (Q.get_size()) {
 			//cout << "dSS algo.h loop 3" << endl;
 			int u = Q.pop();
 			//cout << u << endl;
 			Array<GNode>* a = g->get_adjacent(u);
+			if (!a->get_size()) {
+				//g->print();
+				//die("get_adjacent?");
+			}
 			for (int i = 0; i < a->get_size(); i++) {
 				//cout << "dSS algo.h loop infinite?" << endl;
 				relax(u,a->get(i).x,S,Q);
@@ -101,13 +111,15 @@ class GraphAlgo {
 		Array<int> names(V->get(V->get_size() - 1)->x + 1,-1);
 		for (int i = 0; i < V->get_size(); i++) {
 			//cout << "dSS algo.h loop 4" << endl;
-			rg->insert(V->get(i)->y);
-			names.place(i,V->get(i)->x);
+			cout << rg->insert(V->get(i)->y) << " ";
+			cout << names.place(i,V->get(i)->x) << endl;
 		}
 		for (int i = 0; i < S.get_size(); i++) {
 			//cout << "dSS algo.h loop 5" << endl;
 			int z = S.get(i)->z;
-			if (z >= 0) rg->connect(i,names.get(z));
+			cout << z << " ";
+			if (z >= 0) cout << rg->connect(i,names.get(z));
+			cout << endl;
 		}
 
 		for (int i = 0; i < S.get_size(); i++) {
@@ -123,6 +135,8 @@ class GraphAlgo {
 			//cout << "dSS algo.h loop 7" << endl;
 			delete S.get(i);
 		}
+		cout << rc << endl;
+		if (!rg->count_edges()) die("Empty return Graph");
 		return rg;
 	}
 #undef GNode 

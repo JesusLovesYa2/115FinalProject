@@ -199,6 +199,12 @@ int main() {
 	cout << "before display print" << endl;
 	d.print();
 #else 
+   	unsigned int i = ~0;
+	i = i >> 1;
+	int j = i;
+	j++;
+	cout << i << " " << j << endl;
+
 	ifstream tif("map1.txt");
 	Map tm1(tif);
 	tif.close();
