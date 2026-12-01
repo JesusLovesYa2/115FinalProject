@@ -1,6 +1,10 @@
+#pragma once
 #include"map.h"
+#include "graph.h"
 
-void mapToGraph(Map m, char character, Graph* g) {//The map is our blueprint, the character will determine the next function to call for edge weights,
+int findWeight(char source, char destination);
+
+void mapToGraph(Map m, char character, Graph<char>* g) {//The map is our blueprint, the character will determine the next function to call for edge weights,
     //and the graph is the final output.
 /*
     Monkey: M
@@ -23,67 +27,43 @@ void mapToGraph(Map m, char character, Graph* g) {//The map is our blueprint, th
  
 //Fill in default values and replace later if needed
 //From mountains to x
-    Array<int*> weights;//Size 24, 5 options for the 5 terrains, 0-24 = 25
+    cout << "before xToY" << endl;
+    Array<int> weights;//Size 24, 5 options for the 5 terrains, 0-24 = 25
     //pointers that the values can be modified
 
     int MToM = 2;
-    weights.push_back(MToM);
     int MToP = 1;
-    weights.push_back(MToP);
     int MToF = 1;
-    weights.push_back(MToF);
     int MToD = 1;
-    weights.push_back(MToD);
     int MToO = 10;
-    weights.push_back(MToO);
 
     //From plains to x
     int PToM = 5;
-    weights.push_back(PToM);
     int PToP = 1;
-    weights.push_back(PToP);
     int PToF = 3;
-    weights.push_back(PToF);
     int PToD = 2;
-    weights.push_back(PToD);
     int PToO = 2;
-    weights.push_back(PToO);
 
     //From forests to x
     int FToM = 6;
-    weights.push_back(FToM);
     int FToP = 2;
-    weights.push_back(FToP);
     int FToF = 3;
-    weights.push_back(FToF);
     int FToD = 2;
-    weights.push_back(FToD);
     int FToO = 5;
-    weights.push_back(FToO);
 
     //From deserts to x
     int DToM = 10;
-    weights.push_back(DToM);
     int DToP = 2;
-    weights.push_back(DToP);
     int DToF = 3;
-    weights.push_back(DToF);
     int DToD = 2;
-    weights.push_back(DToD);
     int DToO = 3;
-    weights.push_back(DToO);
 
     //From oceans to x
     int OToM = 10;
-    weights.push_back(OToM);
     int OToP = 3;
-    weights.push_back(OToP);
     int OToF = 3;
-    weights.push_back(OToF);
     int OToD = 3;
-    weights.push_back(OToD);
     int OToO = 1;
-    weights.push_back(OToO);
 
     if (character == 'M') {//The monkey who can just walk and not go in the water or cross the high mountains
         //For the cannot parts we'll just jack up the edge weights to an extreme amount like 1000 and then make it so that if a path costs over 1000 it "doesn't exist"
@@ -208,11 +188,43 @@ void mapToGraph(Map m, char character, Graph* g) {//The map is our blueprint, th
         //return;//Not sure how to exit here
         die("You entered an invalid character.");
     }
+    cout << weights.push_back(MToM) << endl;
+    cout << weights.push_back(MToP) << endl;
+    cout << weights.push_back(MToF) << endl;
+    cout << weights.push_back(MToD) << endl;
+    cout << weights.push_back(MToO) << endl;
 
+    cout << weights.push_back(PToM) << endl;
+    cout << weights.push_back(PToP) << endl;
+    cout << weights.push_back(PToF) << endl;
+    cout << weights.push_back(PToD) << endl;
+    cout << weights.push_back(PToO) << endl;
+
+    cout << weights.push_back(FToM) << endl;
+    cout << weights.push_back(FToP) << endl;
+    cout << weights.push_back(FToF) << endl;
+    cout << weights.push_back(FToD) << endl;
+    cout << weights.push_back(FToO) << endl;
+
+    cout << weights.push_back(DToM) << endl;
+    cout << weights.push_back(DToP) << endl;
+    cout << weights.push_back(DToF) << endl;
+    cout << weights.push_back(DToD) << endl;
+    cout << weights.push_back(DToO) << endl;
+
+    cout << weights.push_back(OToM) << endl;
+    cout << weights.push_back(OToP) << endl;
+    cout << weights.push_back(OToF) << endl;
+    cout << weights.push_back(OToD) << endl;
+    cout << weights.push_back(OToO) << endl;
+
+    weights.print();
+    cout << "after xToY" << endl;
     //TODO make the graph from the map here
     char holdForTranslate;//Current tile
 
     //To hold the ints from insert so we can connect, -1 will be my "invalid" value
+    cout << "before inserts" << endl;
     Matrix<int> holdInserts(10, 10, -1);// 10 by 10 matrix filled with -1 by default. Default size is 100 but we can make it bigger
 
     for (int i = 0; i < m.get_height(); i++) {//Iterate over the height
@@ -228,6 +240,9 @@ void mapToGraph(Map m, char character, Graph* g) {//The map is our blueprint, th
             //Characters for the line but we are NOT allowed to use breaks
         }
     }
+    cout << "after inserts" << endl;
+    g->print();
+    cout << "before connects" << endl;
     //inserts done, now we connect
     int source = -1;
     int destination = -1;
@@ -235,83 +250,115 @@ void mapToGraph(Map m, char character, Graph* g) {//The map is our blueprint, th
     int upDistance = 1000;
     int rightDistance = 1000;
     int downDistance = 1000;
-    char sourceC;//So we don't have to spam "m.get"
-    char leftC;
-    char upC;
-    char rightC;
-    char downC;
+    char sourceC='!';//So we don't have to spam "m.get"
+    char leftC='!';
+    char upC='!';
+    char rightC='!';
+    char downC='!';
+    int holdIndex = 0;//Lets us check if a value is impossible for the character before connecting it
+    cout << "Map height:" << m.get_height() << endl;
+    cout << "Map width:" << m.get_width() << endl;
     //TO FIND THE EDGE WEIGHT I AM GOING TO MAKE AN ARRAY OF ALL THE "XToY" VALUES AND USE THE "findWeight" FUNCTION TO GET THE RIGHT INDEX
     for (int i = 0; i < m.get_height(); i++) {//Iterate over the height
-        for (int j = 0; j < m.get_width(); j++) {
-            //Iterate over the width
+        for (int j = 0; j < m.get_width(); j++) {//Iterate over the width
             source = holdInserts.get(j, i);
             sourceC = m.get(j, i);
             //Three checks is a little excessive but I'll fix it later
             //Get map chars //TODO Add checks to see if we're at an edge
+            cout << "sourceC:" << sourceC << endl;
             if (j > 0) {
                 leftC = m.get(j - 1, i);
             }
+            cout << "leftC:" << leftC << endl;
             if (i > 0) {
                 upC = m.get(j, i - 1);
             }
-            if (j < m.get_width()) {//Or is it m.get_width()-1
+            cout << "upC:" << upC << endl;
+            if (j < m.get_width()-1) {//Or is it m.get_width()-1
                 rightC = m.get(j + 1, i);
             }
-            if (i < m.get_height()) {//Or is it m.get_height()-1
+            cout << "rightC:" << rightC << endl;
+            if (i < m.get_height()-1) {//Or is it m.get_height()-1
                 downC = m.get(j, i + 1);
             }
+            cout << "downC:" << downC << endl;
             //Get all the weights     //TODO Add checks to see if we're at an edge        
-            if (j > 0) {
+            if (j > 0&&leftC!='!') {//* lets you dereference int* that makes up the weights array 
+                cout << "leftC findWeight" << endl;
                 leftDistance = weights.get(findWeight(sourceC, leftC));//Find weight takes a source and a destination and returns the index of the appropiate weight in the array "weights"
             }
-            if (i > 0) {
-                upDistance = weights.getfindWeight(sourceC, upC));
+            if (i > 0 && upC != '!') {
+                cout << "upC findWeight" << endl;
+                upDistance = weights.get(findWeight(sourceC, upC));
             }
-            if (j < m.get_width()) {
-                rightDistance = weights.getfindWeight(sourceC, rightC));
+            if (j < m.get_width()-1 && rightC != '!') {
+                cout << "rightC findWeight" << endl;
+                rightDistance = weights.get(findWeight(sourceC, rightC));
             }
-            if (i < m.get_height()) {
-                downDistance = weights.getfindWeight(sourceC, downC));
+            if (i < m.get_height()-1 && downC != '!') {
+                cout << "downC findWeight" << endl;
+                downDistance = weights.get(findWeight(sourceC, downC));
             }
             //Connect, source, destination, and edge weight     //TODO Add checks to see if we're at an edge
-            if (j > 0) {
+            cout << "connecting..." << endl;
+            cout << "i=" << i << ", j=" << j << endl;
+            if (j > 0 && leftDistance!= 1000) {
+                cout << "connecting...l" << endl;
                 g->connect(source, m.get(j - 1, i), leftDistance);
             }
-            if (i > 0) {
+            if (i > 0 && upDistance != 1000) {
+                cout << "connecting...u" << endl;
                 g->connect(source, m.get(j, i - 1), upDistance);
             }
-            if (j < m.get_width()) {
-                g->connect(source, m.get(j, i + 1), downDistance);
+            if (j < m.get_width()-1 && rightDistance != 1000) {
+                cout << "connecting...r" << endl;
+                g->connect(source, m.get(j+1, i), rightDistance);
             }
-            if (i < m.get_height()) {
-                g->connect(source, m.get(j + 1, i), Distance);
+            if (i < m.get_height()-1 && downDistance != 1000) {
+                cout << "connecting...d" << endl;
+                cout << "downDistance=" << downDistance << ", source=" << source << endl;
+                cout <<"m.get(j, i+1) =" << m.get(j, i + 1) << endl;
+                g->connect(source, m.get(j, i+1), downDistance);
             }
+            cout << "connected!" << endl;
+            sourceC = '!';//Reset to "bad" values to ensure we change these each time
+            leftC = '!';
+            upC = '!';
+            rightC = '!';
+            downC = '!';
+            leftDistance = 1000;
+            upDistance = 1000;
+            rightDistance = 1000;
+            downDistance = 1000;
         }
     }
+    cout << "after connects" << endl;
     return;
 }
 
 //Use this to find the index for the weight of the edge
 int findWeight(char source, char destination) {//1000 is an invalid index
+    cout << "start weight" << endl;
     int row = 0;
     int col = 0;
     if (source == '^') {//Mountain to x
         row = 0;
     }
-    else if (sourceC == '.') {//Desert to x
+    else if (source == '.') {//Desert to x
         row = 1;
     }
-    else if (sourceC == '"') {//Forest to x
+    else if (source == '"') {//Forest to x
         row = 2;
     }
-    else if (sourceC == '_') {//Plain to x
+    else if (source == '_') {//Plain to x
         row = 3;
     }
-    else if (sourceC == '~') {//Ocean to x
+    else if (source == '~') {//Ocean to x
         row = 4;
     }
     else {//Invalid char
-        source = 1000;//1000 signifies an invalid path
+        std::cout << "Map to char connect section fail" << std::endl;
+        row = 1000;//1000 signifies an invalid path
     }
     if (destination == '^') {//Y to Mountain
         col = 0;
@@ -332,5 +379,7 @@ int findWeight(char source, char destination) {//1000 is an invalid index
         std::cout << "Map to char connect section fail" << std::endl;
         col = 1000;//1000 signifies an invalid path
     }
+    cout << "end weight" << endl;
+    cout << "Index returned = " << ((row * 5) + col) << endl;
     return((row * 5) + col);
 }

@@ -45,8 +45,13 @@ int main() {
 
 	ifstream ifs;
 	ifs.open("map1.txt", ifstream::in);//In the future maybe open all three maps right away, display them and then let user choose?
+	cout << "before map" << endl;
 	Map m(ifs);
+	cout << "after map" << endl;
+	cout << "before display" << endl;
 	Display d(&m);
+	cout << "after display" << endl;
+	cout << "before display print" << endl;
 	d.print();
 #else 
 	ifstream tif("map1.txt");

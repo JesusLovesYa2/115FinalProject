@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "115WSolution\\x64\\Debug\\array.obj",
+            "outputs": [
+                "115WSolution\\x64\\Debug\\array.h.obj.dt.module.json",
+                "115WSolution\\x64\\Debug\\array.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
