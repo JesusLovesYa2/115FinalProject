@@ -23,6 +23,7 @@ class Display {
 	Character* B;
 	Character* F;
 	Character* G;
+	Array<bool>* pa;
 	//int sr;//screen rows 
 	//int sc;//screen columns 
 	int r;//needed rows (from Map) 
@@ -31,6 +32,8 @@ class Display {
 	public:
 	Display(Map* mp);
 	~Display();
+
+	void draw(char n);
 
 	void print();
 

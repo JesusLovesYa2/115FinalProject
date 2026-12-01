@@ -45,7 +45,7 @@ class GraphAlgo {
 
 	public:
 	//		Constructor 
-	GraphAlgo(Graph<int>* gp) {
+	GraphAlgo(Graph<T>* gp) {
 		g = gp;
 	}
 

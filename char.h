@@ -3,6 +3,7 @@
 
 #include "map.h"
 #include "mapToGraph.h"
+#include "algo.h"
 
 using namespace std;
 
@@ -12,6 +13,7 @@ class Character {
 	Graph<char>* p;//path from dijkstraSS 
 	Map* m;//the map shared between 4 Characters and the Display 
 	char c;//this Character's name 
+	GraphAlgo<char>* ga;
 
 	public:
 	Character(char nc, Map* nm) {
@@ -20,9 +22,10 @@ class Character {
 		mapToGraph(*m,c,g);
 		pos = m->getStart(c);
 		p = nullptr;
+		ga = new GraphAlgo<char>(g);
 	}
 	~Character() {
-		delete g;
+		delete ga;
 		delete m;
 	}
 
@@ -46,8 +49,7 @@ class Character {
 	}
 
 	void go_to(int row, int col) {
-		//TODO 
-		cout << "Empty method go_to(int,int)" << endl;
+		p = ga->dijkstraSS(row * c + col);
 	}
 };
 
