@@ -1,3 +1,4 @@
+#pragma once
 #ifndef H_CHAR 
 #define H_CHAR 
 
@@ -17,13 +18,23 @@ class Character {
 
 	public:
 	Character(char nc, Map* nm) {
+		cout << "Character constructor start" << endl;
+		cout << "pass in map print" << endl;
+		nm->print();
 		c = nc;
 		m = nm;
+		cout << "local map print" << endl;
+		m->print();
 		g = new Graph<char>;
 		mapToGraph(*m,c,g);
 		pos = m->getStart(c);
 		p = nullptr;
 		ga = new GraphAlgo<char>(g);
+		cout << "Character constructor end" << endl;
+		cout << "pass in map print" << endl;
+		nm->print();
+		cout << "local map print" << endl;
+		m->print();
 	}
 	~Character() {
 		delete ga;
