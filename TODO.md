@@ -5,6 +5,7 @@ Method to return a character's start position
 #### Display 
 #### Main 
 #### Character 
+Write go_to() 
 #### Other 
 
 ## Documentation 
