@@ -33,6 +33,7 @@ public:
 		std::string s;
 
 		//Read first line to get width and height
+		cout << "Getting 1st line" << endl;
 		getline(inputFile, s);
 		std::istringstream iss(s);
 
@@ -54,9 +55,13 @@ public:
 		int x;
 		int y;
 		//Monkey position
+		cout << "Getting 2nd line" << endl;
 		getline(inputFile, s);
 		std::istringstream issM(s);
+		getline(issM, val, ' ');//Extra to get rid of filler character char
+		cout << val << endl;
 		getline(issM, val, ' ');
+		cout << val << endl;
 		x = stoi(val);
 		getline(issM, val, ' ');
 		y = stoi(val);
@@ -64,8 +69,10 @@ public:
 		posM.y = y;
 
 		//Bird position
+		cout << "Getting 3rd line" << endl;
 		getline(inputFile, s);
 		std::istringstream issB(s);
+		getline(issB, val, ' ');//Extra to get rid of filler character char
 		getline(issB, val, ' ');
 		x = stoi(val);
 		getline(issB, val, ' ');
@@ -74,8 +81,10 @@ public:
 		posB.y = y;
 
 		//Fish position
+		cout << "Getting 4th line" << endl;
 		getline(inputFile, s);
 		std::istringstream issF(s);
+		getline(issF, val, ' ');//Extra to get rid of filler character char
 		getline(issF, val, ' ');
 		x = stoi(val);
 		getline(issF, val, ' ');
@@ -84,8 +93,10 @@ public:
 		posF.y = y;
 
 		//Frog position
+		cout << "Getting 5th line" << endl;
 		getline(inputFile, s);
 		std::istringstream issG(s);
+		getline(issG, val, ' ');//Extra to get rid of filler character char
 		getline(issG, val, ' ');
 		x = stoi(val);
 		getline(issG, val, ' ');

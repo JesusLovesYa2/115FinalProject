@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "115WSolution\\x64\\Debug\\graph.obj",
+            "outputs": [
+                "115WSolution\\x64\\Debug\\graph.h.obj.dt.module.json",
+                "115WSolution\\x64\\Debug\\graph.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}
