@@ -66,6 +66,7 @@ class Character {
 
 	void go_to(int row, int col) {
 		p = ga->dijkstraSS(row * c + col);
+		if (!p) die("Unexpected nullptr");
 	}
 };
 
