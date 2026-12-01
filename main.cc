@@ -80,7 +80,9 @@ int main() {
 	int fc;
 	cin >> fc;
 	//string file = "map" + static_cast<char>(fc + 48) + ".txt";
-	string file = "map1";
+	string file = "map";
+	file += static_cast<char>(fc + 48);
+	file += ".txt";
 	ifstream ifs(file);
 	if (!ifs.is_open()) die("File could not be opened.");
 	Map m(ifs);
