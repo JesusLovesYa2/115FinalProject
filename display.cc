@@ -11,16 +11,39 @@ Display::Display(Map* mp) {
 	B = new Character('B',m);
 	F = new Character('F',m);
 	G = new Character('G',m);
+	pa = new Array<bool>(r * c, 0);
 }
 
 Display::~Display() {
 	delete m;//this probably won't cause problems, right? Right? 
 }
 
+void Display::draw(char n) {
+	Character* ch = get_char(n);
+	Graph<char>* p = ch->get_path();
+	Pair<int,int> pos = ch->get_pos();
+	int pn = pos.x * c + pos.y;
+	Array<Pair<int,char>>* a = p->get_adjacent(pn);
+
+	while (a->get_size()) {
+		pa->place(pn,1);
+		pn = a->get(0).x;
+		delete a;
+		a = p->get_adjacent(pn);
+	}
+}
+
 void Display::print() {
 	//print this Display's Map and Characters 
 	system("clear");//runs clear in the terminal 
 	//				to keep the map's screen position consistent 
+
+	pa->iota(r*c,0,0);
+	draw('M');
+	draw('B');
+	draw('F');
+	draw('G');
+
 	for (int i = 0; i < r; i++) {
 		for (int j = 0; j < c; j++) {
 			char ch = m->get(j,i);
@@ -49,6 +72,7 @@ void Display::print() {
 
 			//to test, just find this tile in path graphs 
 			//if it has neighbors, it is part of the path 
+			//TODO - not how these graphs work, need another way 
 			Array<Pair<int,char>>* re = mp->get_adjacent(i*c+j);
 			if (re->get_size()) path = 1;
 			delete re;
