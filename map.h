@@ -13,6 +13,10 @@ Symbols and meanings for the map
 class Map {
 
 	Matrix<char>* grid;//I've been doing all this in the web editor, I'll test the code in a bit
+	Pair<int,int> posM;
+	Pair<int, int> posB;
+	Pair<int, int> posF;
+	Pair<int, int> posG;
 
 public:
 	Map(ifstream& inputFile) {//Make a map from a input file 
@@ -35,6 +39,7 @@ public:
 		int holdWidth=0;
 		int holdHeight=0;
 		std::string val;
+		//Width and height
 		getline(iss, val, ' ');
 		holdWidth = stoi(val);
 		getline(iss, val, ' ');
@@ -44,6 +49,50 @@ public:
 
 		grid = new Matrix<char>(holdWidth, holdHeight, '!');
 
+		//CHECK MAP THREE FOR THE NEXT PARTS WE SHOULD READ
+		//I propose we have "No space" input, like -1 -1 to signify that a character can't go on the map.
+		int x;
+		int y;
+		//Monkey position
+		getline(inputFile, s);
+		std::istringstream issM(s);
+		getline(issM, val, ' ');
+		x = stoi(val);
+		getline(issM, val, ' ');
+		y = stoi(val);
+		posM.x = x;
+		posM.y = y;
+
+		//Bird position
+		getline(inputFile, s);
+		std::istringstream issB(s);
+		getline(issB, val, ' ');
+		x = stoi(val);
+		getline(issB, val, ' ');
+		y = stoi(val);
+		posB.x = x;
+		posB.y = y;
+
+		//Fish position
+		getline(inputFile, s);
+		std::istringstream issF(s);
+		getline(issF, val, ' ');
+		x = stoi(val);
+		getline(issF, val, ' ');
+		y = stoi(val);
+		posF.x = x;
+		posF.y = y;
+
+		//Frog position
+		getline(inputFile, s);
+		std::istringstream issG(s);
+		getline(issG, val, ' ');
+		x = stoi(val);
+		getline(issG, val, ' ');
+		y = stoi(val);
+		posG.x = x;
+		posG.y = y;
+		
 		//Use these to to put each char in the right spot
 		int xIndex = 0;
 		int yIndex = 0;
@@ -97,6 +146,25 @@ public:
 	}
 	int add_r() {
 		return grid->add_r();
+	}
+
+	Pair<int, int> getStart(char c) {
+		if (c == 'M') {
+			return posM;
+		}else if (c == 'B') {
+			return posB;
+		}
+		else if(c == 'F') {
+			return posF;
+		}
+		else if(c == 'G') {
+			return posG;
+		}
+		else {
+			Pair<int, int> invalid;
+			invalid.x, invalid.y = -1;
+			return invalid;
+		}
 	}
 };
 
