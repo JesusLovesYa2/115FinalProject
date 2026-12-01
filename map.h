@@ -161,17 +161,22 @@ public:
 
 	Pair<int, int> getStart(char c) {
 		if (c == 'M') {
+			cout << "posM:" << posM.x << "," << posM.y << endl;
 			return posM;
 		}else if (c == 'B') {
+			cout << "posB:" << posB.x << "," << posB.y << endl;
 			return posB;
 		}
 		else if(c == 'F') {
+			cout << "posF:" << posF.x << "," << posF.y << endl;
 			return posF;
 		}
 		else if(c == 'G') {
+			cout << "posG:" << posG.x << "," << posG.y << endl;
 			return posG;
 		}
 		else {
+			cout << "invalid" << endl;
 			Pair<int, int> invalid;
 			invalid.x, invalid.y = -1;
 			return invalid;

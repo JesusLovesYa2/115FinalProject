@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "115WSolution\\x64\\Debug\\queues.obj",
+            "outputs": [
+                "115WSolution\\x64\\Debug\\queues.h.obj.dt.module.json",
+                "115WSolution\\x64\\Debug\\queues.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

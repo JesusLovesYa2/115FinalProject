@@ -7,11 +7,11 @@ Display::Display(Map* mp) {
 	m = mp;
 	r = m->get_height();
 	c = m->get_width();
-	cout << "First map printing(display.cc)" << endl;
-	m->print();//See if there is a noticeable change
+	//cout << "First map printing(display.cc)" << endl;
+	//m->print();//See if there is a noticeable change
 	M = new Character('M',m);//Right now M works but B doesn't
-	cout << "Second map printing(display.cc)" << endl;
-	m->print();//FAILS HERE, WE CAN'T USE SAME MAP TWICE
+	//cout << "Second map printing(display.cc)" << endl;
+	//m->print();//FAILS HERE, WE CAN'T USE SAME MAP TWICE
 	B = new Character('B',m);
 	F = new Character('F',m);
 	G = new Character('G',m);
@@ -26,6 +26,10 @@ void Display::draw(char n) {
 	Character* ch = get_char(n);
 	if (false) {
 		Graph<char>* p = ch->get_path();//p has a nullptr for a right now which causes an error
+		/*Graph<char>* g = ch->get_graph();
+		if (g == nullptr) {
+			cout << "NUUUUULLLLL" << endl;
+		}*/
 		cout << "I think the error is here (display.cc)" << endl;
 		Pair<int,int> pos = ch->get_pos();
 		int pn = pos.x * c + pos.y;

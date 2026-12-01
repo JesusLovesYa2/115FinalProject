@@ -27,9 +27,9 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
  
 //Fill in default values and replace later if needed
 //From mountains to x
-    cout << "Print the map real quick" << endl;
-    m->print();
-    cout << endl;
+    //cout << "Print the map real quick" << endl;
+    //m->print();
+    //cout << endl;
     //cout << "before xToY" << endl;
     Array<int> weights;//Size 24, 5 options for the 5 terrains, 0-24 = 25
     //pointers that the values can be modified
@@ -221,7 +221,7 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
     weights.push_back(OToD);
     weights.push_back(OToO);
 
-    weights.print();
+   // weights.print();
     //cout << "after xToY" << endl;
     //TODO make the graph from the map here
     char holdForTranslate;//Current tile
@@ -339,8 +339,8 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
     }
     //cout << "after connects" << endl;
     //g->print();
-    cout << "Bottom of mapToGraph" << endl;
-    m->print();
+    //cout << "Bottom of mapToGraph" << endl;
+    //m->print();
     return;
 }
 

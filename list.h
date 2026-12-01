@@ -232,6 +232,7 @@ class List {
 				b = 1;
 			}
 		}
+		cout << "infinity not in here" << endl;
 		if (!b) r = push_back(v);
 		return r;
 	}
