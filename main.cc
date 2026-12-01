@@ -45,8 +45,13 @@ int main() {
 
 	ifstream ifs;
 	ifs.open("map1.txt", ifstream::in);//In the future maybe open all three maps right away, display them and then let user choose?
+	cout << "before map" << endl;
 	Map m(ifs);
+	cout << "after map" << endl;
+	cout << "before display" << endl;
 	Display d(&m);
+	cout << "after display" << endl;
+	cout << "before display print" << endl;
 	d.print();
 #else 
 	ifstream tif("map1.txt");
@@ -72,9 +77,8 @@ int main() {
 	cout << "Enter choice: ";
 	int fc;
 	cin >> fc;
-	string file = "map";
-	file += static_cast<char>(fc + 48);//number to char conversion 
-	file += ".txt";
+	//string file = "map" + static_cast<char>(fc + 48) + ".txt";
+	string file = "map1";
 	ifstream ifs(file);
 	if (!ifs.is_open()) die("File could not be opened.");
 	Map m(ifs);
@@ -114,12 +118,12 @@ int main() {
 			if (ch) {
 				cout << "Enter target coordinates: ";
 				cmd = cin.get();
-				cmd2 = cin.get();//nom 
+				char cmd2 = cin.get();//nom 
 				cmd2 = cin.get();
 				ch->go_to(cmd - 48, cmd2 - 48);
 			}
 			else cout << "Character not found." << endl;
-			Character* ch = nullptr;
+			ch = nullptr;
 
 		}
 		else if (cmd == 'c' || cmd == ' ') {

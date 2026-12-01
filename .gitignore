@@ -1,0 +1,4 @@
+# Visual Studio & .NET build outputs
+.vs/
+[Bb]in/
+[Oo]bj/

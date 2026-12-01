@@ -36,29 +36,29 @@ bool Timer::good() {
 	return on;
 }
 
-FIBTYPE fib(int n, Array<FIBTYPE>& cv) {
-	//FIBTYPE is a preprocessor macro defined in Makefile (currently double) 
-	//I know it's a bad solution, but I got tired of hunting them all down while testing this 
-	//anyway, this does Fibonacci with memoization 
-	FIBTYPE r = cv.get(n);
-	if (r == 0) {
-		if (n == 0) r = 0;
-		else if (n == 1) r = 1;
-		else r = fib(n-1,cv) + fib(n-2,cv);
-	}
-	cv.place(r,n);
-	return r;
-}
-
-FIBTYPE fib(int n) {
-	//this does Fibonacci without memoization 
-	//cout << n << endl;
-	FIBTYPE r;
-	if (n == 0) r = 0;
-	else if (n == 1) r = 1;
-	else r = fib(n-1) + fib(n-2);
-	return r;
-}
+//FIBTYPE fib(int n, Array<FIBTYPE>& cv) {
+//	//FIBTYPE is a preprocessor macro defined in Makefile (currently double) 
+//	//I know it's a bad solution, but I got tired of hunting them all down while testing this 
+//	//anyway, this does Fibonacci with memoization 
+//	FIBTYPE r = cv.get(n);
+//	if (r == 0) {
+//		if (n == 0) r = 0;
+//		else if (n == 1) r = 1;
+//		else r = fib(n-1,cv) + fib(n-2,cv);
+//	}
+//	cv.place(r,n);
+//	return r;
+//}
+//
+//FIBTYPE fib(int n) {
+//	//this does Fibonacci without memoization 
+//	//cout << n << endl;
+//	FIBTYPE r;
+//	if (n == 0) r = 0;
+//	else if (n == 1) r = 1;
+//	else r = fib(n-1) + fib(n-2);
+//	return r;
+//}
 
 
 Matrix<int> cross(Matrix<int>& M, Matrix<int>& N) {
