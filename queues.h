@@ -347,7 +347,7 @@ class LPQ {
 		bool r = 1;
 		int pos = find(d);
 		if (pos == -1) r = 0;
-		l->pop_at(pos);
+		else l->pop_at(pos);
 		return r && push(d,p);
 	}
 	void set_x_n(bool b) {
