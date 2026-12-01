@@ -1,14 +1,15 @@
 #ifndef H_LIST
 #define H_LIST
 
-//not necessary, only included for compilation 
-
 template <typename T>
 class LNode {
+	//could've been a struct, ig 
+	//this is the thing a List links together 
 	T data;
 	LNode* next;
 	LNode* prev;
 	bool point = false;
+	//a failed attempt to make this work with ptr types 
 
 	public:
 	//		Constructors 
@@ -24,8 +25,10 @@ class LNode {
 
 	//		Destructor 
 	~LNode() {
+		//delete the next one, if it exists, and then delete this one 
+		//recursive destructor 
 		prev = nullptr;
-		//if (point) delete data;
+		//if (point) delete data;//C++ didn't like this 
 		if (next) delete next;
 	}
 
@@ -60,6 +63,7 @@ class LNode {
 
 template <typename T>
 class List {
+	//Doubly-Linked List 
 	LNode<T>* head;//do not overwrite - just a bookend 
 	LNode<T>* tail;//also a bookend - also don't overwrite 
 	int size;
@@ -85,10 +89,12 @@ class List {
 		return size;
 	}
 	T get(int p) const {
+		//check for lower bound (redundant), then fetch a node's data 
 		if (p == 0) throw out_of_range("Invalid index for List");
 		return get_node(p)->get_data();
 	}
 	LNode<T>* get_node(int p) const {
+		//check bounds, then traverse p elements down the list 
 		if (p < 0 || p > size+1) throw out_of_range("Invalid index for List");
 		LNode<T>* cur = head;
 		for (int i = 0; i < p; i++) {
@@ -113,6 +119,9 @@ class List {
 
 	//		Misc 
 	void swap(int p, int q, bool s = 0) {
+		//swap two nodes 
+		//if !s (default), just swap their data 
+		//if s, actually move them around 
 		if (s) swapp(p,q);
 		else swapd(p,q);
 	}
@@ -139,6 +148,7 @@ class List {
 	}
 	List<T> subset(int s, int e) {
 		//like substr or subarr, but for LL 
+		//returns a List from [s,e] 
 		List<T> r;
 		for (int i = s; i <= e; i++) {
 			r.push_back(get(i));
@@ -146,14 +156,19 @@ class List {
 		return r;
 	}
 	void iota(int s, int h = 9, int l = 0) {
+		//fill with s random values in [l,h] 
 		if (h < l) throw "Invalid bounds for Iota";
 		clear();
 		for (int i = 0; i < s; i++) {
 			int r = (rand() % (h - l + 1)) + l;
+			//the iota formula is stolen from array.h 
+			//it is mine, even though I never remember how to write it 
 			push_back(r);
 		}
 	}
 	void print() {
+		//print the List if it's reasonably sized 
+		//if it isn't, just say the size 
 		if (size > 30) cout << "(L - " << size << ")" << endl;
 		else {
 			for (int i = 1; i <= size; i++) {
@@ -164,6 +179,8 @@ class List {
 		}
 	}
 	void sort() {
+		//sorts the List 
+		//probably BubbleSort 
 		bool b = true;
 		while (b) {
 			b = false;
@@ -178,15 +195,18 @@ class List {
 
 	//		Push 
 	bool push_front(T v) {
+		//push after head 
 		return push_at(v,1);
 	}
 	bool push_back(T v) {
+		//push before tail 
 		return push_at(v,size + 1);//head is 0, 1 to size are items, size + 1 is tail 
 	}
 	bool push_at(T v, int p) {
+		//push before p 
 		bool r = 1;
 		if (p < 1 || p > size + 1) {
-			throw out_of_range("Invalid size for List push");
+			throw out_of_range("Invalid index for List::push");
 			r = 0;
 		}
 		LNode<T>* pr = get_node(p-1);
@@ -204,6 +224,7 @@ class List {
 		return r;
 	}
 	bool push_in(T v) {
+		//assuming sorted List, insert to preserve nondecreasing order 
 		bool r = 0,b = 0;
 		for (int i = 1; i <= size; i++) {
 			if (get(i) > v) {
@@ -215,6 +236,7 @@ class List {
 		return r;
 	}
 	bool place(T v, int p) {
+		//replace value at p with v 
 		bool r = 1;
 		if (p < 1 || p > size) {
 			throw out_of_range("Invalid size for List place");
@@ -229,12 +251,15 @@ class List {
 
 	//		Pop 
 	T pop_front() {
+		//delete after head 
 		return pop_at(1);
 	}
 	T pop_back() {
+		//delete before tail 
 		return pop_at(size);
 	}
 	T pop_at(int p) {
+		//delete at p 
 		T r = head->get_data();
 		if (p < 1 || p > size) {
 			throw out_of_range("Invalid size for List pop");
@@ -254,6 +279,7 @@ class List {
 		return r;
 	}
 	bool pop_first(T v) {
+		//find first instance of v and delete it 
 		bool r = 0;
 		int p = find(v);
 		if (p > 0) {
@@ -264,6 +290,7 @@ class List {
 	}
 	//todo - add bool returns for these ones 
 	bool pop_last(T v) {
+		//find last instance of v and delete it 
 		bool r = 0;
 		int p = rfind(v);
 		if (p > 0) {
@@ -273,6 +300,7 @@ class List {
 		return r;
 	}
 	bool pop_all(T v) {
+		//find all instances of v and delete them all 
 		bool r = 0;
 		int c = count(v);
 		while (c > 0) {
@@ -282,6 +310,7 @@ class List {
 		return r;
 	}
 	bool clear() {
+		//delete everything 
 		bool r = 1;
 		if (size == 0) r = 0;
 		LNode<T>* n = head->get_next();
@@ -298,6 +327,7 @@ class List {
 
 	//		Search 
 	int find(T v) const {
+		//find first instance of v 
 		int r = -1;
 		LNode<T>* cur = head->get_next();
 		for (int i = 1; i <= size; i++) {
@@ -307,6 +337,7 @@ class List {
 		return r;
 	}
 	int rfind(T v) const {
+		//find last instance of v 
 		int r = -1;
 		LNode<T>* cur = tail->get_prev();
 		for (int i = size; i > 0; i--) {
@@ -316,6 +347,7 @@ class List {
 		return r;
 	}
 	List<int> find_all(T v) const {
+		//find every instance of v 
 		List<int> r;
 		for (int i = 1; i <= size; i++) {
 			if (get(i) == v) r.push_back(i);
@@ -323,6 +355,7 @@ class List {
 		return r;
 	}
 	int count(T v) const {
+		//count all instances of v 
 		int c = 0;
 		LNode<T>* cur = head->get_next();
 		for (int i = 1; i <= size; i++) {
@@ -333,6 +366,7 @@ class List {
 	}
 
 	List<T> get_unique() {
+		//return a List of this List's unique values 
 		List<T> r;
 		LNode<T>* cur = head->get_next();
 		for (int i = 1; i <= size; i++) {
@@ -342,6 +376,7 @@ class List {
 		return r;
 	}
 	List<int> get_counts() {
+		//count each of this List's unique values 
 		List<T> L = get_unique();
 		List<int> r;
 		for (int i = 0; i < L.get_size(); i++) {
@@ -350,6 +385,7 @@ class List {
 		return r;
 	}
 	List<T> get_above(T d) {
+		//return a List of every element greater than d 
 		List<T> L = get_unique();
 		List<T> r;
 		for (int i = 0; i < L.get_size(); i++) {

@@ -3,6 +3,7 @@
 
 #include "graph.h"
 #include "map.h"
+#include "char.h"
 
 #include <iostream>
 #include <string>
@@ -14,36 +15,38 @@
 void print_string(string s, int fg, int bg);
 int get_fg_color(char c);
 
-struct Color {
-	int r;
-	int g;
-	int b;
-
-	Color(int x, int y, int z) {
-		r = x;
-		g = y;
-		b = z;
-	}
-};
-
-std::ostream& operator<<(std::ostream& os, Color& c);
-
 class Display {
 	Map* m;
-	int sr;//screen rows 
-	int sc;//screen columns 
+	Character* M;
+	Character* B;
+	Character* F;
+	Character* G;
+	//int sr;//screen rows 
+	//int sc;//screen columns 
 	int r;//needed rows (from Map) 
 	int c;//needed columns (from Map) 
 
 	public:
-	//Display();
 	Display(Map* mp);
 	~Display();
 
 	void print();
 
 	string bg_color(int c);
+	//idr what these were for 
 	string fg_color(int c);
+	//I don't wanna delete them until I find out 
+
+	void put_char(char n, int nr, int nc);
+	//drop a Character in the map 
+
+	Character* get_char(char n);
+	//get the Character named n 
+	Character* get_char_at(int row, int col);
+	//get a Character at (r,c) (if there is one) 
+
+	void step(char n);
+	//move n one step forward 
 };
 
 

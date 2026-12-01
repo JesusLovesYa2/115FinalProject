@@ -2,10 +2,11 @@
 #define QUEUES_H
 
 #include "array.h"
-#include "list.h"//for LPQ, LDeque, and LQueue only (not necessary for project) 
+#include "list.h" 
 
 template <typename T>
 class Queue {
+	//Array-based Queue 
 	Array<T>* a;
 
 	public:
@@ -21,7 +22,8 @@ class Queue {
 		return a->get_size();
 	}
 	Array<T>* get_in() {
-		return a;//don't use this 
+		//get the internal Array structure 
+		return a;//don't use this (unless you need it, ig) 
 	}
 
 	void print() const {
@@ -29,20 +31,24 @@ class Queue {
 	}
 
 	void push(T d) {
+		//insert at end 
 		a->push_back(d);
 	}
 
 	T pop() {
+		//delete at front 
 		T d = a->get(0);
 		a->pop_front();
 		return d;
 	}
 
 	T peek() const {
+		//see what the next pop will return 
 		return a->get(0);
 	}
 
 	void clear() {
+		//delete everything 
 		a->clear();
 	}
 };
@@ -51,6 +57,7 @@ class Queue {
 
 template <typename T>
 class Deque {
+	//Array-based Double-Ended Queue 
 	Array<T>* a;
 
 	public:
@@ -105,6 +112,7 @@ class Deque {
 
 template <typename T>
 class LQueue {
+	//List-based Queue 
 	List<T>* l;
 
 	public:
@@ -148,6 +156,7 @@ class LQueue {
 
 template <typename T>
 class LDeque {
+	//List-based Double-Ended Queue 
 	List<T>* l;
 
 	public:
@@ -204,7 +213,7 @@ template <typename T>
 struct PQNode {
 	T data;
 	int prio;
-	bool isMax = true;
+	bool isMax = true;//used for sorting 
 
 	PQNode() {
 		prio = -1;
@@ -215,6 +224,7 @@ struct PQNode {
 		isMax = b;
 	}
 	
+	//the price paid so that PQ and LPQ can use normal push_in() calls 
 	bool operator<(PQNode& q) {
 		bool r = prio < q.prio;
 		if (isMax) r = prio > q.prio;
@@ -239,6 +249,7 @@ struct PQNode {
 
 template <typename T>
 class PQ {
+	//Array-based Priority Queue 
 	Array<PQNode<T>>* a;
 	bool isMax = true;
 
@@ -262,6 +273,7 @@ class PQ {
 	}
 
 	bool set_prio(T d, int p) {
+		//find PQNode with value d, remove it, and reinsert it with a new priority p 
 		bool r = 1;
 		int pos = find(d);
 		if (find == -1) r = 0;
@@ -270,6 +282,7 @@ class PQ {
 	}
 
 	void set_x_n(bool b) {
+		//set max or min 
 		isMax = b;//1 is max, 0 is min 
 	}
 
@@ -307,6 +320,7 @@ class PQ {
 
 template <typename T>
 class LPQ {
+	//List-based Priority Queue 
 	List<PQNode<T>>* l;
 	bool isMax = true;
 

@@ -10,6 +10,8 @@ using namespace std;
 template <typename T>
 class Graph {
 #define GNode Pair<int,T> 
+	//GNode is easier to type (and remember) than Pair<int,T> 
+	//warning - I use nodes and vertices interchangeably in method names and comments 
 	Array<GNode*>* a;
 	Matrix<int>* M;
 	bool isDirected = true;
@@ -34,10 +36,11 @@ class Graph {
 		return a;//probably bad practice to have these two methods 
 	}
 	Matrix<int>* get_edges() const {
-		return M;//making GraphAlgo a friend class instead is better 
+		return M;//oh, well 
 	}
 
 	int count_nodes() const {
+		//doesn't actually count the nodes, just asks a for the answer 
 		return a->get_size();
 	}
 	int count_edges() const {
@@ -54,6 +57,7 @@ class Graph {
 	}
 
 	GNode* get_node(int n) const {
+		//get the node named n 
 		GNode* r = nullptr;
 		for (int i = 0; i < a->get_size(); i++) {
 			if (a->get(i)->x == n) r = a->get(i);
@@ -61,6 +65,7 @@ class Graph {
 		return r;
 	}
 	int get_edge(int s, int e) const {
+		//get the weight between nodes named s and e 
 		return M->get(s,e);
 	}
 
@@ -81,16 +86,21 @@ class Graph {
 	bool is_directed() const {
 		return isDirected;
 		//Graph does not support undirected graphs at this time 
+		//so isDirected is always false 
 	}
 	bool is_multi() const {
 		return false;
 		//Graph does not support multigraphs at this time 
+		//idr why this returns false & is_directed returns a variable 
 	}
 
 	//		Setters 
+	//no setters? 
 	
 	//		Misc 
 	void print() const {
+		//print the values of the nodes as a header 
+		//then print the adjacency Matrix 
 		for (int i = 0; i < a->get_size(); i++) {
 			cout << "\t" << a->get(i)->y;
 		}
@@ -100,7 +110,7 @@ class Graph {
 	
 	//		Graph 
 	Array<GNode>* get_adjacent(int n) {
-		//return an array of pointers to nodes n has an edge to 
+		//return an array of pointers to nodes that n has an edge to 
 		//return nullptr if n isn't a node 
 		Array<GNode>* r = new Array<GNode>;
 		for (int i = 0; i < a->get_size(); i++) {
@@ -119,6 +129,9 @@ class Graph {
 		return M->set(s,e,w);
 	}
 	bool dbl_connect(int s, int e, int w = 100) {
+		//draw a 2-way connection btw s and e 
+		//useful for undirected Graphs 
+		//		(which still aren't explicitly supported)
 		return connect(s,e,w) && connect(e,s,w);
 	}
 
@@ -173,6 +186,8 @@ class Graph {
 
 	//		Search 
 	void BFS() {
+		//Breadth-First Search 
+		//explore all  neighbors before pushing further in 
 		if (a->get_size()) {
 			Queue<GNode> f;
 			Array<GNode> v;

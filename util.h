@@ -16,6 +16,7 @@ using namespace std;
 
 template <typename T, typename N>
 struct Pair {
+	//couldn't remember how std::pair worked, so I did this instead 
 	T x;
 	N y;
 
@@ -27,17 +28,21 @@ struct Pair {
 	}
 
 	void print() {
+		//prints as an ordered pair 
 		cout << "(" << x << "," << y << ")" << endl;
 	}
 };
 
 template <typename T, typename N>
 bool operator==(Pair<T,N>& a, Pair<T,N>& b) {
+	//this looks fun 
+	//just compares x and y for both Pairs 
 	return (a.x == b.x && a.y == b.y);
 }
 
 template <typename T, typename U, typename V>
 struct Tuple {
+	//like Pair, but 3 (and no ==) 
 	T x;
 	U y;
 	V z;
@@ -58,6 +63,7 @@ struct Tuple {
 
 template <typename T> 
 class Matrix {
+	//overcomplicated Array 
 	Array<T>* a;//data array 
 	Array<int>* vc;//valid cols 
 	Array<int>* vr;//valid rows 
@@ -110,6 +116,7 @@ class Matrix {
 	}
 
 	T get(int x, int y) const {
+		//get the value at row y, column x 
 		//todo - make this return instead of die 
 		if (vc->find(x) == -1 || vr->find(y) == -1) {
 			cerr << x << " " << y << endl;
@@ -120,6 +127,7 @@ class Matrix {
 	}
 
 	bool set(int x, int y, T v) {
+		//set the value at row y, column x to be v 
 		//cout << "set(" << x << "," << y << ")" << endl; 
 		bool r = true;
 		if (vc->find(x) == -1 || vr->find(y) == -1) {
@@ -138,10 +146,13 @@ class Matrix {
 	}
 
 	void iota(int max = 9, int min = 0) {
+		//random fill using current size 
 		a->iota(a->get_size(),max,min);
 	}
 
 	void print(bool n = false) {
+		//print the Matrix 
+		//if n, show row/column numbers 
 		if (n) {
 			cout << "\\";
 			for (int j = 0; j < vc->get_size(); j++) {
@@ -217,6 +228,7 @@ class Matrix {
 				r = i;
 			}
 		}
+		//if no empty rows 
 		if (r == -1) {
 			for (int i = 0; i < w; i++) {
 				a->push_back(dv);
@@ -284,6 +296,7 @@ Matrix<int> cross(Matrix<int>& M, Matrix<int>& N);//defined in util.cc
 
 //		TIMER 
 class Timer {
+	//basic microsecond timer 
 	chrono::time_point<chrono::high_resolution_clock> startTime;
 	chrono::time_point<chrono::high_resolution_clock> endTime;
 	chrono::duration<double> elapsedTime;
