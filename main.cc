@@ -135,6 +135,7 @@ int main() {
 			d.step('B');//compared to making Display handle them all 
 			d.step('F');
 			d.step('G');
+			d.print();
 		}
 	}
 	cout << "Program finished." << endl;//Goodbye 
