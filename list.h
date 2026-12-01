@@ -227,11 +227,13 @@ class List {
 		//assuming sorted List, insert to preserve nondecreasing order 
 		bool r = 0,b = 0;
 		for (int i = 1; i <= size; i++) {
+			cout << "infinity in here?" << endl;
 			if (get(i) > v) {
 				r = push_at(v,i);
 				b = 1;
 			}
 		}
+		cout << "infinity not in here" << endl;
 		if (!b) r = push_back(v);
 		return r;
 	}

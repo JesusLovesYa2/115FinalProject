@@ -275,7 +275,9 @@ class PQ {
 	bool set_prio(T d, int p) {
 		//find PQNode with value d, remove it, and reinsert it with a new priority p 
 		bool r = 1;
+		cout << "Before find" << endl;
 		int pos = find(d);
+		cout << "After find" << endl;
 		if (find == -1) r = 0;
 		if (!(a->pop_at(pos))) r = 0;
 		return r && push(d,p);
@@ -346,12 +348,18 @@ class LPQ {
 	bool set_prio(T d, int p) {
 		bool r = 1;
 		bool r2 = 0;
+		cout << "Before find" << endl;
 		int pos = find(d);
+		cout << "After find" << endl;
 		if (pos == -1) r = 0;
 		else {
+			cout << "start else" << endl;
 			l->pop_at(pos);
+			cout << "mid else" << endl;
 			r2 = push(d,p);
+			cout << "end else" << endl;
 		}
+		cout << "never?" << endl;
 		return r && r2;
 	}
 	void set_x_n(bool b) {
@@ -364,6 +372,7 @@ class LPQ {
 
 	bool push(T d, int p) {
 		PQNode<T> n(d,p,isMax);
+		cout << "Before push..." << endl;
 		return l->push_in(n);
 	}
 

@@ -33,6 +33,7 @@ class GraphAlgo {
 		int b = -1;
 		//cout << u << " " << v << endl;
 		for (int i = 0; i < S.get_size(); i++) {
+			cout << "Too relaxed?" << endl;
 			if (S.get(i)->x == u) a = i;
 			if (S.get(i)->x == v) b = i;
 		}
@@ -41,7 +42,9 @@ class GraphAlgo {
 			S.get(b)->y = S.get(a)->y + g->get_edge(u,v);
 			S.get(b)->z = u;
 		}
+		cout << "Before prio" << endl;
 		Q.set_prio(S.get(b)->x, S.get(b)->y);
+		cout << "After prio" << endl;
 	}
 
 	public:
@@ -52,14 +55,14 @@ class GraphAlgo {
 
 	//		Algos 
 	Graph<T>* dijkstraSS(int n) {
-		//cout << "dSS algo.h" << endl;
+		cout << "dSS algo.h" << endl;
 		//n is the name of the source GNode, not its value 
 		//setting up 
 		Array<GNode*>* V = g->get_nodes();
 		Array<Tuple<int,int,int>*> S(V->get_size(),nullptr);
 					//name,distance,predecessor 
 		for (int i = 0; i < S.get_size(); i++) {
-			//cout << "dSS algo.h loop" << endl;
+			cout << "dSS algo.h loop 1" << endl;
 			Tuple<int,int,int>* temp = new Tuple<int,int,int>(-1,99999,-2);//-2 is NIL 
 			S.place(temp,i);
 			temp = nullptr;
@@ -70,6 +73,7 @@ class GraphAlgo {
 		LPQ<int> Q;//int is name, prio is distance 
 		Q.set_x_n(0);//min PQ 
 		for (int i = 0; i < V->get_size(); i++) {
+			cout << "dSS algo.h loop 2" << endl;
 			Q.push(V->get(i)->x,99999);
 			S.get(i)->x = V->get(i)->x;
 			if (V->get(i)->x == -1) die("Vertex has invalid name.");
@@ -81,10 +85,12 @@ class GraphAlgo {
 		}
 		//the algorithm, at long last 
 		while (Q.get_size()) {
+			cout << "dSS algo.h loop 3" << endl;
 			int u = Q.pop();
 			//cout << u << endl;
 			Array<GNode>* a = g->get_adjacent(u);
 			for (int i = 0; i < a->get_size(); i++) {
+				cout << "dSS algo.h loop infinite?" << endl;
 				relax(u,a->get(i).x,S,Q);
 			}
 			delete a;
@@ -94,15 +100,18 @@ class GraphAlgo {
 		Graph<T>* rg = new Graph<T>;//the returned Graph 
 		Array<int> names(V->get(V->get_size() - 1)->x + 1,-1);
 		for (int i = 0; i < V->get_size(); i++) {
+			cout << "dSS algo.h loop 4" << endl;
 			rg->insert(V->get(i)->y);
 			names.place(i,V->get(i)->x);
 		}
 		for (int i = 0; i < S.get_size(); i++) {
+			cout << "dSS algo.h loop 5" << endl;
 			int z = S.get(i)->z;
 			if (z >= 0) rg->connect(i,names.get(z));
 		}
 
 		for (int i = 0; i < S.get_size(); i++) {
+			cout << "dSS algo.h loop 6" << endl;
 			cout << S.get(i)->x << ": " << S.get(i)->y << "\t";
 			cout << S.get(i)->z << endl;
 		}
@@ -111,6 +120,7 @@ class GraphAlgo {
 		V = nullptr;
 		delete V;
 		for (int i = 0; i < S.get_size(); i++) {
+			cout << "dSS algo.h loop 7" << endl;
 			delete S.get(i);
 		}
 		return rg;

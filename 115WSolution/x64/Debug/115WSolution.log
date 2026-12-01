@@ -1,50 +1,6 @@
 ﻿  display.cc
-C:\Users\liaml\source\repos\115FinalProject\queues.h(351,3): error C2181: illegal else without matching if
-  (compiling source file 'display.cc')
-      C:\Users\liaml\source\repos\115FinalProject\queues.h(351,3):
-      the template instantiation context (the oldest one first) is
-          C:\Users\liaml\source\repos\115FinalProject\char.h(36,12):
-          see reference to class template instantiation 'GraphAlgo<char>' being compiled
-          C:\Users\liaml\source\repos\115FinalProject\algo.h(54,12):
-          while compiling class template member function 'Graph<char> *GraphAlgo<char>::dijkstraSS(int)'
-              C:\Users\liaml\source\repos\115FinalProject\char.h(69,5):
-              see the first reference to 'GraphAlgo<char>::dijkstraSS' in 'Character::go_to'
-          C:\Users\liaml\source\repos\115FinalProject\algo.h(70,12):
-          see reference to class template instantiation 'LPQ<int>' being compiled
-          C:\Users\liaml\source\repos\115FinalProject\queues.h(346,7):
-          while compiling class template member function 'bool LPQ<int>::set_prio(T,int)'
-          with
-          [
-              T=int
-          ]
-              C:\Users\liaml\source\repos\115FinalProject\algo.h(79,15):
-              see the first reference to 'LPQ<int>::set_prio' in 'GraphAlgo<char>::dijkstraSS'
-              C:\Users\liaml\source\repos\115FinalProject\char.h(69,5):
-              see the first reference to 'GraphAlgo<char>::dijkstraSS' in 'Character::go_to'
-  
   main.cc
-C:\Users\liaml\source\repos\115FinalProject\queues.h(351,3): error C2181: illegal else without matching if
-  (compiling source file 'main.cc')
-      C:\Users\liaml\source\repos\115FinalProject\queues.h(351,3):
-      the template instantiation context (the oldest one first) is
-          C:\Users\liaml\source\repos\115FinalProject\char.h(36,12):
-          see reference to class template instantiation 'GraphAlgo<char>' being compiled
-          C:\Users\liaml\source\repos\115FinalProject\algo.h(54,12):
-          while compiling class template member function 'Graph<char> *GraphAlgo<char>::dijkstraSS(int)'
-              C:\Users\liaml\source\repos\115FinalProject\char.h(69,5):
-              see the first reference to 'GraphAlgo<char>::dijkstraSS' in 'Character::go_to'
-          C:\Users\liaml\source\repos\115FinalProject\algo.h(70,12):
-          see reference to class template instantiation 'LPQ<int>' being compiled
-          C:\Users\liaml\source\repos\115FinalProject\queues.h(346,7):
-          while compiling class template member function 'bool LPQ<int>::set_prio(T,int)'
-          with
-          [
-              T=int
-          ]
-              C:\Users\liaml\source\repos\115FinalProject\algo.h(79,15):
-              see the first reference to 'LPQ<int>::set_prio' in 'GraphAlgo<char>::dijkstraSS'
-              C:\Users\liaml\source\repos\115FinalProject\char.h(69,5):
-              see the first reference to 'GraphAlgo<char>::dijkstraSS' in 'Character::go_to'
-  
+  util.cc
   map.h
   Generating Code...
+  115WSolution.vcxproj -> C:\Users\liaml\source\repos\115FinalProject\x64\Debug\115WSolution.exe
