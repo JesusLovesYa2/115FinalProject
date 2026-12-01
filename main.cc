@@ -72,7 +72,9 @@ int main() {
 	cout << "Enter choice: ";
 	int fc;
 	cin >> fc;
-	string file = "map" + static_cast<char>(fc + 48) + ".txt";
+	string file = "map";
+	file += static_cast<char>(fc + 48);//number to char conversion 
+	file += ".txt";
 	ifstream ifs(file);
 	if (!ifs.is_open()) die("File could not be opened.");
 	Map m(ifs);
