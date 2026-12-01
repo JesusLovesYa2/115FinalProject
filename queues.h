@@ -345,9 +345,9 @@ class LPQ {
 	
 	bool set_prio(T d, int p) {
 		bool r = 1;
+		bool r2 = 0;
 		int pos = find(d);
 		if (pos == -1) r = 0;
-		bool r2 = 0;
 		else {
 			l->pop_at(pos);
 			r2 = push(d,p);
