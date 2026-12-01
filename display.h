@@ -42,9 +42,6 @@ class Display {
 	string fg_color(int c);
 	//I don't wanna delete them until I find out 
 
-	void put_char(char n, int nr, int nc);
-	//drop a Character in the map 
-
 	Character* get_char(char n);
 	//get the Character named n 
 	Character* get_char_at(int row, int col);

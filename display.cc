@@ -63,37 +63,9 @@ void Display::print() {
 			cmp = G->get_pos();
 			if (ttp == cmp) s.at(0) = 'G';
 			
-			//testing whether current tile is on a path 
-			bool path = false;
-			Graph<char>* mp = M->get_path();
-			Graph<char>* bp = B->get_path();
-			Graph<char>* fp = F->get_path();
-			Graph<char>* gp = G->get_path();
-
-			//to test, just find this tile in path graphs 
-			//if it has neighbors, it is part of the path 
-			//TODO - not how these graphs work, need another way 
-			Array<Pair<int,char>>* re = mp->get_adjacent(i*c+j);
-			if (re->get_size()) path = 1;
-			delete re;
-			re = bp->get_adjacent(i*c+j);
-			if (re->get_size()) path = 1;
-			delete re;
-			re = fp->get_adjacent(i*c+j);
-			if (re->get_size()) path = 1;
-			delete re;
-			re = gp->get_adjacent(i*c+j);
-			if (re->get_size()) path = 1;
-			delete re;
-
-			mp = nullptr;//these are deleted when going out of scope 
-			bp = nullptr;//but they came from Character 
-			fp = nullptr;//we still need them there 
-			gp = nullptr;//so null them before they go 
-			
 			//decide colors 
 			int fg = get_fg_color(ch);//terrain coloring 
-			int bg = (path ? 52 : 0);//darkred if path, else black 
+			int bg = (pa->get(i*c+j) ? 52 : 0);//darkred if path, else black 
 			
 			//write output character 
 			print_string(s,fg,bg);
@@ -101,12 +73,6 @@ void Display::print() {
 		cout << endl;
 	}
 	cout << endl;
-}
-
-void Display::put_char(char n, int nr, int nc) {
-	//place a character named n on the map at r,c 
-	//TODO - probably not needed anymore? 
-	//I'll leave it for now, though 
 }
 
 void print_string(string s, int fg, int bg) {

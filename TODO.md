@@ -2,11 +2,9 @@
 #### Map 
 ###### Constructor segfault 
 ###### Method to return a character's start position 
-###### Include guards 
 #### Display 
 #### Main 
 #### Character 
-###### Write go_to() 
 #### Other 
 
 ## Documentation 
