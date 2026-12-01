@@ -10,6 +10,7 @@ using namespace std;
 
 class Character {
 	Pair<int,int> pos;//position, in (r,c) 
+	Pair<int,int> tar;//target, in (r,c) 
 	Graph<char>* g;//full graph, w/ weights tailored to this Character 
 	Graph<char>* p;//path from dijkstraSS 
 	Map* m;//the map shared between 4 Characters and the Display 
@@ -53,6 +54,10 @@ class Character {
 		pos.y = c;
 	}
 
+	Pair<int,int> get_tar() const {
+		return tar;
+	}
+
 	Graph<char>* get_graph() {
 		return g;
 	}
@@ -66,6 +71,8 @@ class Character {
 
 	void go_to(int row, int col) {
 		cout << "char.h" << endl;
+		pos.x = row;
+		pos.y = col;
 		p = ga->dijkstraSS(row * c + col);
 		if (!p) die("Unexpected nullptr");
 	}
