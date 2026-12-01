@@ -347,8 +347,12 @@ class LPQ {
 		bool r = 1;
 		int pos = find(d);
 		if (pos == -1) r = 0;
-		else l->pop_at(pos);
-		return r && push(d,p);
+		bool r2 = 0;
+		else {
+			l->pop_at(pos);
+			r2 = push(d,p);
+		}
+		return r && r2;
 	}
 	void set_x_n(bool b) {
 		isMax = b;//1 is max, 0 is min 
