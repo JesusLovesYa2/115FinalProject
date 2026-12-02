@@ -312,35 +312,37 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
             //Connect(source, destination, and edge weight)     //TODO Add checks to see if we're at an edge
             //cout << "connecting..." << endl;
             //cout << "i=" << i << ", j=" << j << endl;
-			bool gb = 0;//goodbool 
-            if ((j > 0) && leftDistance!= BADW) {
+			bool gbl = 0;//goodboolleft 
+			bool gbu = 0;//goodboolup 
+			bool gbr = 0;//goodboolright 
+			bool gbd = 0;//goodbooldown 
+            if (j > 0 && leftDistance!= BADW) {
                 //cout << "connecting...l" << endl;
-                gb = gb || g->connect(source, holdInserts.get(j - 1, i), leftDistance);
+                gbl = g->connect(source, holdInserts.get(j - 1, i), leftDistance);
             }
             if ((i > 0) && upDistance != BADW) {
                 //cout << "connecting...u" << endl;
-                gb = gb || g->connect(source, holdInserts.get(j, i - 1), upDistance);
+                gbu = g->connect(source, holdInserts.get(j, i - 1), upDistance);
             }
             if ((j < m->get_width()-1) && rightDistance != BADW) {
                 //cout << "connecting...r" << endl;
-                gb = gb || g->connect(source, holdInserts.get(j+1, i), rightDistance);
+                gbr = g->connect(source, holdInserts.get(j+1, i), rightDistance);
             }
             if ((i < m->get_height()-1) && downDistance != BADW) {
                 //cout << "connecting...d" << endl;
                 //cout << "downDistance=" << downDistance << ", source=" << source << endl;
                 //cout <<"m.get(j, i+1) =" << m.get(j, i + 1) << endl;
-                gb = gb || g->connect(source, holdInserts.get(j, i+1), downDistance);
+                gbd = g->connect(source, holdInserts.get(j, i+1), downDistance);
             }
-			if (gb) cout << "GOOD CONNECT (" << i * m->get_width() + j << ")" << endl;
-			if (!gb) {
-				cout << "NO GOOD CONNECTS (" << i * m->get_width() + j << ")" << endl;
-				cout << "\tName: " << character << endl;
-				cout << "\tTile: " << sourceC << endl;
-				cout << "\tLeft: " << leftC << " " << leftDistance << endl;
-				cout << "\tRight: " << rightC << " " << rightDistance << endl;
-				cout << "\tUp: " << upC << " " << upDistance << endl;
-				cout << "\tDown: " << downC << " " << downDistance << endl;
-			}
+			//if (gb) cout << "GOOD CONNECT (" << i * m->get_width() + j << ")" << endl;
+			//if (!gb) cout << "NO GOOD CONNECTS (" << i * m->get_width() + j << ")" << endl;
+			cout << "CONNECTING: " << i * m->get_width() + j << endl;
+			cout << "\tName: " << character << endl;
+			cout << "\tTile: " << sourceC << endl;
+			cout << "\tLeft: " << leftC << " " << leftDistance << " " << gbl << endl;
+			cout << "\tRight: " << rightC << " " << rightDistance << " " << gbr << endl;
+			cout << "\tUp: " << upC << " " << upDistance << " " << gbu << endl;
+			cout << "\tDown: " << downC << " " << downDistance << " " << gbd << endl;
             //cout << "connected!" << endl;
             sourceC = '!';//Reset to "bad" values to ensure we change these each time
             leftC = '!';

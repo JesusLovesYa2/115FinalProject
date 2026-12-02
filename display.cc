@@ -19,7 +19,13 @@ Display::Display(Map* mp) {
 }
 
 Display::~Display() {
-	delete m;//this probably won't cause problems, right? Right? 
+	//delete m;//this probably won't cause problems, right? Right? 
+	m = nullptr;
+	delete M;
+	delete B;
+	delete F;
+	delete G;
+	delete pa;
 }
 
 void Display::draw(char n) {
@@ -46,7 +52,7 @@ void Display::draw(char n) {
 
 void Display::print() {
 	//print this Display's Map and Characters 
-	system("clear");//runs clear in the terminal 
+	//system("clear");//runs clear in the terminal 
 	//				to keep the map's screen position consistent 
 
 	pa->iota(r*c,0,0);
@@ -141,13 +147,16 @@ void Display::step(char n) {
 	Graph<char>* p = ch->get_path();
 	if (pos == tar) {
 		delete p;
+		ch->set_path(nullptr);
 	}
 	else {
 		if (pos.x >= 0 && pos.y >= 0 && p) {
 			int opos = pos.x * m->get_width() + pos.y;//pos is in r,c, not x,y 
-			int npos = p->get_adjacent(opos)->get(0).x;
+			Array<Pair<int,char>>* a = p->get_adjacent(opos);
+			int npos = a->get(0).x;
 			p->remove(opos);
 			ch->set_pos(npos / m->get_width(), npos % m->get_width());
+			delete a;
 		}
 		p = nullptr;
 	}
