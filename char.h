@@ -42,8 +42,11 @@ class Character {
 		//m->print();
 	}
 	~Character() {
+		delete g;
+		delete p;
 		delete ga;
-		delete m;
+		//delete m;
+		m = nullptr;
 	}
 
 	Pair<int,int> get_pos() const {
