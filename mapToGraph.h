@@ -255,7 +255,7 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
     //cout << "before connects" << endl;
     //inserts done, now we connect
     int source = -1;
-    int destination = -1;
+    //int destination = -1;
     int leftDistance = 2000;
     int upDistance = 2000;
     int rightDistance = 2000;
@@ -265,7 +265,7 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
     char upC='!';
     char rightC='!';
     char downC='!';
-    int holdIndex = 0;//Lets us check if a value is impossible for the character before connecting it
+    //int holdIndex = 0;//Lets us check if a value is impossible for the character before connecting it
     //cout << "Map height:" << m.get_height() << endl;
     //cout << "Map width:" << m.get_width() << endl;
     //TO FIND THE EDGE WEIGHT I AM GOING TO MAKE AN ARRAY OF ALL THE "XToY" VALUES AND USE THE "findWeight" FUNCTION TO GET THE RIGHT INDEX
@@ -284,16 +284,16 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
                 upC = m->get(j, i - 1);
             }
             //cout << "upC:" << upC << endl;
-            if (j < m->get_width()-1) {//Or is it m.get_width()-1
+            if (j < m->get_width()-1) {
                 rightC = m->get(j + 1, i);
             }
             //cout << "rightC:" << rightC << endl;
-            if (i < m->get_height()-1) {//Or is it m.get_height()-1
+            if (i < m->get_height()-1) {
                 downC = m->get(j, i + 1);
             }
             //cout << "downC:" << downC << endl;
             //Get all the weights     //TODO Add checks to see if we're at an edge        
-            if (j > 0&&leftC!='!') {//* lets you dereference int* that makes up the weights array 
+            if (j > 0&&leftC!='!') { 
                 //cout << "leftC findWeight" << endl;
                 leftDistance = weights.get(findWeight(sourceC, leftC));//Find weight takes a source and a destination and returns the index of the appropiate weight in the array "weights"
             }
@@ -301,11 +301,11 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
                 //cout << "upC findWeight" << endl;
                 upDistance = weights.get(findWeight(sourceC, upC));
             }
-            if (j < m->get_width()-1 && rightC != '!') {
+            if ((j < m->get_width()-1) && rightC != '!') {
                 //cout << "rightC findWeight" << endl;
                 rightDistance = weights.get(findWeight(sourceC, rightC));
             }
-            if (i < m->get_height()-1 && downC != '!') {
+            if ((i < m->get_height()-1) && downC != '!') {
                 //cout << "downC findWeight" << endl;
                 downDistance = weights.get(findWeight(sourceC, downC));
             }
@@ -320,15 +320,15 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
                 //cout << "connecting...l" << endl;
                 gbl = g->connect(source, holdInserts.get(j - 1, i), leftDistance);
             }
-            if (i > 0 && upDistance != BADW) {
+            if ((i > 0) && upDistance != BADW) {
                 //cout << "connecting...u" << endl;
                 gbu = g->connect(source, holdInserts.get(j, i - 1), upDistance);
             }
-            if (j < m->get_width()-1 && rightDistance != BADW) {
+            if ((j < m->get_width()-1) && rightDistance != BADW) {
                 //cout << "connecting...r" << endl;
                 gbr = g->connect(source, holdInserts.get(j+1, i), rightDistance);
             }
-            if (i < m->get_height()-1 && downDistance != BADW) {
+            if ((i < m->get_height()-1) && downDistance != BADW) {
                 //cout << "connecting...d" << endl;
                 //cout << "downDistance=" << downDistance << ", source=" << source << endl;
                 //cout <<"m.get(j, i+1) =" << m.get(j, i + 1) << endl;
