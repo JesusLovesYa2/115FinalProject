@@ -113,6 +113,7 @@ int main() {
 		cmd = cin.get();//operator>> doesn't capture whitespace (but we need that) 
 		if (cmd == 'h') {
 			cout << "\'h\' - display this guide." << endl;
+			cout << "\'f\' - display character coordinates." << endl;
 			cout << "\' \' or \'c\' - move all characters one step forward." << endl;
 			cout << "\'s\' - select a character to move." << endl;
 			cout << "\'q\' - quit." << endl;
