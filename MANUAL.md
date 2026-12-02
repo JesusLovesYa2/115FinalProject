@@ -10,6 +10,8 @@ The next prompt is "Waiting for input ('h' for hint): ". This indicates the game
 
 'h' displays a quick guide to available commands. 
 
+'f' displays the current positions of all the characters.
+
 'c' or ' ' progresses the game by one step, moving all characters one space down their found path. 
 
 's' selects a character. After entering 's', another prompt is given, asking for a name or coordinates. Coordinates are to be given as r c, with exactly one arbitrary character between them. If a valid name or occupied coordinate is entered, the character with that name or coordinate is chosen and another prompt asks for another coordinate. This is also to be given in r c, with exactly one arbitrary character between. 

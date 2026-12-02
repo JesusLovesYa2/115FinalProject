@@ -269,6 +269,7 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
     //cout << "Map height:" << m.get_height() << endl;
     //cout << "Map width:" << m.get_width() << endl;
     //TO FIND THE EDGE WEIGHT I AM GOING TO MAKE AN ARRAY OF ALL THE "XToY" VALUES AND USE THE "findWeight" FUNCTION TO GET THE RIGHT INDEX
+    //TODO USE THE POSITIONS OF THE CHARACTERS FROM THE MAP TO PREVENT THE CHARACTERS FROM SHARING THE SAME SPACES
     for (int i = 0; i < m->get_height(); i++) {//Iterate over the height
         for (int j = 0; j < m->get_width(); j++) {//Iterate over the width
             source = holdInserts.get(j, i);

@@ -19,7 +19,13 @@ Display::Display(Map* mp) {
 }
 
 Display::~Display() {
-	delete m;//this probably won't cause problems, right? Right? 
+	//delete m;//this probably won't cause problems, right? Right? 
+	m = nullptr;
+	delete M;
+	delete B;
+	delete F;
+	delete G;
+	delete pa;
 }
 
 void Display::draw(char n) {
@@ -46,7 +52,7 @@ void Display::draw(char n) {
 
 void Display::print() {
 	//print this Display's Map and Characters 
-	system("clear");//runs clear in the terminal 
+	//system("clear");//runs clear in the terminal 
 	//				to keep the map's screen position consistent 
 
 	pa->iota(r*c,0,0);
@@ -64,9 +70,8 @@ void Display::print() {
 
 			//check that this tile isn't under a Character 
 			//if it is, amend the output string 
-			Pair<int,int> ttp(j,i);//this tile's position 
-			Pair<int,int> cmp = M->get_pos();//a character's position
-			//cout << "M->get_pos(), x=" << M->get_pos().x << ", y=" << M->get_pos().y << endl;
+			Pair<int,int> ttp(i,j);//this tile's position 
+			Pair<int,int> cmp = M->get_pos();//a character's position 
 			if (ttp == cmp) s.at(0) = 'M';
 			cmp = B->get_pos();
 			if (ttp == cmp) s.at(0) = 'B';
@@ -138,15 +143,36 @@ void Display::step(char n) {
 	Character* ch = get_char(n);
 	if (!n) die("Unexpected bad input for step()");//should never run 
 	Pair<int,int> pos = ch->get_pos();
+	Pair<int,int> tar = ch->get_tar();
 	Graph<char>* p = ch->get_path();
-	if (pos.x >= 0 && pos.y >= 0 && p) {
-		int opos = pos.x * m->get_width() + pos.y;//pos is in r,c, not x,y 
-		int npos = p->get_adjacent(opos)->get(0).x;
-		p->remove(opos);
-		ch->set_pos(npos / m->get_width(), npos % m->get_width());
+	if (pos == tar) {
+		delete p;
+		ch->set_path(nullptr);
+	}
+	else {
+		if (pos.x >= 0 && pos.y >= 0 && p) {
+			int opos = pos.x * m->get_width() + pos.y;//pos is in r,c, not x,y 
+			Array<Pair<int,char>>* a = p->get_adjacent(opos);
+			int npos = a->get(0).x;
+			p->remove(opos);
+			ch->set_pos(npos / m->get_width(), npos % m->get_width());
+			delete a;
+		}
+		p = nullptr;
 	}
 	ch = nullptr;//don't delete it yet 
-	p = nullptr;//same as above 
+}
+
+void Display::find_chars() {
+	//print the positions of every Character in the Display 
+	cout << "M: ";
+	M->get_pos().print();
+	cout << "B: ";
+	B->get_pos().print();
+	cout << "F: ";
+	F->get_pos().print();
+	cout << "G: ";
+	G->get_pos().print();
 }
 
 
