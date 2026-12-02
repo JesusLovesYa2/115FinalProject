@@ -1,4 +1,4 @@
-FLAGS = -g -DFIBTYPE=double -fsanitize=address -fsanitize=undefined  
+FLAGS = -g -DFIBTYPE=double -fsanitize=address -fsanitize=undefined 
 
 main: util.o display.o main.o 
 	g++ main.o util.o display.o $(FLAGS) -o main 

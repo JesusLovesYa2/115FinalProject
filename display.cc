@@ -165,9 +165,13 @@ void Display::step(char n) {
 
 void Display::find_chars() {
 	//print the positions of every Character in the Display 
+	cout << "M: ";
 	M->get_pos().print();
+	cout << "B: ";
 	B->get_pos().print();
+	cout << "F: ";
 	F->get_pos().print();
+	cout << "G: ";
 	G->get_pos().print();
 }
 
