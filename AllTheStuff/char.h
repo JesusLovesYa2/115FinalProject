@@ -68,9 +68,14 @@ class Character {
 	Graph<char>* get_path() {
 		return p;
 	}
+
+	char get_character_name() {
+		return c;
+	}
 	void set_path(Graph<char>* np) {
 		p = np;
 	}
+
 
 	void go_to(int row, int col) {
 		cout << "char.h" << endl;

@@ -12,6 +12,7 @@
 
 using namespace std;
 
+char checkForOtherCharacter(int x, int y, Character* ch, Display d);//used to prevent character overlap
 
 int main() {
 	//trying to snoop on your OS 
@@ -145,13 +146,18 @@ int main() {
 				cmd2 = cin.get();
 				//cout << "cmd=" << cmd << ", cmd2=" << cmd2 << endl;
 				cout << "cmd=" << cmd-48 << ", cmd2=" << cmd2-48 << endl;
-				ch->go_to(cmd - 48, cmd2 - 48);
+				if (checkForOtherCharacter(cmd - 48, cmd2 - 48, ch, d)=='N') {//if no char already at destination
+					ch->go_to(cmd - 48, cmd2 - 48);
+				}
+				else {
+					cout << "Tile is already occupied by " << checkForOtherCharacter(cmd - 48, cmd2 - 48, ch, d) << "." << endl;
+				}
 			}
 			else cout << "Character not found." << endl;
 			ch = nullptr;
 
 		}
-		else if (cmd == 'c' || cmd == ' ') {
+		else if (cmd == 'c' || cmd == ' ') {//TODO add checks using checkForOtherCharacter (potential for two characters to meet head on?), maybe make it so only one char at a time can move
 			d.step('M');//cleaner to repeat this one function 
 			d.step('B');//compared to making Display handle them all 
 			d.step('F');
@@ -177,3 +183,14 @@ int main() {
 //s0
 //Enter name or coordinates: 0
 //Enter target coordinates : 055
+
+char checkForOtherCharacter(int x, int y, Character* ch, Display d) {//Return true means that there is different character on that spot already
+	char charName = ch->get_character_name();
+	char occupied = 'N';
+	if (d.get_char_at(y, x) != nullptr) {//row, col, something is at the destination
+		if (charName != d.get_char_at(y, x)->get_character_name()) {
+			occupied = d.get_char_at(y, x)->get_character_name();
+		}
+	}
+	return occupied;//Return name of the other char at the location
+}

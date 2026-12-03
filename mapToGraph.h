@@ -71,7 +71,7 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
     int OToO = 1;
 
     if (character == 'M') {//The monkey who can just walk and not go in the water or cross the high mountains
-        //For the cannot parts we'll just jack up the edge weights to an extreme amount like 1000 and then make it so that if a path costs over 1000 it "doesn't exist"
+        //For the cannot parts we'll just set the edge weights to BADW which equals 0 because the graph can only handle weights 0-99
         //From mountains to x
         MToM = BADW;
         MToP = BADW;

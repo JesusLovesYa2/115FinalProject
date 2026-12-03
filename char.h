@@ -68,6 +68,9 @@ class Character {
 	Graph<char>* get_path() {
 		return p;
 	}
+	char get_character_name() const {
+		return c;
+	}
 	void set_path(Graph<char>* np) {
 		p = np;
 	}
