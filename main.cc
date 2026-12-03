@@ -56,13 +56,8 @@ int main() {
 
 	ifstream ifs;
 	ifs.open("map4.txt", ifstream::in);//In the future maybe open all three maps right away, display them and then let user choose?
-	cout << "before map" << endl;
-	Map m(ifs);
-	cout << "after map" << endl;
-	cout << "before display" << endl;
-	Display d(&m);
-	cout << "after display" << endl;
-	cout << "before display print" << endl;
+	Map m(ifs);//Make the map
+	Display d(&m);//Make a display from the map
 	d.print();
 	d.get_char('G')->get_graph()->print();
 #else 
@@ -70,8 +65,9 @@ int main() {
 	i = i >> 1;
 	int j = i;
 	j++;
-	cout << i << " " << j << endl;
+	//cout << i << " " << j << endl;
 
+	//Open all files and make maps out of them
 	ifstream tif("map1.txt");
 	Map tm1(tif);
 	tif.close();
@@ -82,10 +78,12 @@ int main() {
 	Map tm3(tif);
 	tif.close();
 
+	//Turn maps into displays so we can output them
 	Display d1(&tm1);
 	Display d2(&tm2);
 	Display d3(&tm3);
 
+	//Print the displays so the user can make an informed choice
 	cout << "Map 1:" << endl;
 	d1.print();
 	cout << "Map 2:" << endl;
@@ -97,7 +95,7 @@ int main() {
 	cin >> fc;
 	//string file = "map" + static_cast<char>(fc + 48) + ".txt";
 	string file = "map";
-	file += static_cast<char>(fc + 48);
+	file += static_cast<char>(fc + 48);//Turns user input into a number with the power of ascii
 	file += ".txt";
 	ifstream ifs(file);
 	if (!ifs.is_open()) die("File could not be opened.");
@@ -107,7 +105,7 @@ int main() {
 	Display d(&m);
 
 	bool loop = true;
-	while (loop) {
+	while (loop) {//Where the rest of the user experience will take place
 		cout << "Waiting for input ('h' for hint): ";
 		char cmd;
 		//cmd is command (all commands are single-character except coordinates (we make a second cmd later for those) 
@@ -123,10 +121,8 @@ int main() {
 			loop = 0;//exit the loop when it next goes around 
 		}
 		else if (cmd == 's') {
-			//cout << "cmd=" << cmd << endl;
 			cout << "Enter name or coordinates: ";
 			cmd = cin.get();
-			//cout << "cmd=" << cmd << endl;
 			string cs = "MBFG";//container str for checking against 
 			Character* ch = nullptr;
 			if (cs.find(cmd) != string::npos) {
@@ -144,7 +140,6 @@ int main() {
 				cmd = cin.get();
 				char cmd2 = cin.get();//nom 
 				cmd2 = cin.get();
-				//cout << "cmd=" << cmd << ", cmd2=" << cmd2 << endl;
 				cout << "cmd=" << cmd - 48 << ", cmd2=" << cmd2 - 48 << endl;
 				if (checkForOtherCharacter(cmd - 48, cmd2 - 48, ch, d) == 'N') {//if no char already at destination
 					ch->go_to(cmd - 48, cmd2 - 48);
