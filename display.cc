@@ -130,6 +130,7 @@ Character* Display::get_char(char n) {
 }
 
 Character* Display::get_char_at(int row, int col) {
+	//Tells you what character is at row and col
 	Character* r = nullptr;
 	if (M->get_pos().x == row && M->get_pos().y == col) r = M;
 	else if (B->get_pos().x == row && B->get_pos().y == col) r = B;
