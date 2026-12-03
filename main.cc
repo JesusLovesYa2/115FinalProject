@@ -61,12 +61,6 @@ int main() {
 	d.print();
 	d.get_char('G')->get_graph()->print();
 #else 
-	unsigned int i = ~0;
-	i = i >> 1;
-	int j = i;
-	j++;
-	//cout << i << " " << j << endl;
-
 	//Open all files and make maps out of them
 	ifstream tif("map1.txt");
 	Map tm1(tif);

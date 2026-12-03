@@ -46,6 +46,7 @@ void Display::draw(char n) {
 			delete a;
 			a = p->get_adjacent(pn);
 		}
+		delete a;
 		pa->place(1,pn);
 	}
 	ch = nullptr;
