@@ -41,6 +41,12 @@ bool operator==(Pair<T,N>& a, Pair<T,N>& b) {
 	return (a.x == b.x && a.y == b.y);
 }
 
+template <typename T, typename N>
+ostream& operator<<(ostream& os, Pair<T,N>& p) {
+	os << "(" << p.x << "," << p.y << ")" << endl;
+	return os;
+}
+
 template <typename T, typename U, typename V>
 struct Tuple {
 	//like Pair, but 3 (and no ==) 

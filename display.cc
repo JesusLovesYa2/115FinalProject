@@ -28,26 +28,28 @@ Display::~Display() {
 	delete pa;
 }
 
+void Display::reset_paths() {
+	pa->iota(r*c,0,0);
+}
+
 void Display::draw(char n) {
 	Character* ch = get_char(n);
-	if (false) {
-		Graph<char>* p = ch->get_path();//p has a nullptr for a right now which causes an error
-		/*Graph<char>* g = ch->get_graph();
-		if (g == nullptr) {
-			cout << "NUUUUULLLLL" << endl;
-		}*/
-		//cout << "I think the error is here (display.cc)" << endl;
+	Graph<char>* p = ch->get_path();
+	if (p) {
 		Pair<int,int> pos = ch->get_pos();
 		int pn = pos.x * c + pos.y;
 		Array<Pair<int,char>>* a = p->get_adjacent(pn);
-		
+			
 		while (a->get_size()) {
-			pa->place(pn,1);
+			pa->place(1,pn);
 			pn = a->get(0).x;
 			delete a;
 			a = p->get_adjacent(pn);
 		}
+		pa->place(1,pn);
 	}
+	ch = nullptr;
+	p = nullptr;
 }
 
 void Display::print() {
@@ -55,7 +57,6 @@ void Display::print() {
 	//system("clear");//runs clear in the terminal 
 	//				to keep the map's screen position consistent 
 
-	pa->iota(r*c,0,0);
 	/*draw('M');
 	draw('B');
 	draw('F');

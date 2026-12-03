@@ -162,6 +162,7 @@ int main() {
 			d.step('B');//compared to making Display handle them all 
 			d.step('F');
 			d.step('G');
+			d.reset_paths();
 			d.draw('M');
 			d.draw('B');
 			d.draw('F');
@@ -170,6 +171,16 @@ int main() {
 			else if (TERM == 0) system("cls");//hopefully has cls 
 			//if neither, don't attempt to clear the screen 
 
+			d.print();
+		}
+		else if (cmd == 'd') {
+			d.reset_paths();
+			d.draw('M');
+			d.draw('B');
+			d.draw('F');
+			d.draw('G');
+			if (TERM == 1) system("clear");
+			else if (TERM == 0) system("cls");
 			d.print();
 		}
 		else if (cmd == 'f') {
