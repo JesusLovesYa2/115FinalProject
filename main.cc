@@ -107,6 +107,7 @@ int main() {
 		if (cmd == 'h') {
 			cout << "\'h\' - display this guide." << endl;
 			cout << "\'f\' - display character coordinates." << endl;
+			cout << "\'d\' - print the map." << endl;
 			cout << "\' \' or \'c\' - move all characters one step forward." << endl;
 			cout << "\'s\' - select a character to move." << endl;
 			cout << "\'q\' - quit." << endl;
@@ -116,6 +117,7 @@ int main() {
 		}
 		else if (cmd == 's') {
 			cout << "Enter name or coordinates: ";
+			cmd = cin.get();//nom 
 			cmd = cin.get();
 			string cs = "MBFG";//container str for checking against 
 			Character* ch = nullptr;
