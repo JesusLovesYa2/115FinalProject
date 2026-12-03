@@ -2,7 +2,7 @@
 #include"map.h"
 #include "graph.h"
 
-#define BADW 0 //formerly 1000, but I'm trying something 
+#define BADW 0 //Graph only accepts weights 0-99 so we will use 0 to represent a bad path
 
 int findWeight(char source, char destination);
 
@@ -20,7 +20,6 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
     '.' = desert
     '~' = ocean
 */
-//We could make this an independant function that simply returns the array of weights
 
 //Basic order of events
 //Figure out what all the weights should be based on the character
@@ -29,12 +28,7 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
  
 //Fill in default values and replace later if needed
 //From mountains to x
-    //cout << "Print the map real quick" << endl;
-    //m->print();
-    //cout << endl;
-    //cout << "before xToY" << endl;
-    Array<int> weights;//Size 24, 5 options for the 5 terrains, 0-24 = 25
-    //pointers that the values can be modified
+    Array<int> weights;//Size 24, 5 options for the 5 terrains, 0-24 = 25, lets us grab edge weights quickly
 
     int MToM = 2;
     int MToP = 1;
@@ -99,8 +93,7 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
         OToO = BADW;
 
     }
-    else if (character == 'B') {//The bird that can fly over mountains but that cannot go in the desert (Should we reduce mountain cost?)
-        //For the cannot parts we'll just jack up the edge weights to an extreme amount like 1000
+    else if (character == 'B') {//The bird that can fly over mountains but that cannot go in the desert
  //From mountains to x
         MToD = BADW;
 
@@ -122,7 +115,6 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
 
     }
     else if (character == 'F') {//The fish that must stay in the water
-        //For the cannot parts we'll just jack up the edge weights to an extreme amount like 1000
 //From mountains to x
         MToM = BADW;
         MToP = BADW;
@@ -160,7 +152,6 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
 
     }
     else if (character == 'G') {//The frog that can go everywhere except in the mountains and the desert.
-        //For the cannot parts we'll just jack up the edge weights to an extreme amount like 1000
 //From mountains to x
         MToM = BADW;
         MToP = BADW;
@@ -189,8 +180,6 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
 
     }
     else {
-        //std::cout<< "You entered an invalid character."<<std::endl;
-        //return;//Not sure how to exit here
         die("You entered an invalid character.");
     }
     weights.push_back(MToM);
@@ -223,22 +212,16 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
     weights.push_back(OToD);
     weights.push_back(OToO);
 
-   // weights.print();
-    //cout << "after xToY" << endl;
-    //TODO make the graph from the map here
     char holdForTranslate;//Current tile
 
-    //To hold the ints from insert so we can connect, -1 will be my "invalid" value
-    //cout << "before inserts" << endl;
+    //To hold the ints from insert so we can connect
+
     Matrix<int> holdInserts(m->get_width(), m->get_height(), -1);// 10 by 10 matrix filled with -1 by default. Default size is 100 but we can make it bigger
 
     for (int i = 0; i < m->get_height(); i++) {//Iterate over the height
         for (int j = 0; j < m->get_width(); j++) {//Iterate over the width
-            //cout << "i=" << i << ", j=" << j << endl;
             //Get nodes and surroundings
             holdForTranslate = m->get(j, i);
-            //cout << "holdForTranslate:" << holdForTranslate << endl;
-            //Since connect requires us to know the values that we want to connect, we need store ints so lets use a matrix
 
             if (holdForTranslate != '!') {//If the center is invalid then nothing should connect to it
                 holdInserts.set(j, i, g->insert(holdForTranslate));//Do all the inserts before the connects, does not increase big O time complexity because it isn't nested
@@ -248,118 +231,82 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
         }
     }
 
-	holdInserts.print();
-
-    //cout << "after inserts" << endl;
-    //g->print();
-    //cout << "before connects" << endl;
     //inserts done, now we connect
     int source = -1;
-    //int destination = -1;
+
+	//Edge weights
     int leftDistance = 2000;
     int upDistance = 2000;
     int rightDistance = 2000;
     int downDistance = 2000;
+
+	//Map tiles
     char sourceC='!';//So we don't have to spam "m.get"
     char leftC='!';
     char upC='!';
     char rightC='!';
     char downC='!';
-    //int holdIndex = 0;//Lets us check if a value is impossible for the character before connecting it
-    //cout << "Map height:" << m.get_height() << endl;
-    //cout << "Map width:" << m.get_width() << endl;
-    //TO FIND THE EDGE WEIGHT I AM GOING TO MAKE AN ARRAY OF ALL THE "XToY" VALUES AND USE THE "findWeight" FUNCTION TO GET THE RIGHT INDEX
-    //TODO USE THE POSITIONS OF THE CHARACTERS FROM THE MAP TO PREVENT THE CHARACTERS FROM SHARING THE SAME SPACES
+
     for (int i = 0; i < m->get_height(); i++) {//Iterate over the height
         for (int j = 0; j < m->get_width(); j++) {//Iterate over the width
+			//Get insert value to connect and all the terrains to determine edge weights
             source = holdInserts.get(j, i);
             sourceC = m->get(j, i);
-            //Three checks is a little excessive but I'll fix it later
-            //Get map chars //TODO Add checks to see if we're at an edge
-            //cout << "sourceC:" << sourceC << endl;
             if (j > 0) {
                 leftC = m->get(j - 1, i);
             }
-            //cout << "leftC:" << leftC << endl;
             if (i > 0) {
                 upC = m->get(j, i - 1);
             }
-            //cout << "upC:" << upC << endl;
             if (j < m->get_width()-1) {
                 rightC = m->get(j + 1, i);
             }
-            //cout << "rightC:" << rightC << endl;
             if (i < m->get_height()-1) {
                 downC = m->get(j, i + 1);
             }
-            //cout << "downC:" << downC << endl;
-            //Get all the weights     //TODO Add checks to see if we're at an edge        
+            //Get all the weights  
             if (j > 0&&leftC!='!') { 
-                //cout << "leftC findWeight" << endl;
                 leftDistance = weights.get(findWeight(sourceC, leftC));//Find weight takes a source and a destination and returns the index of the appropiate weight in the array "weights"
             }
             if (i > 0 && upC != '!') {
-                //cout << "upC findWeight" << endl;
                 upDistance = weights.get(findWeight(sourceC, upC));
             }
             if ((j < m->get_width()-1) && rightC != '!') {
-                //cout << "rightC findWeight" << endl;
                 rightDistance = weights.get(findWeight(sourceC, rightC));
             }
             if ((i < m->get_height()-1) && downC != '!') {
-                //cout << "downC findWeight" << endl;
                 downDistance = weights.get(findWeight(sourceC, downC));
             }
-            //Connect(source, destination, and edge weight)     //TODO Add checks to see if we're at an edge
-            //cout << "connecting..." << endl;
-            //cout << "i=" << i << ", j=" << j << endl;
+            //Connect format is (source, destination, and edge weight)
+
+			//
 			bool gbl = 0;//goodboolleft 
 			bool gbu = 0;//goodboolup 
 			bool gbr = 0;//goodboolright 
 			bool gbd = 0;//goodbooldown 
             if (j > 0 && leftDistance!= BADW) {
-                //cout << "connecting...l" << endl;
                 gbl = g->connect(source, holdInserts.get(j - 1, i), leftDistance);
             }
             if ((i > 0) && upDistance != BADW) {
-                //cout << "connecting...u" << endl;
                 gbu = g->connect(source, holdInserts.get(j, i - 1), upDistance);
             }
             if ((j < m->get_width()-1) && rightDistance != BADW) {
-                //cout << "connecting...r" << endl;
                 gbr = g->connect(source, holdInserts.get(j+1, i), rightDistance);
             }
             if ((i < m->get_height()-1) && downDistance != BADW) {
-                //cout << "connecting...d" << endl;
-                //cout << "downDistance=" << downDistance << ", source=" << source << endl;
-                //cout <<"m.get(j, i+1) =" << m.get(j, i + 1) << endl;
                 gbd = g->connect(source, holdInserts.get(j, i+1), downDistance);
             }
-			//if (gb) cout << "GOOD CONNECT (" << i * m->get_width() + j << ")" << endl;
-			//if (!gb) cout << "NO GOOD CONNECTS (" << i * m->get_width() + j << ")" << endl;
-			cout << "CONNECTING: " << i * m->get_width() + j << endl;
-			cout << "\tName: " << character << endl;
-			cout << "\tTile: " << sourceC << endl;
-			cout << "\tLeft: " << leftC << " " << leftDistance << " " << gbl << endl;
-			cout << "\tRight: " << rightC << " " << rightDistance << " " << gbr << endl;
-			cout << "\tUp: " << upC << " " << upDistance << " " << gbu << endl;
-			cout << "\tDown: " << downC << " " << downDistance << " " << gbd << endl;
-            //cout << "connected!" << endl;
             sourceC = '!';//Reset to "bad" values to ensure we change these each time
             leftC = '!';
             upC = '!';
             rightC = '!';
             downC = '!';
-            leftDistance = 2000;
-            upDistance = 2000;
-            rightDistance = 2000;
-            downDistance = 2000;
+            leftDistance = 0;
+            upDistance = 0;
+            rightDistance = 0;
+            downDistance = 0;
         }
     }
-    //cout << "after connects" << endl;
-    //g->print();
-    //cout << "Bottom of mapToGraph" << endl;
-    //m->print();
     return;
 }
 
@@ -385,7 +332,7 @@ inline int findWeight(char source, char destination) {//1000 is an invalid index
     }
     else {//Invalid char
         std::cout << "Map to char connect section fail" << std::endl;
-        row = 1000;//1000 signifies an invalid path
+        row = 0;//0 signifies an invalid path
     }
     if (destination == '^') {//Y to Mountain
         col = 0;
@@ -404,9 +351,7 @@ inline int findWeight(char source, char destination) {//1000 is an invalid index
     }
     else {//Invalid char, shouldn't happen
         std::cout << "Map to char connect section fail" << std::endl;
-        col = 1000;//1000 signifies an invalid path
+        col = 0;//0 signifies an invalid path
     }
-    //cout << "end weight" << endl;
-    //cout << "Index returned = " << ((row * 5) + col) << endl;
     return((row * 5) + col);
 }
