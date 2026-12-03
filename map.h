@@ -12,7 +12,7 @@ Symbols and meanings for the map
 */
 class Map {
 
-	Matrix<char>* grid;//I've been doing all this in the web editor, I'll test the code in a bit
+	Matrix<char>* grid;
 	Pair<int,int> posM;
 	Pair<int, int> posB;
 	Pair<int, int> posF;
@@ -20,12 +20,8 @@ class Map {
 
 public:
 	Map(ifstream& inputFile) {//Make a map from a input file 
-		//We have a decision to make, 1.Make the Map grow dynamicly while reading or 2. Make a bigger map than we need and fill it in as we go.
-		//inputFile.open("map1.txt", ifstream::in);//TODO MAKE SURE THAT WE SIMPLY TAKE A INPUTFILE HERE INSTEAD OF FORCING IT TO BE MAP 1
 		if (!inputFile.is_open()) {
 			std::cout << "File did not open, using a default matrix" << std::endl;
-			//TODO default matrix here with default value that will signal to read a newline if reached by the mapToGraph function, 
-			//I'm thinking '!' is good.
 			//Matrix(int nw, int nh, T v, int nm = 100), constructor for reference
 			grid = new Matrix<char>(10, 10, '!');// 10 by 10 matrix filled with '!' by default. Default size is 100 but we can make it bigger
 			//by adding a fourth value
@@ -33,7 +29,6 @@ public:
 		std::string s;
 
 		//Read first line to get width and height
-		//cout << "Getting 1st line" << endl;
 		getline(inputFile, s);
 		std::istringstream iss(s);
 
@@ -41,27 +36,20 @@ public:
 		int holdHeight=0;
 		std::string val;
 		//Width and height
-		getline(iss, val, ' ');
+		getline(iss, val, ' ');//Get first value in the line
 		holdWidth = stoi(val);
-		getline(iss, val, ' ');
+		getline(iss, val, ' ');//Get second value in the line
 		holdHeight = stoi(val);
-		//CHECK MAP THREE FOR THE NEXT PARTS WE SHOULD READ
-		//I propose we have "No space" input, like -1 -1 to signify that a character can't go on the map.
 
 		grid = new Matrix<char>(holdWidth, holdHeight, '!');
 
-		//CHECK MAP THREE FOR THE NEXT PARTS WE SHOULD READ
-		//I propose we have "No space" input, like -1 -1 to signify that a character can't go on the map.
 		int x;
 		int y;
 		//Monkey position
-		//cout << "Getting 2nd line" << endl;
-		getline(inputFile, s);
+		getline(inputFile, s);//The second line
 		std::istringstream issM(s);
-		getline(issM, val, ' ');//Extra to get rid of filler character char
-		cout << val << endl;
+		getline(issM, val, ' ');//Extra to get rid of filler character char, we know the format of the text file so we don't need to check the character
 		getline(issM, val, ' ');
-		cout << val << endl;
 		x = stoi(val);
 		getline(issM, val, ' ');
 		y = stoi(val);
@@ -69,7 +57,6 @@ public:
 		posM.y = y;
 
 		//Bird position
-		//cout << "Getting 3rd line" << endl;
 		getline(inputFile, s);
 		std::istringstream issB(s);
 		getline(issB, val, ' ');//Extra to get rid of filler character char
@@ -81,7 +68,6 @@ public:
 		posB.y = y;
 
 		//Fish position
-		//cout << "Getting 4th line" << endl;
 		getline(inputFile, s);
 		std::istringstream issF(s);
 		getline(issF, val, ' ');//Extra to get rid of filler character char
@@ -93,7 +79,6 @@ public:
 		posF.y = y;
 
 		//Frog position
-		//cout << "Getting 5th line" << endl;
 		getline(inputFile, s);
 		std::istringstream issG(s);
 		getline(issG, val, ' ');//Extra to get rid of filler character char
@@ -139,7 +124,7 @@ public:
 	}
 
 	void print(bool n = false) {//Print all the values, the bool n changes the layout for printing and the results
-		grid->print(n);			//(It looks to me that n true relies on individual arrays and n false just uses the matrix)
+		grid->print(n);
 	}
 
 	bool pop_c(int c) {
@@ -159,7 +144,7 @@ public:
 		return grid->add_r();
 	}
 
-	Pair<int, int> getStart(char c) {
+	Pair<int, int> getStart(char c) {//Outputs the x,y coordinates of each character
 		if (c == 'M') {
 			cout << "posM:" << posM.x << "," << posM.y << endl;
 			return posM;
