@@ -33,6 +33,8 @@ class Display {
 	Display(Map* mp);
 	~Display();
 
+	void reset_paths();
+
 	void draw(char n);
 
 	void print();

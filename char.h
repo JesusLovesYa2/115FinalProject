@@ -49,6 +49,10 @@ class Character {
 		m = nullptr;
 	}
 
+	char get_character_name() const {
+		return c;
+	}
+
 	Pair<int,int> get_pos() const {
 		return pos;
 	}
@@ -74,6 +78,7 @@ class Character {
 
 	void go_to(int row, int col) {
 		cout << "char.h" << endl;
+		if (p) delete p;
 		tar.x = row;
 		tar.y = col;
 		p = ga->dijkstraSS(row * m->get_width() + col);
