@@ -28,26 +28,21 @@ class GraphAlgo {
 	Graph<T>* g;
 	int rc = 0;
 
-	void relax(int u, int v, Array<Tuple<int,int,int>*>& S, LPQ<int>& Q) {
+	void relax(int u, int v, Array<Tuple<int,int,int>*>& S, LPQ<int>& Q) {//Each tuple represents the name, distance, and predecessor 
 		//if the new path is shorter than the existing one, pick it 
 		int a = -1;
 		int b = -1;
-		//cout << u << " " << v << endl;
 		for (int i = 0; i < S.get_size(); i++) {
-			//cout << "Too relaxed?" << endl;
-			if (S.get(i)->x == u) a = i;
-			if (S.get(i)->x == v) b = i;
+			if (S.get(i)->x == u) a = i;//u stands for current node
+			if (S.get(i)->x == v) b = i;//v stands for next node we are connecting to
 		}
 		if (a == -1 || b == -1) die("No vertex found to relax.");
-		cout << S.get(b)->y << " > " << S.get(a)->y << " + " << g->get_edge(u,v) << endl;
-		if (S.get(b)->y > S.get(a)->y + g->get_edge(u,v)) {
+		if (S.get(b)->y > S.get(a)->y + g->get_edge(u,v)) {//Compare weight of current path to b with the weight of a path through a
 			S.get(b)->y = S.get(a)->y + g->get_edge(u,v);
 			S.get(b)->z = u;
 			rc++;
 		}
-		//cout << "Before prio" << endl;
-		Q.set_prio(S.get(b)->x, S.get(b)->y);
-		//cout << "After prio" << endl;
+		Q.set_prio(S.get(b)->x, S.get(b)->y);//New name and distance for the next node
 	}
 
 	public:
@@ -58,14 +53,12 @@ class GraphAlgo {
 
 	//		Algos 
 	Graph<T>* dijkstraSS(int n) {
-		//cout << "dSS algo.h" << endl;
 		//n is the name of the source GNode, not its value 
 		//setting up 
 		Array<GNode*>* V = g->get_nodes();
 		Array<Tuple<int,int,int>*> S(V->get_size(),nullptr);
 					//name,distance,predecessor 
-		for (int i = 0; i < S.get_size(); i++) {
-			//cout << "dSS algo.h loop 1" << endl;
+		for (int i = 0; i < S.get_size(); i++) { 
 			Tuple<int,int,int>* temp = new Tuple<int,int,int>(-1,99999,-2);//-2 is NIL 
 			S.place(temp,i);
 			temp = nullptr;
@@ -76,14 +69,13 @@ class GraphAlgo {
 		LPQ<int> Q;//int is name, prio is distance 
 		Q.set_x_n(0);//min PQ 
 		for (int i = 0; i < V->get_size(); i++) {
-			//cout << "dSS algo.h loop 2" << endl;
 			Q.push(V->get(i)->x,99999);
 			S.get(i)->x = V->get(i)->x;
 			if (V->get(i)->x == -1) die("Vertex has invalid name.");
 			if (V->get(i)->x == n) {
 				//die("We did it?");
-				S.get(i)->y = 0;
-				S.get(i)->z = -1;
+				S.get(i)->y = 0;//Distance to self = 0
+				S.get(i)->z = -1;//-1 represents having no predecessor
 				Q.set_prio(V->get(i)->x, 0);
 				if (Q.peek() != n) die("set_prio?");
 			}
@@ -91,17 +83,13 @@ class GraphAlgo {
 		if (Q.peek() != n) die("set_prio?");
 		//the algorithm, at long last 
 		while (Q.get_size()) {
-			//cout << "dSS algo.h loop 3" << endl;
-			int u = Q.pop();
-			//cout << u << endl;
+			int u = Q.pop();//Extract min element from queue
 			Array<GNode>* a = g->get_adjacent(u);
 			if (!a->get_size()) {
-				//g->print();
 				//die("get_adjacent?");
 			}
 			for (int i = 0; i < a->get_size(); i++) {
-				//cout << "dSS algo.h loop infinite?" << endl;
-				relax(u,a->get(i).x,S,Q);
+				relax(u,a->get(i).x,S,Q);//Check if a shorter path is available for any adjacent nodes
 			}
 			delete a;
 		}
@@ -109,13 +97,11 @@ class GraphAlgo {
 		//building the output 
 		Graph<T>* rg = new Graph<T>;//the returned Graph 
 		Array<int> names(V->get(V->get_size() - 1)->x + 1,-1);
-		for (int i = 0; i < V->get_size(); i++) {
-			//cout << "dSS algo.h loop 4" << endl;
+		for (int i = 0; i < V->get_size(); i++) {//Set all the names
 			cout << rg->insert(V->get(i)->y) << " ";
 			cout << names.place(i,V->get(i)->x) << endl;
 		}
-		for (int i = 0; i < S.get_size(); i++) {
-			//cout << "dSS algo.h loop 5" << endl;
+		for (int i = 0; i < S.get_size(); i++) {//Set all the predecessors
 			int z = S.get(i)->z;
 			cout << z << " ";
 			if (z >= 0) cout << rg->connect(i,names.get(z));
@@ -123,7 +109,6 @@ class GraphAlgo {
 		}
 
 		for (int i = 0; i < S.get_size(); i++) {
-			//cout << "dSS algo.h loop 6" << endl;
 			cout << S.get(i)->x << ": " << S.get(i)->y << "\t";
 			cout << S.get(i)->z << endl;
 		}
@@ -132,7 +117,6 @@ class GraphAlgo {
 		V = nullptr;
 		delete V;
 		for (int i = 0; i < S.get_size(); i++) {
-			//cout << "dSS algo.h loop 7" << endl;
 			delete S.get(i);
 		}
 		cout << rc << endl;
