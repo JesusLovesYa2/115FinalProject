@@ -151,11 +151,11 @@ void Display::step(char n) {
 		ch->set_path(nullptr);
 	}
 	else {
-		if (pos.x >= 0 && pos.y >= 0 && p) {
+		if (pos.x >= 0 && pos.y >= 0 && p) {//Ensure character is in the map (or at least not negative) and that we have a path to follow
 			int opos = pos.x * m->get_width() + pos.y;//pos is in r,c, not x,y 
 			Array<Pair<int,char>>* a = p->get_adjacent(opos);
-			int npos = a->get(0).x;
-			if (!get_char_at(npos / m->get_width(), npos % m->get_width())) {
+			int npos = a->get(0).x;//Next position
+			if (!get_char_at(npos / m->get_width(), npos % m->get_width())) {//Check for character in space we are moving to
 				p->remove(opos);
 				ch->set_pos(npos / m->get_width(), npos % m->get_width());
 			}
