@@ -40,7 +40,7 @@ class Display {
 	string bg_color(int c);
 	//idr what these were for 
 	string fg_color(int c);
-	//I don't wanna delete them until I find out 
+	//given a display character, return its color code  
 
 	Character* get_char(char n);
 	//get the Character named n 
