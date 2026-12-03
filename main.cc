@@ -12,7 +12,7 @@
 
 using namespace std;
 
-char checkForOtherCharacter(int x, int y, Character* ch, Display d);//used to prevent character overlap
+//char checkForOtherCharacter(int x, int y, Character* ch, Display d);//used to prevent character overlap
 
 int main() {
 	//trying to snoop on your OS 
@@ -146,12 +146,12 @@ int main() {
 				cmd2 = cin.get();
 				//cout << "cmd=" << cmd << ", cmd2=" << cmd2 << endl;
 				cout << "cmd=" << cmd - 48 << ", cmd2=" << cmd2 - 48 << endl;
-				if (checkForOtherCharacter(cmd - 48, cmd2 - 48, ch, d) == 'N') {//if no char already at destination
-					ch->go_to(cmd - 48, cmd2 - 48);
-				}
-				else {
+				//if (checkForOtherCharacter(cmd - 48, cmd2 - 48, ch, d) == 'N') {//if no char already at destination
+				ch->go_to(cmd - 48, cmd2 - 48);
+				//}
+				/*else {
 					cout << "Tile is already occupied by " << checkForOtherCharacter(cmd - 48, cmd2 - 48, ch, d) << "." << endl;
-				}
+				}*/
 			}
 			else cout << "Character not found." << endl;
 			ch = nullptr;
