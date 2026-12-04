@@ -103,6 +103,7 @@ int main() {
 		cout << "Waiting for input ('h' for hint): ";
 		char cmd;
 		//cmd is command (all commands are single-character except coordinates (we make a second cmd later for those) 
+		cmd = cin.get();//nom (eat a newline from the last input) 
 		cmd = cin.get();//operator>> doesn't capture whitespace (but we need that) 
 		if (cmd == 'h') {
 			cout << "\'h\' - display this guide." << endl;
