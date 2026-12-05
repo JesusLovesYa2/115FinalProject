@@ -1,6 +1,6 @@
 //TODO - a 1-page report to explain how to use the application 
 
-First, build the program. On a terminal, run 'make'. (If you are on a windows system do this in WSL) This will automatically build the executable called 'main'. This can be run with no command-line parameters. 
+First, build the program. On a terminal, run 'make'. (If you are on a windows system do this in WSL, you can download WSL with "wsl --install" in the Windows PowerShell) This will automatically build the executable called 'main'. This can be run with no command-line parameters. 
 
 Maps are displayed in color. Text coloring indicates terrain, as does display character (when unoccupied), and background color is black (except for active paths, which are red). Maps are limited to 10x10, and coordinates are always 0-indexed (with top left being 0 0 and bottom right being (at most) 9 9. 
 
