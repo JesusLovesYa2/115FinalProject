@@ -381,7 +381,7 @@ class List {
 		List<T> L = get_unique();
 		List<int> r;
 		for (int i = 0; i < L.get_size(); i++) {
-			r.push_back(count(L.at(i)));
+			r.push_back(count(L.get(i)));
 		}
 		return r;
 	}
