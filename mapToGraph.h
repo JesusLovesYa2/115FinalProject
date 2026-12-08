@@ -65,7 +65,7 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
     int OToO = 1;
 
     if (character == 'M') {//The monkey who can just walk and not go in the water or cross the high mountains
-        //For the cannot parts we'll just jack up the edge weights to an extreme amount like 1000 and then make it so that if a path costs over 1000 it "doesn't exist"
+        //For the cannot parts we set the value to BADW (bad weight) which is just 0
         //From mountains to x
         MToM = BADW;
         MToP = BADW;
@@ -182,6 +182,7 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
     else {
         die("You entered an invalid character.");
     }
+	//Store all the weights now that the changes are finalized
     weights.push_back(MToM);
     weights.push_back(MToP);
     weights.push_back(MToF);
@@ -252,29 +253,29 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
 			//Get insert value to connect and all the terrains to determine edge weights
             source = holdInserts.get(j, i);
             sourceC = m->get(j, i);
-            if (j > 0) {
+            if (j > 0) {//Not at the left edge
                 leftC = m->get(j - 1, i);
             }
-            if (i > 0) {
+            if (i > 0) {//Not at the top
                 upC = m->get(j, i - 1);
             }
-            if (j < m->get_width()-1) {
+            if (j < m->get_width()-1) {//Not at the right edge
                 rightC = m->get(j + 1, i);
             }
-            if (i < m->get_height()-1) {
+            if (i < m->get_height()-1) {//Not at the bottom
                 downC = m->get(j, i + 1);
             }
             //Get all the weights  
-            if (j > 0&&leftC!='!') { 
+            if (j > 0&&leftC!='!') { //Not at the left edge+valid edge
                 leftDistance = weights.get(findWeight(sourceC, leftC));//Find weight takes a source and a destination and returns the index of the appropiate weight in the array "weights"
             }
-            if (i > 0 && upC != '!') {
+            if (i > 0 && upC != '!') {//Not at the top+valid edge
                 upDistance = weights.get(findWeight(sourceC, upC));
             }
-            if ((j < m->get_width()-1) && rightC != '!') {
+            if ((j < m->get_width()-1) && rightC != '!') {//Not at the right edge+valid edge
                 rightDistance = weights.get(findWeight(sourceC, rightC));
             }
-            if ((i < m->get_height()-1) && downC != '!') {
+            if ((i < m->get_height()-1) && downC != '!') {//Not at the bottom+valid edge
                 downDistance = weights.get(findWeight(sourceC, downC));
             }
             //Connect format is (source, destination, and edge weight)
@@ -284,16 +285,16 @@ inline void mapToGraph(Map* m, char character, Graph<char>* g) {//The map is our
 			bool gbu = 0;//goodboolup 
 			bool gbr = 0;//goodboolright 
 			bool gbd = 0;//goodbooldown 
-            if (j > 0 && leftDistance!= BADW) {
+            if (j > 0 && leftDistance!= BADW) {//Not at the left edge+valid edge weight
                 gbl = g->connect(source, holdInserts.get(j - 1, i), leftDistance);
             }
-            if ((i > 0) && upDistance != BADW) {
+            if ((i > 0) && upDistance != BADW) {//Not at the top+valid edge weight
                 gbu = g->connect(source, holdInserts.get(j, i - 1), upDistance);
             }
-            if ((j < m->get_width()-1) && rightDistance != BADW) {
+            if ((j < m->get_width()-1) && rightDistance != BADW) {//Not at the right edge+valid edge weight
                 gbr = g->connect(source, holdInserts.get(j+1, i), rightDistance);
             }
-            if ((i < m->get_height()-1) && downDistance != BADW) {
+            if ((i < m->get_height()-1) && downDistance != BADW) {//Not at the bottom+valid edge weight
                 gbd = g->connect(source, holdInserts.get(j, i+1), downDistance);
             }
             sourceC = '!';//Reset to "bad" values to ensure we change these each time
