@@ -14,7 +14,7 @@ The next prompt is "Waiting for input ('h' for hint): ". This indicates the game
 
 'd' shows the map without changing any values.
 
-'c' or ' ' progresses the game by one step, moving all characters one space down their found path. 
+'c' or ' ' progresses the game by one step, moving characters one space down their targeted path. 
 
 's' selects a character. After entering 's', another prompt is given, asking for a name or coordinates. Coordinates are to be given as r c, with exactly one arbitrary character between them. (You can enter one coordinate, press enter, and then enter the second one.) If a valid name or occupied coordinate is entered, the character with that name or coordinate is chosen and another prompt asks for another coordinate. This is also to be given in r c, with exactly one arbitrary character between. 
 
