@@ -12,8 +12,6 @@
 
 using namespace std;
 
-//char checkForOtherCharacter(int x, int y, Character* ch, Display d);//used to prevent character overlap
-
 int main() {
 	//trying to snoop on your OS 
 	const char* env = getenv("PATH");
@@ -176,19 +174,4 @@ int main() {
 	}
 	cout << "Program finished." << endl;//Goodbye 
 #endif 
-}
-//
-//s0
-//Enter name or coordinates: 0
-//Enter target coordinates : 055
-
-char checkForOtherCharacter(int x, int y, Character* ch, Display d) {//Return true means that there is different character on that spot already
-	char charName = ch->get_character_name();
-	char occupied = 'N';
-	if (d.get_char_at(y, x) != nullptr) {//row, col, something is at the destination
-		if (charName != d.get_char_at(y, x)->get_character_name()) {
-			occupied = d.get_char_at(y, x)->get_character_name();
-		}
-	}
-	return occupied;//Return name of the other char at the location
 }
