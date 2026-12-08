@@ -73,7 +73,6 @@ class GraphAlgo {
 			S.get(i)->x = V->get(i)->x;
 			if (V->get(i)->x == -1) die("Vertex has invalid name.");
 			if (V->get(i)->x == n) {
-				//die("We did it?");
 				S.get(i)->y = 0;//Distance to self = 0
 				S.get(i)->z = -1;//-1 represents having no predecessor
 				Q.set_prio(V->get(i)->x, 0);
