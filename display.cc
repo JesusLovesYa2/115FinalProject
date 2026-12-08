@@ -7,11 +7,7 @@ Display::Display(Map* mp) {
 	m = mp;
 	r = m->get_height();
 	c = m->get_width();
-	//cout << "First map printing(display.cc)" << endl;
-	//m->print();//See if there is a noticeable change
-	M = new Character('M',m);//Right now M works but B doesn't
-	//cout << "Second map printing(display.cc)" << endl;
-	//m->print();//FAILS HERE, WE CAN'T USE SAME MAP TWICE
+	M = new Character('M',m);
 	B = new Character('B',m);
 	F = new Character('F',m);
 	G = new Character('G',m);
@@ -19,7 +15,6 @@ Display::Display(Map* mp) {
 }
 
 Display::~Display() {
-	//delete m;//this probably won't cause problems, right? Right? 
 	m = nullptr;
 	delete M;
 	delete B;
@@ -54,15 +49,6 @@ void Display::draw(char n) {
 }
 
 void Display::print() {
-	//print this Display's Map and Characters 
-	//system("clear");//runs clear in the terminal 
-	//				to keep the map's screen position consistent 
-
-	/*draw('M');
-	draw('B');
-	draw('F');
-	draw('G');*/
-
 	for (int i = 0; i < r; i++) {
 		for (int j = 0; j < c; j++) {
 			char ch = m->get(j,i);
@@ -153,12 +139,12 @@ void Display::step(char n) {
 		ch->set_path(nullptr);
 	}
 	else {
-		if (pos.x >= 0 && pos.y >= 0 && p) {//Ensure character is in the map (or at least not negative) and that we have a path to follow
+		if (pos.x >= 0 && pos.y >= 0 && p) {//Ensure character is in the map (starting at 0) and that we have a path to follow
 			int opos = pos.x * m->get_width() + pos.y;//pos is in r,c, not x,y 
 			Array<Pair<int,char>>* a = p->get_adjacent(opos);//Get path as an array of pairs (x,y)
 			int npos = a->get(0).x;//Next position
-			if (!get_char_at(npos / m->get_width(), npos % m->get_width())) {//Check for character in space we are moving to
-				p->remove(opos);
+			if (!get_char_at(npos / m->get_width(), npos % m->get_width())) {//Check for character in space we are moving to, consider npos to be an index for
+				p->remove(opos);//a two dimensional array, /m->get_width takes advantage of integer division rounding for the row and % m... gets the column
 				ch->set_pos(npos / m->get_width(), npos % m->get_width());
 			}
 			delete a;
