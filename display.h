@@ -24,8 +24,6 @@ class Display {
 	Character* F;
 	Character* G;
 	Array<bool>* pa;
-	//int sr;//screen rows 
-	//int sc;//screen columns 
 	int r;//needed rows (from Map) 
 	int c;//needed columns (from Map) 
 
