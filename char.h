@@ -19,27 +19,13 @@ class Character {
 
 	public:
 	Character(char nc, Map* nm) {
-		//cout << "Character constructor start" << endl;
-		//cout << "pass in map print" << endl;
-		//nm->print();
 		c = nc;
 		m = nm;
-		//cout << "local map print" << endl;
-		//m->print();
 		g = new Graph<char>;
 		mapToGraph(m,c,g);
-		//cout << "pass in map print" << endl;
-		//nm->print();
 		pos = m->getStart(c);
-		//cout << "pass in map print" << endl;
-		//nm->print();
 		p = nullptr;
 		ga = new GraphAlgo<char>(g);
-		//cout << "Character constructor end" << endl;
-		//cout << "pass in map print" << endl;
-		//nm->print();
-		//cout << "local map print" << endl;
-		//m->print();
 	}
 	~Character() {
 		delete g;
@@ -78,10 +64,10 @@ class Character {
 
 	void go_to(int row, int col) {
 		cout << "char.h" << endl;
-		if (p) delete p;
+		if (p) delete p;//If we are already on a path, delete the old one
 		tar.x = row;
 		tar.y = col;
-		p = ga->dijkstraSS(row * m->get_width() + col);
+		p = ga->dijkstraSS(row * m->get_width() + col);//Get the path using the target
 		if (!p) die("Unexpected nullptr");
 		if (!p->count_edges()) die("Empty path Graph");
 	}
