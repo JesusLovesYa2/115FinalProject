@@ -148,11 +148,8 @@ class Graph {
 			printf("\nc=%d, r=%d\nw=%d,h=%d\n",c,r,M->get_width(),M->get_height());
 			M->print(1);
 		}
-		//cout << endl << "insert->cut(" << c << "," << r << ") " << cut(c,r) << endl;
-		//M->print(1);
 		re = r;
 		if (c != r) {
-			//cout << c << " " << r << endl;
 			re = -1;
 		}
 		GNode* n = new GNode(c,v);
