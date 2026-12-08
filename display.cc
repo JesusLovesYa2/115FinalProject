@@ -139,7 +139,7 @@ void Display::step(char n) {
 		ch->set_path(nullptr);
 	}
 	else {
-		if (pos.x >= 0 && pos.y >= 0 && p) {//Ensure character is in the map (starting at 0) and that we have a path to follow
+		if (pos.x >= 0 && pos.y >= 0 && p) {//Ensure character is in map (does not have the invalid position (-1,-1) or a faulty position (-1000000ish,-1)) and that we have a path to follow 
 			int opos = pos.x * m->get_width() + pos.y;//pos is in r,c, not x,y 
 			Array<Pair<int,char>>* a = p->get_adjacent(opos);//Get path as an array of pairs (x,y)
 			int npos = a->get(0).x;//Next position

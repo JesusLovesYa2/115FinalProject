@@ -146,18 +146,14 @@ public:
 
 	Pair<int, int> getStart(char c) {//Outputs the x,y coordinates of each character
 		if (c == 'M') {
-			cout << "posM:" << posM.x << "," << posM.y << endl;
 			return posM;
 		}else if (c == 'B') {
-			cout << "posB:" << posB.x << "," << posB.y << endl;
 			return posB;
 		}
 		else if(c == 'F') {
-			cout << "posF:" << posF.x << "," << posF.y << endl;
 			return posF;
 		}
 		else if(c == 'G') {
-			cout << "posG:" << posG.x << "," << posG.y << endl;
 			return posG;
 		}
 		else {

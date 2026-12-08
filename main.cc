@@ -20,8 +20,6 @@ int main() {
 	if (ub == '\\' || ub == 'C') TERM = 0;//probably Windows 
 	else if (ub == '/') TERM = 1;//probably UNIX 
 
-	//TEMPORARY
-//#define TESTING
 #ifdef TESTING 
 	Graph<int> g;
 	int one = g.insert(1);
@@ -53,7 +51,7 @@ int main() {
 	cout << endl;
 
 	ifstream ifs;
-	ifs.open("map4.txt", ifstream::in);//In the future maybe open all three maps right away, display them and then let user choose?
+	ifs.open("map4.txt", ifstream::in);
 	Map m(ifs);//Make the map
 	Display d(&m);//Make a display from the map
 	d.print();
@@ -85,7 +83,6 @@ int main() {
 	cout << "Enter choice: ";
 	int fc;
 	cin >> fc;
-	//string file = "map" + static_cast<char>(fc + 48) + ".txt";
 	string file = "map";
 	file += static_cast<char>(fc + 48);//Turns user input into a number with the power of ascii
 	file += ".txt";
@@ -105,9 +102,9 @@ int main() {
 		cmd = cin.get();//operator>> doesn't capture whitespace (but we need that) 
 		if (cmd == 'h') {
 			cout << "\'h\' - display this guide." << endl;
-			cout << "\'f\' - display character coordinates." << endl;
+			cout << "\'f\' - display characters' coordinates." << endl;
 			cout << "\'d\' - print the map." << endl;
-			cout << "\' \' or \'c\' - move all characters one step forward." << endl;
+			cout << "\' \' or \'c\' - move characters one step down their paths." << endl;
 			cout << "\'s\' - select a character to move." << endl;
 			cout << "\'q\' - quit." << endl;
 		}
@@ -115,7 +112,7 @@ int main() {
 			loop = 0;//exit the loop when it next goes around 
 		}
 		else if (cmd == 's') {
-			cout << "Enter name or coordinates: ";
+			cout << "Enter character's name or current coordinates: ";
 			cmd = cin.get();//nom 
 			cmd = cin.get();
 			string cs = "MBFG";//container str for checking against 
@@ -138,11 +135,14 @@ int main() {
 				cout << "cmd=" << cmd - 48 << ", cmd2=" << cmd2 - 48 << endl;
 				ch->go_to(cmd - 48, cmd2 - 48);
 			}
-			else cout << "Character not found." << endl;
+			else {
+				cout << "Character not found." << endl;
+				cout << "Command aborted." << endl;
+			}
 			ch = nullptr;
 
 		}
-		else if (cmd == 'c' || cmd == ' ') {//TODO add checks using checkForOtherCharacter (potential for two characters to meet head on?), maybe make it so only one char at a time can move
+		else if (cmd == 'c' || cmd == ' ') {
 			d.step('M');//cleaner to repeat this one function 
 			d.step('B');//compared to making Display handle them all 
 			d.step('F');
@@ -170,6 +170,10 @@ int main() {
 		}
 		else if (cmd == 'f') {
 			d.find_chars();
+		}
+		else {
+			cout << "Command \'" << cmd << "\' not recognized." << endl;
+			cout << "Try 'h' for help." << endl;
 		}
 	}
 	cout << "Program finished." << endl;//Goodbye 

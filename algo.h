@@ -97,19 +97,12 @@ class GraphAlgo {
 		Graph<T>* rg = new Graph<T>;//the returned Graph 
 		Array<int> names(V->get(V->get_size() - 1)->x + 1,-1);
 		for (int i = 0; i < V->get_size(); i++) {//Set all the names
-			cout << rg->insert(V->get(i)->y) << " ";
-			cout << names.place(i,V->get(i)->x) << endl;
+			rg->insert(V->get(i)->y);
+			names.place(i,V->get(i)->x);
 		}
 		for (int i = 0; i < S.get_size(); i++) {//Set all the predecessors
 			int z = S.get(i)->z;
-			cout << z << " ";
-			if (z >= 0) cout << rg->connect(i,names.get(z));
-			cout << endl;
-		}
-
-		for (int i = 0; i < S.get_size(); i++) {
-			cout << S.get(i)->x << ": " << S.get(i)->y << "\t";
-			cout << S.get(i)->z << endl;
+			if (z >= 0) rg->connect(i,names.get(z));
 		}
 
 		//cleanup 
@@ -118,7 +111,7 @@ class GraphAlgo {
 		for (int i = 0; i < S.get_size(); i++) {
 			delete S.get(i);
 		}
-		cout << rc << endl;
+		//cout << rc << endl;
 		if (!rg->count_edges()) die("Empty return Graph");
 		return rg;
 	}

@@ -63,7 +63,6 @@ class Character {
 	}
 
 	void go_to(int row, int col) {
-		cout << "char.h" << endl;
 		if (p) delete p;//If we are already on a path, delete the old one
 		tar.x = row;
 		tar.y = col;
